@@ -133,8 +133,8 @@
 <header id="nav" class="sticky top-0 z-40 glass border-x-0 border-t-0" style="padding-top:env(safe-area-inset-top)">
   <div class="max-w-7xl mx-auto px-4 xs-tight h-14 sm:h-16 flex items-center justify-between gap-3">
     <button id="logo" class="flex items-center gap-2.5 select-none" aria-label="ANCUASTORE">
-      <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl btn-neon grid place-items-center"><i data-lucide="gamepad-2" class="w-5 h-5 text-amber-300"></i></span>
-      <span class="font-display text-lg sm:text-xl font-bold tracking-wider">ANCUA<span class="text-grad">STORE</span></span>
+      <span id="brandLogo" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl btn-neon grid place-items-center overflow-hidden shrink-0"><i data-lucide="gamepad-2" class="w-5 h-5 text-amber-300"></i></span>
+      <span class="font-display text-lg sm:text-xl font-bold tracking-wider" data-brand>ANCUA<span class="text-grad">STORE</span></span>
     </button>
     <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-stone-600">
       <a href="#beranda" class="hover:text-stone-900">Beranda</a>
@@ -219,7 +219,7 @@
       <ul class="mt-5 space-y-3 text-sm text-stone-600">
         <li class="flex gap-3"><i data-lucide="circle-alert" class="w-4 h-4 text-rose-600 mt-0.5 shrink-0"></i><span>Pastikan <b>User ID, Zone ID / Server</b> yang kamu masukkan sudah <b>benar</b>. Periksa ulang sebelum menekan tombol beli.</span></li>
         <li class="flex gap-3"><i data-lucide="ban" class="w-4 h-4 text-rose-600 mt-0.5 shrink-0"></i><span>Jika terjadi <b>kesalahan input ID</b> atau data lainnya, dan diamond/item <b>sudah berhasil diproses</b> serta ID tersebut <b>terdeteksi</b> oleh sistem game, maka <b class="text-rose-600">DANA TIDAK DAPAT DIKEMBALIKAN</b>.</span></li>
-        <li class="flex gap-3"><i data-lucide="gamepad" class="w-4 h-4 text-rose-600 mt-0.5 shrink-0"></i><span>Ketentuan ini <b>berlaku untuk semua permainan</b> yang tersedia di ANCUASTORE.</span></li>
+        <li class="flex gap-3"><i data-lucide="gamepad" class="w-4 h-4 text-rose-600 mt-0.5 shrink-0"></i><span>Ketentuan ini <b>berlaku untuk semua permainan</b> yang tersedia di <span data-brand-plain>ANCUASTORE</span>.</span></li>
         <li class="flex gap-3"><i data-lucide="receipt" class="w-4 h-4 text-amber-700 mt-0.5 shrink-0"></i><span>Simpan nomor invoice dan kirimkan bukti pembayaran ke WhatsApp admin agar pesanan segera diproses.</span></li>
       </ul>
     </div>
@@ -230,7 +230,7 @@
   <div class="gold-line"></div>
   <div class="max-w-7xl mx-auto px-4 xs-tight py-8 sm:py-10 grid md:grid-cols-3 gap-6 sm:gap-8 text-sm">
     <div>
-      <p class="font-display text-xl font-bold tracking-wider">ANCUA<span class="text-grad">STORE</span></p>
+      <p class="font-display text-xl font-bold tracking-wider" data-brand>ANCUA<span class="text-grad">STORE</span></p>
       <p class="text-stone-500 mt-2">Platform top up game cepat, murah, dan terpercaya.</p>
     </div>
     <div>
@@ -242,7 +242,7 @@
       <button data-contact class="inline-flex items-center gap-2 rounded-xl bg-emerald-500 text-emerald-950 px-4 py-2.5 font-bold hover:bg-emerald-400"><i data-lucide="message-circle" class="w-4 h-4"></i> Chat Admin via WhatsApp</button>
     </div>
   </div>
-  <p class="text-center text-xs text-stone-400 pb-8">© <span id="yr"></span> ANCUASTORE. Semua merek dagang milik pemiliknya masing-masing.</p>
+  <p class="text-center text-xs text-stone-400 pb-8">© <span id="yr"></span> <span data-brand-plain>ANCUASTORE</span>. Semua merek dagang milik pemiliknya masing-masing.</p>
 </footer>
 
 <!-- Floating WA (desktop/tablet) -->
@@ -315,7 +315,8 @@ const CONFIG = {
   SUPABASE_URL: 'https://pcwlmwzllmermdwtqmaz.supabase.co', // contoh: https://xxxx.supabase.co
   SUPABASE_ANON_KEY: 'sb_publishable_HLCCOSiNkFm3rxw-c2iUtA_O7jZbYhi',       // anon public key dari Supabase
   EDGE_FUNCTION: 'digiflazz-topup',
-  ADMIN_WA_DEFAULT: '62877270536', // dipakai jika belum diatur di dashboard
+  PRICE_FUNCTION: 'digiflazz-pricelist',
+  ADMIN_WA_DEFAULT: '6285377270536', // dipakai jika belum diatur di dashboard
   DEMO_PIN: '123456'           // HANYA untuk mode demo (tanpa Supabase)
 };
 /* =====================================================================
@@ -391,9 +392,13 @@ const TIERS = {
   honorofkings:    [[16,3500],[80,16000],[240,48000],[400,79000],[560,110000],[830,160000]]
 };
 const DEFAULT_TIERS = [[50,8000],[100,15500],[250,38000],[500,75000],[1000,149000],[2500,370000]];
-const productsOf = g => (TIERS[g.code] || DEFAULT_TIERS).map(([amount, price]) => ({
-  amount, price, name: `${amount} ${g.cur}`, sku: `${g.code}${amount}`
-}));
+// Jika sudah sinkron dengan Digiflazz (tabel products berisi), harga diambil dari sana.
+// TIERS di atas hanya dipakai sebelum sinkron pertama / mode demo.
+const productsOf = g => {
+  if (App.products.length) return App.products.filter(p => p.game_code === g.code)
+    .map(p => ({ name: p.name, price: p.sell_price, sku: p.sku, live: true }));
+  return (TIERS[g.code] || DEFAULT_TIERS).map(([amount, price]) => ({ amount, price, name: `${amount} ${g.cur}`, sku: `${g.code}${amount}`, live: false }));
+};
 
 const DEFAULT_PAYMENTS = [
   { name:'DANA',      type:'ewallet', account_number:'081234567890', account_name:'ANCUASTORE', active:true, sort:1 },
@@ -409,6 +414,25 @@ const STATUS = {
   success: { label:'Berhasil', cls:'bg-emerald-50 text-emerald-700 border-emerald-200', icon:'circle-check' },
   failed:  { label:'Gagal',    cls:'bg-rose-50 text-rose-600 border-rose-200',         icon:'circle-x' }
 };
+/* Nama & logo toko — bisa diubah dari Dashboard Admin → Pengaturan */
+const BRAND_DEFAULT = { main: 'ANCUA', accent: 'STORE', logo: '' };
+const brand = () => ({
+  main: (App.settings.brand_main ?? BRAND_DEFAULT.main),
+  accent: (App.settings.brand_accent ?? BRAND_DEFAULT.accent),
+  logo: (App.settings.brand_logo ?? BRAND_DEFAULT.logo)
+});
+const brandName = () => { const b = brand(); return ((b.main || '') + (b.accent || '')).trim() || 'TOKO'; };
+function applyBrand() {
+  const b = brand(), name = brandName();
+  $$('[data-brand]').forEach(el => el.innerHTML = `${esc(b.main)}<span class="text-grad">${esc(b.accent)}</span>`);
+  $$('[data-brand-plain]').forEach(el => el.textContent = name);
+  document.title = `${name} — Top Up Game Murah, Cepat & Aman`;
+  $('#logo').setAttribute('aria-label', name);
+  const L = $('#brandLogo');
+  if (b.logo) { L.classList.remove('btn-neon'); L.innerHTML = `<img src="${esc(b.logo)}" alt="${esc(name)}" class="w-full h-full object-cover" onerror="this.remove()" />`; }
+  else { L.classList.add('btn-neon'); L.innerHTML = '<i data-lucide="gamepad-2" class="w-5 h-5 text-amber-300"></i>'; icons(); }
+}
+
 const REFUND_NOTE = 'Kesalahan input ID / data lainnya menjadi tanggung jawab pembeli. Jika item sudah berhasil diproses dan ID terdeteksi, DANA TIDAK DAPAT DIKEMBALIKAN. Berlaku untuk semua game.';
 
 /* =====================================================================
@@ -496,8 +520,13 @@ const LocalStore = (() => {
       save();
     },
     async deletePayment(pin, id) { guard(pin); db.payments = db.payments.filter(p => p.id !== id); save(); },
+    async deleteOrder(pin, id) { guard(pin); db.orders = db.orders.filter(o => o.id !== id); save(); },
     async setSetting(pin, key, value) { guard(pin); db.settings[key] = value; save(); },
     async changePin(pin, np) { guard(pin); db.pin = np; save(); },
+    async getProducts() { return []; },
+    async listProducts(pin) { guard(pin); return []; },
+    async getAdminSettings(pin) { guard(pin); return { ...db.settings }; },
+    async syncPrices() { throw new Error('Sinkron harga Digiflazz hanya tersedia di mode live (Supabase).'); },
     async processDigiflazz(pin, id) {
       guard(pin); await wait(1400);
       const o = db.orders.find(x => x.id === id);
@@ -531,8 +560,21 @@ const SupaStore = (() => {
         p_number: p.account_number, p_holder: p.account_name, p_active: p.active, p_sort: p.sort || 0 })));
     },
     async deletePayment(pin, id) { ok(chk(await sb.rpc('admin_delete_payment', { p_pin: pin, p_id: id }))); },
+    async deleteOrder(pin, id) { ok(chk(await sb.rpc('admin_delete_order', { p_pin: pin, p_id: id }))); },
     async setSetting(pin, key, value) { ok(chk(await sb.rpc('admin_set_setting', { p_pin: pin, p_key: key, p_value: value }))); },
     async changePin(pin, np) { ok(chk(await sb.rpc('admin_change_pin', { p_pin: pin, p_new: np }))); },
+    async getProducts() {
+      try { return chk(await sb.from('products').select('sku,game_code,name,sell_price').eq('active', true).order('sell_price')) || []; }
+      catch (e) { console.warn('products:', e.message); return []; }
+    },
+    async listProducts(pin) { try { return chk(await sb.rpc('admin_list_products', { p_pin: pin })) || []; } catch (e) { return []; } },
+    async getAdminSettings(pin) { try { return chk(await sb.rpc('admin_get_settings', { p_pin: pin })) || {}; } catch (e) { return {}; } },
+    async syncPrices(pin) {
+      const { data, error } = await sb.functions.invoke(CONFIG.PRICE_FUNCTION, { body: { pin } });
+      if (error) { let msg = error.message; try { msg = (await error.context.json()).error || msg; } catch (e) {} throw new Error(msg); }
+      if (data?.error) throw new Error(data.error);
+      return data;
+    },
     async processDigiflazz(pin, id) {
       const { data, error } = await sb.functions.invoke(CONFIG.EDGE_FUNCTION, { body: { pin, order_id: id } });
       if (error) { let msg = error.message; try { msg = (await error.context.json()).error || msg; } catch (e) {} throw new Error(msg); }
@@ -546,19 +588,19 @@ const Store = DEMO ? LocalStore : SupaStore;
 /* =====================================================================
    STATE PUBLIK
    ===================================================================== */
-const App = { gameStatus: {}, payments: [], settings: { admin_wa: CONFIG.ADMIN_WA_DEFAULT }, cat: 'Semua', q: '' };
+const App = { gameStatus: {}, payments: [], products: [], settings: { admin_wa: CONFIG.ADMIN_WA_DEFAULT }, cat: 'Semua', q: '' };
 const isActive = code => App.gameStatus[code]?.active !== false;
 const adminWa = () => App.settings.admin_wa || CONFIG.ADMIN_WA_DEFAULT;
 
 async function loadPublic() {
   try {
-    const [gs, pays, set] = await Promise.all([Store.getGames(), Store.getPayments(), Store.getSettings()]);
-    App.gameStatus = gs || {}; App.payments = pays || []; App.settings = { admin_wa: CONFIG.ADMIN_WA_DEFAULT, ...(set || {}) };
+    const [gs, pays, set, prods] = await Promise.all([Store.getGames(), Store.getPayments(), Store.getSettings(), Store.getProducts()]);
+    App.gameStatus = gs || {}; App.payments = pays || []; App.products = prods || []; App.settings = { admin_wa: CONFIG.ADMIN_WA_DEFAULT, ...(set || {}) };
   } catch (e) {
     console.error(e);
     Toast.fire({ icon: 'error', title: 'Gagal memuat data toko' });
   }
-  renderFooterPay();
+  renderFooterPay(); applyBrand();
 }
 
 /* =====================================================================
@@ -577,7 +619,7 @@ async function refreshTicker() {
       <b class="text-gold">${esc(r.product_name)}</b>
       <span class="font-bold text-cyan2">${esc(g ? g.short : r.game_code)}</span>
     </span>`;
-  }) : [`<span class="inline-flex items-center gap-2 text-stone-500"><i data-lucide="sparkles" class="w-4 h-4 text-amber-600"></i>Selamat datang di ANCUASTORE — top up cepat, murah &amp; aman!</span>`];
+  }) : [`<span class="inline-flex items-center gap-2 text-stone-500"><i data-lucide="sparkles" class="w-4 h-4 text-amber-600"></i>Selamat datang di ${esc(brandName())} — top up cepat, murah &amp; aman!</span>`];
   let html = items.join('');
   while (items.length && html.length < 1200) html += items.join(''); // agar cukup panjang
   track.innerHTML = html + html;
@@ -647,6 +689,20 @@ function renderFooterPay() {
    ===================================================================== */
 const Order = { game: null, products: [], product: null, payment: null };
 
+function payOptionsHTML() {
+  const list = App.payments.filter(p => p.active !== false);
+  return list.length ? list.map(p => `<button data-pay="${p.id}" class="pick flex items-center gap-2.5 rounded-xl border border-stone-200 bg-stone-50 p-3 hover:border-amber-400 ${Order.payment && String(Order.payment.id) === String(p.id) ? 'active' : ''}">
+    <span class="w-9 h-9 shrink-0 rounded-lg bg-amber-50 grid place-items-center"><i data-lucide="${PAY_ICON[p.type] || 'credit-card'}" class="w-4 h-4 text-amber-600"></i></span>
+    <span class="text-left min-w-0"><span class="block font-bold text-sm truncate">${esc(p.name)}</span><span class="block text-[11px] text-stone-500 capitalize">${esc(p.type)}</span></span>
+  </button>`).join('') : '<p class="col-span-full text-sm text-rose-600">Belum ada metode pembayaran aktif. Silakan hubungi admin.</p>';
+}
+// Ambil ulang metode pembayaran dari server (yang dinonaktifkan admin langsung hilang)
+async function refreshPayments() {
+  try { App.payments = (await Store.getPayments()) || []; } catch (e) { return; }
+  if (Order.payment && !App.payments.some(p => String(p.id) === String(Order.payment.id))) Order.payment = null;
+  renderFooterPay();
+  if ($('#oPays')) { $('#oPays').innerHTML = payOptionsHTML(); icons(); }
+}
 function openOrder(g) {
   Order.game = g; Order.products = productsOf(g); Order.product = null; Order.payment = null;
   const zoneField = !g.zone ? '' : g.zoneOpts
@@ -673,22 +729,18 @@ function openOrder(g) {
       <div class="o-step">
         <p class="font-bold flex items-center gap-2"><span class="w-6 h-6 rounded-lg btn-neon grid place-items-center text-xs text-amber-300">2</span>Pilih Nominal</p>
         <div id="oProducts" class="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-3 pt-1">
-          ${Order.products.map((p, i) => `<button data-prod="${i}" class="pick relative text-left rounded-xl border border-stone-200 bg-stone-50 p-3 hover:border-amber-400">
-            ${i === 4 ? '<span class="absolute -top-2 right-2 text-[9px] font-extrabold bg-gold text-black rounded px-1.5 py-0.5">POPULER</span>' : ''}
-            <p class="font-bold text-sm flex items-center gap-1.5"><i data-lucide="gem" class="w-3.5 h-3.5 text-cyan2"></i>${p.amount.toLocaleString('id-ID')}</p>
-            <p class="text-[11px] text-stone-500">${g.cur}</p>
-            <p class="text-sm font-extrabold text-gold mt-1">${rupiah(p.price)}</p>
-          </button>`).join('')}
+          ${Order.products.length ? Order.products.map((p, i) => `<button data-prod="${i}" class="pick relative text-left rounded-xl border border-stone-200 bg-stone-50 p-3 hover:border-amber-400 flex flex-col">
+            ${i === 4 ? '<span class="absolute -top-2 right-2 text-[9px] font-extrabold bg-gold text-white rounded px-1.5 py-0.5">POPULER</span>' : ''}
+            ${p.live
+              ? `<p class="font-bold text-[13px] sm:text-sm leading-snug flex items-start gap-1.5"><i data-lucide="gem" class="w-3.5 h-3.5 text-cyan2 mt-0.5 shrink-0"></i><span>${esc(p.name)}</span></p>`
+              : `<p class="font-bold text-sm flex items-center gap-1.5"><i data-lucide="gem" class="w-3.5 h-3.5 text-cyan2"></i>${p.amount.toLocaleString('id-ID')}</p><p class="text-[11px] text-stone-500">${g.cur}</p>`}
+            <p class="text-sm font-extrabold text-gold mt-auto pt-1">${rupiah(p.price)}</p>
+          </button>`).join('') : '<p class="col-span-full text-sm text-stone-500 rounded-xl border border-dashed border-stone-300 p-4 text-center">Produk untuk game ini belum tersedia. Silakan hubungi admin.</p>'}
         </div>
       </div>
       <div class="o-step">
         <p class="font-bold flex items-center gap-2"><span class="w-6 h-6 rounded-lg btn-neon grid place-items-center text-xs text-amber-300">3</span>Pilih Pembayaran</p>
-        <div id="oPays" class="grid grid-cols-1 min-[360px]:grid-cols-2 sm:grid-cols-3 gap-2 mt-3">
-          ${App.payments.length ? App.payments.map(p => `<button data-pay="${p.id}" class="pick flex items-center gap-2.5 rounded-xl border border-stone-200 bg-stone-50 p-3 hover:border-amber-400">
-            <span class="w-9 h-9 shrink-0 rounded-lg bg-amber-50 grid place-items-center"><i data-lucide="${PAY_ICON[p.type] || 'credit-card'}" class="w-4 h-4 text-amber-600"></i></span>
-            <span class="text-left min-w-0"><span class="block font-bold text-sm truncate">${esc(p.name)}</span><span class="block text-[11px] text-stone-500 capitalize">${esc(p.type)}</span></span>
-          </button>`).join('') : '<p class="col-span-full text-sm text-rose-600">Belum ada metode pembayaran aktif. Silakan hubungi admin.</p>'}
-        </div>
+        <div id="oPays" class="grid grid-cols-1 min-[360px]:grid-cols-2 sm:grid-cols-3 gap-2 mt-3">${payOptionsHTML()}</div>
       </div>
       <div class="o-step">
         <p class="font-bold flex items-center gap-2"><span class="w-6 h-6 rounded-lg btn-neon grid place-items-center text-xs text-amber-300">4</span>Nomor WhatsApp</p>
@@ -710,6 +762,7 @@ function openOrder(g) {
   gsap.fromTo('.om-overlay', { opacity: 0 }, { opacity: 1, duration: .3 });
   gsap.fromTo('.om-panel', mobile ? { yPercent: 100 } : { opacity: 0, scale: .94, yPercent: -46 }, mobile ? { yPercent: 0, duration: .45, ease: 'power3.out' } : { opacity: 1, scale: 1, yPercent: -50, duration: .4, ease: 'back.out(1.4)' });
   gsap.from('.o-step', { y: 16, opacity: 0, duration: .4, stagger: .06, delay: .15, ease: 'power2.out' });
+  refreshPayments();
 }
 function closeOrder() {
   const mobile = innerWidth < 640;
@@ -764,6 +817,20 @@ async function submitOrder() {
   // cek ulang status game (antisipasi baru dinonaktifkan admin)
   try { App.gameStatus = await Store.getGames(); } catch (e) {}
   if (!isActive(g.code)) { renderGames(false); return SW.fire({ icon: 'error', title: 'Game sedang gangguan', text: 'Maaf, game ini baru saja dinonaktifkan sementara oleh admin.' }); }
+  // cek ulang metode pembayaran (antisipasi baru dinonaktifkan admin)
+  await refreshPayments();
+  if (!Order.payment) return SW.fire({ icon: 'warning', title: 'Metode pembayaran tidak tersedia', text: 'Metode pembayaran yang kamu pilih baru saja dinonaktifkan admin. Silakan pilih metode lain.' });
+  // cek ulang harga terbaru (antisipasi harga baru disinkron admin)
+  if (Order.product.live) {
+    try { App.products = await Store.getProducts(); } catch (e) {}
+    const fresh = App.products.find(p => p.sku === Order.product.sku);
+    if (!fresh) return SW.fire({ icon: 'error', title: 'Produk tidak tersedia', text: 'Produk ini baru saja dinonaktifkan. Silakan pilih nominal lain.' });
+    if (fresh.sell_price !== Order.product.price) {
+      const old = Order.product.price; Order.product.price = fresh.sell_price;
+      const c2 = await SW.fire({ icon: 'info', title: 'Harga diperbarui', html: `Harga ${esc(Order.product.name)} berubah dari <s>${rupiah(old)}</s> menjadi <b>${rupiah(fresh.sell_price)}</b>. Lanjutkan?`, showCancelButton: true, confirmButtonText: 'Lanjutkan', cancelButtonText: 'Batal' });
+      if (!c2.isConfirmed) return;
+    }
+  }
 
   const order = {
     invoice: genInvoice(), game_code: g.code, game_name: g.name, user_id: uid, zone_id: zone || null,
@@ -801,7 +868,7 @@ async function submitOrder() {
 
 function buildInvoiceText(o, pay, zoneLabel) {
   return [
-    '*INVOICE ANCUASTORE*',
+    `*INVOICE ${brandName().toUpperCase()}*`,
     '━━━━━━━━━━━━━━━',
     `No. Invoice : *${o.invoice}*`,
     `Tanggal     : ${fmtDate(new Date())}`,
@@ -857,13 +924,13 @@ $('#cekResult').addEventListener('click', e => { const b = e.target.closest('[da
 /* =====================================================================
    HUBUNGI ADMIN
    ===================================================================== */
-function contactAdmin(text = 'Halo admin ANCUASTORE, saya butuh bantuan.') { openWA(adminWa(), text); }
+function contactAdmin(text = `Halo admin ${brandName()}, saya butuh bantuan.`) { openWA(adminWa(), text); }
 document.addEventListener('click', e => { if (e.target.closest('[data-contact]')) contactAdmin(); });
 
 /* =====================================================================
    ADMIN (PIN)
    ===================================================================== */
-const Admin = { pin: null, entry: '', busy: false, orders: [], payments: [], tab: 'orders', filter: 'all', q: '', timer: null };
+const Admin = { products: [], aset: {}, pgame: '', pin: null, entry: '', busy: false, orders: [], payments: [], tab: 'orders', filter: 'all', q: '', timer: null };
 
 function openAdmin() {
   $('#adminModal').classList.remove('hidden'); document.body.style.overflow = 'hidden';
@@ -929,10 +996,11 @@ async function showDash() {
 }
 async function loadAdmin(silent = false) {
   try {
-    const [orders, pays, gs, set] = await Promise.all([Store.listOrders(Admin.pin), Store.getPayments(true, Admin.pin), Store.getGames(), Store.getSettings()]);
+    const [orders, pays, gs, set, prods, aset] = await Promise.all([Store.listOrders(Admin.pin), Store.getPayments(true, Admin.pin), Store.getGames(), Store.getSettings(), Store.listProducts(Admin.pin), Store.getAdminSettings(Admin.pin)]);
+    Admin.products = prods || []; Admin.aset = aset || {};
     Admin.orders = orders || []; Admin.payments = pays || []; App.gameStatus = gs || {}; App.settings = { admin_wa: CONFIG.ADMIN_WA_DEFAULT, ...(set || {}) };
   } catch (e) { if (!silent) Toast.fire({ icon: 'error', title: e.message }); }
-  renderStats(); renderTab();
+  renderStats(); renderTab(); applyBrand();
 }
 $('#dashRefresh').addEventListener('click', async () => { gsap.fromTo('#dashRefresh svg', { rotate: 0 }, { rotate: 360, duration: .6 }); await loadAdmin(); Toast.fire({ icon: 'success', title: 'Data diperbarui' }); });
 $('#dashLogout').addEventListener('click', () => { Admin.pin = null; clearInterval(Admin.timer); closeAdmin(); Toast.fire({ icon: 'info', title: 'Keluar dari admin' }); });
@@ -952,14 +1020,22 @@ function renderStats() {
     <p class="font-display text-xl sm:text-2xl font-bold mt-2 truncate">${v}</p></div>`).join('');
   icons();
 }
-const TABS = [['orders', 'Pesanan', 'list-checks'], ['games', 'Platform Game', 'gamepad-2'], ['payments', 'Pembayaran', 'credit-card'], ['settings', 'Pengaturan', 'settings']];
+const TABS = [['orders', 'Pesanan', 'list-checks'], ['products', 'Produk & Harga', 'tags'], ['games', 'Platform Game', 'gamepad-2'], ['payments', 'Pembayaran', 'credit-card'], ['settings', 'Pengaturan', 'settings']];
 function renderTabs() {
   $('#dashTabs').innerHTML = TABS.map(([k, l, i]) => `<button data-tab="${k}" class="shrink-0 flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border ${Admin.tab === k ? 'btn-neon text-white border-transparent' : 'bg-white border-stone-200 text-stone-600'}"><i data-lucide="${i}" class="w-4 h-4"></i>${l}</button>`).join('');
   icons();
 }
 $('#dashTabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (!b) return; Admin.tab = b.dataset.tab; renderTabs(); renderTab(true); });
+function brandPreview() {
+  if (!$('#brMain')) return;
+  const m = $('#brMain').value, a = $('#brAccent').value, l = $('#brLogo').value.trim();
+  $('#brPrevText').innerHTML = `${esc(m)}<span class="text-grad">${esc(a)}</span>`;
+  $('#brPrevLogo').innerHTML = l ? `<img src="${esc(l)}" class="w-full h-full object-cover" />` : '<i data-lucide="gamepad-2" class="w-4 h-4 text-amber-300"></i>';
+  icons();
+}
 function renderTab(anim = false) {
-  ({ orders: renderOrdersTab, games: renderGamesTab, payments: renderPaymentsTab, settings: renderSettingsTab })[Admin.tab]();
+  ({ orders: renderOrdersTab, products: renderProductsTab, games: renderGamesTab, payments: renderPaymentsTab, settings: renderSettingsTab })[Admin.tab]();
+  brandPreview();
   icons();
   if (anim) gsap.from('#dashContent > *', { y: 14, opacity: 0, duration: .35, ease: 'power2.out' });
 }
@@ -1005,6 +1081,7 @@ function orderCard(o) {
       ${btn('failed', 'Gagal', 'x', 'bg-rose-50 border-rose-200 text-rose-600', o.status === 'failed')}
       ${btn('dfz', 'Proses Digiflazz', 'zap', 'bg-amber-50 border-amber-200 text-amber-600', o.status === 'success')}
       ${btn('chat', 'Chat Pembeli', 'message-circle', 'bg-stone-100 border-stone-200 text-stone-700', false)}
+      ${btn('del', 'Hapus', 'trash-2', 'bg-rose-50 border-rose-200 text-rose-600 sm:ml-auto', false)}
     </div>
   </div>`;
 }
@@ -1016,13 +1093,26 @@ $('#dashContent').addEventListener('click', async e => {
     const act = a.dataset.act;
     if (act === 'chat') return chatBuyer(o);
     if (act === 'dfz') return processDfz(o);
+    if (act === 'del') return deleteOrder(o);
     return setStatus(o, act);
   }
 });
 $('#dashContent').addEventListener('input', e => {
+  if (['brMain', 'brAccent', 'brLogo'].includes(e.target.id)) return brandPreview();
   if (e.target.id === 'aSearch') { Admin.q = e.target.value; const pos = e.target.selectionStart; renderTab(); const s = $('#aSearch'); s.focus(); s.setSelectionRange(pos, pos); }
 });
 
+async function deleteOrder(o) {
+  const warn = o.status === 'pending' ? '<br><span class="text-xs text-rose-600">Pesanan ini masih <b>Pending</b>. Pastikan pembeli belum membayar.</span>' : '';
+  const r = await SW.fire({ icon: 'warning', title: 'Hapus pesanan?', html: `Pesanan <b class="font-mono">${esc(o.invoice)}</b> (${esc(o.product_name)} ${esc(o.game_name)}) akan dihapus permanen dan tidak bisa dikembalikan.${warn}`, showCancelButton: true, confirmButtonText: 'Ya, Hapus', cancelButtonText: 'Batal', confirmButtonColor: '#e11d48' });
+  if (!r.isConfirmed) return;
+  try {
+    await Store.deleteOrder(Admin.pin, o.id);
+    Toast.fire({ icon: 'success', title: 'Pesanan dihapus' });
+    await loadAdmin(true);
+    if (o.status === 'success') refreshTicker();
+  } catch (e) { SW.fire({ icon: 'error', title: 'Gagal menghapus', text: e.message }); }
+}
 async function setStatus(o, status) {
   let note;
   if (status === 'failed') {
@@ -1053,12 +1143,105 @@ async function processDfz(o) {
 function chatBuyer(o) {
   const st = STATUS[o.status]?.label.toUpperCase();
   const txt = o.status === 'success'
-    ? `Halo kak 👋\nPesanan *${o.invoice}* (${o.product_name} ${o.game_name}) untuk ID ${o.user_id} telah *BERHASIL* diproses ✅\nTerima kasih sudah top up di ANCUASTORE!`
+    ? `Halo kak 👋\nPesanan *${o.invoice}* (${o.product_name} ${o.game_name}) untuk ID ${o.user_id} telah *BERHASIL* diproses ✅\nTerima kasih sudah top up di ${brandName()}!`
     : o.status === 'failed'
     ? `Halo kak 👋\nMohon maaf, pesanan *${o.invoice}* (${o.product_name} ${o.game_name}) berstatus *GAGAL*.${o.note ? `\nKeterangan: ${o.note}` : ''}\nSilakan balas pesan ini untuk info lebih lanjut.`
     : `Halo kak 👋\nPesanan *${o.invoice}* (${o.product_name} ${o.game_name}) saat ini berstatus *${st}*. Mohon kirimkan bukti pembayaran agar segera kami proses 🙏`;
   openWA(o.whatsapp, txt);
 }
+
+/* ---------- Tab: Produk & Harga ---------- */
+function renderProductsTab() {
+  const s = Admin.aset || {};
+  const pct = s.markup_percent ?? '5', flat = s.markup_flat ?? '0', rnd = s.markup_round ?? '100';
+  const last = s.last_price_sync ? fmtDate(s.last_price_sync) : 'belum pernah';
+  const counts = Object.fromEntries(GAMES.map(g => [g.code, Admin.products.filter(p => p.game_code === g.code && p.active).length]));
+  if (!Admin.pgame || !GAMES.some(g => g.code === Admin.pgame)) Admin.pgame = (GAMES.find(g => counts[g.code]) || GAMES[0]).code;
+  const rows = Admin.products.filter(p => p.game_code === Admin.pgame);
+  const example = Math.ceil((10000 * (1 + (+pct || 0) / 100) + (+flat || 0)) / Math.max(1, +rnd || 1)) * Math.max(1, +rnd || 1);
+  $('#dashContent').innerHTML = `
+    <div class="grid lg:grid-cols-2 gap-3">
+      <div class="glass rounded-2xl p-4 sm:p-5">
+        <p class="font-bold flex items-center gap-2"><i data-lucide="percent" class="w-4 h-4 text-amber-600"></i>Pengaturan Keuntungan</p>
+        <p class="text-xs text-stone-500 mt-1">Harga jual = modal Digiflazz + persen + nominal, lalu dibulatkan ke atas.</p>
+        <div class="grid grid-cols-3 gap-2 mt-3">
+          <label class="text-[11px] text-stone-500 font-semibold">Untung (%)<input id="mkPct" type="number" min="0" step="0.1" value="${esc(pct)}" class="mt-1 w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-amber-500" /></label>
+          <label class="text-[11px] text-stone-500 font-semibold">+ Nominal (Rp)<input id="mkFlat" type="number" min="0" step="100" value="${esc(flat)}" class="mt-1 w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-amber-500" /></label>
+          <label class="text-[11px] text-stone-500 font-semibold">Bulatkan (Rp)<select id="mkRound" class="mt-1 w-full bg-stone-50 border border-stone-200 rounded-xl px-2 py-2.5 text-sm outline-none focus:border-amber-500">${[1, 100, 500, 1000].map(v => `<option value="${v}" ${String(v) === String(rnd) ? 'selected' : ''}>${v === 1 ? 'Tidak' : rupiah(v)}</option>`).join('')}</select></label>
+        </div>
+        <p id="mkExample" class="text-xs text-stone-500 mt-3">Contoh: modal ${rupiah(10000)} → dijual <b class="text-gold">${rupiah(example)}</b></p>
+        <button id="mkSave" class="btn-neon mt-3 w-full rounded-xl py-2.5 text-sm font-bold text-white">Simpan Pengaturan</button>
+      </div>
+      <div class="glass rounded-2xl p-4 sm:p-5 flex flex-col">
+        <p class="font-bold flex items-center gap-2"><i data-lucide="refresh-cw" class="w-4 h-4 text-amber-600"></i>Sinkron Harga Digiflazz</p>
+        <p class="text-xs text-stone-500 mt-1">Ambil semua produk Games dari Digiflazz, hitung harga jual, dan sembunyikan produk yang sedang gangguan.</p>
+        <div class="grid grid-cols-2 gap-2 mt-3 text-sm">
+          <div class="rounded-xl bg-stone-50 border border-stone-200 p-3"><p class="text-[11px] text-stone-500">Produk aktif</p><p class="font-display text-xl font-bold">${Admin.products.filter(p => p.active).length}</p></div>
+          <div class="rounded-xl bg-stone-50 border border-stone-200 p-3"><p class="text-[11px] text-stone-500">Terakhir sinkron</p><p class="font-semibold text-xs mt-1">${esc(last)}</p></div>
+        </div>
+        <button id="syncPrice" class="btn-neon rounded-xl py-2.5 text-sm font-bold text-white flex items-center justify-center gap-2 mt-3"><i data-lucide="download-cloud" class="w-4 h-4 text-amber-300"></i>Sinkron Sekarang</button>
+        <p class="text-[11px] text-stone-400 mt-2">Digiflazz membatasi permintaan daftar harga. Cukup sinkron beberapa kali sehari.</p>
+      </div>
+    </div>
+    <div class="glass rounded-2xl p-4 sm:p-5 mt-3">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <p class="font-bold flex items-center gap-2"><i data-lucide="list" class="w-4 h-4 text-amber-600"></i>Daftar Produk</p>
+        <select id="pGame" class="bg-stone-50 border border-stone-200 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-amber-500 sm:w-72">
+          ${GAMES.map(g => `<option value="${g.code}" ${g.code === Admin.pgame ? 'selected' : ''}>${g.name} (${counts[g.code]})</option>`).join('')}
+        </select>
+      </div>
+      ${rows.length ? `<div class="mt-3 overflow-x-auto"><table class="w-full text-sm min-w-[520px]">
+        <thead><tr class="text-left text-[11px] text-stone-500 border-b border-stone-200"><th class="py-2 pr-2">Produk</th><th class="py-2 pr-2">Kode</th><th class="py-2 pr-2 text-right">Modal</th><th class="py-2 pr-2 text-right">Jual</th><th class="py-2 pr-2 text-right">Untung</th><th class="py-2 text-center">Status</th></tr></thead>
+        <tbody>${rows.map(p => `<tr class="border-b border-stone-100 ${p.active ? '' : 'opacity-50'}">
+          <td class="py-2 pr-2 font-semibold">${esc(p.name)}</td>
+          <td class="py-2 pr-2 font-mono text-xs text-stone-500">${esc(p.sku)}</td>
+          <td class="py-2 pr-2 text-right">${rupiah(p.base_price)}</td>
+          <td class="py-2 pr-2 text-right font-bold text-gold">${rupiah(p.sell_price)}</td>
+          <td class="py-2 pr-2 text-right text-emerald-700">${rupiah(p.sell_price - p.base_price)}</td>
+          <td class="py-2 text-center">${p.active ? '<span class="text-[11px] font-bold text-emerald-700">Aktif</span>' : '<span class="text-[11px] font-bold text-rose-600">Gangguan</span>'}</td>
+        </tr>`).join('')}</tbody></table></div>`
+      : `<p class="text-sm text-stone-500 mt-4 text-center py-6">${Admin.products.length ? 'Tidak ada produk untuk game ini di Digiflazz. Pertimbangkan menonaktifkan game ini di tab Platform Game.' : DEMO ? 'Mode demo memakai harga contoh. Hubungkan Supabase untuk sinkron harga.' : 'Belum ada data. Klik <b>Sinkron Sekarang</b> untuk mengambil harga dari Digiflazz.'}</p>`}
+    </div>`;
+}
+$('#dashContent').addEventListener('input', e => {
+  if (!['mkPct', 'mkFlat'].includes(e.target.id)) return;
+  const pct = +$('#mkPct').value || 0, flat = +$('#mkFlat').value || 0, r = Math.max(1, +$('#mkRound').value || 1);
+  $('#mkExample').innerHTML = `Contoh: modal ${rupiah(10000)} → dijual <b class="text-gold">${rupiah(Math.ceil((10000 * (1 + pct / 100) + flat) / r) * r)}</b>`;
+});
+$('#dashContent').addEventListener('change', e => {
+  if (e.target.id === 'mkRound') $('#mkPct').dispatchEvent(new Event('input', { bubbles: true }));
+  if (e.target.id === 'pGame') { Admin.pgame = e.target.value; renderTab(); }
+});
+async function syncPricesNow() {
+  SW.fire({ title: 'Mengambil harga dari Digiflazz…', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+  try {
+    const d = await Store.syncPrices(Admin.pin);
+    await loadAdmin(true);
+    App.products = await Store.getProducts(); renderGames(false);
+    SW.fire({ icon: 'success', title: 'Harga tersinkron!', html: `<div class="text-sm text-left space-y-1">
+      <p>Produk diproses: <b>${d.total}</b></p><p>Produk aktif: <b class="text-emerald-700">${d.active}</b></p>
+      <p>Dinonaktifkan (sudah tidak ada): <b>${d.deactivated}</b></p>
+      ${d.unmatched?.length ? `<p class="text-xs text-stone-500 mt-2">Brand Digiflazz yang tidak ada di website (dilewati): ${esc(d.unmatched.join(', '))}</p>` : ''}</div>` });
+  } catch (err) { SW.fire({ icon: 'error', title: 'Sinkron gagal', text: err.message }); }
+}
+$('#dashContent').addEventListener('click', async e => {
+  if (e.target.closest('#syncPrice')) {
+    const r = await SW.fire({ icon: 'question', title: 'Sinkron harga sekarang?', text: 'Semua harga jual akan dihitung ulang dari modal Digiflazz terbaru.', showCancelButton: true, confirmButtonText: 'Sinkron' });
+    if (r.isConfirmed) syncPricesNow();
+  }
+  if (e.target.closest('#mkSave')) {
+    const pct = $('#mkPct').value.trim() || '0', flat = $('#mkFlat').value.trim() || '0', rnd = $('#mkRound').value;
+    if (+pct < 0 || +flat < 0) return Toast.fire({ icon: 'warning', title: 'Nilai tidak boleh minus' });
+    try {
+      await Store.setSetting(Admin.pin, 'markup_percent', pct);
+      await Store.setSetting(Admin.pin, 'markup_flat', flat);
+      await Store.setSetting(Admin.pin, 'markup_round', rnd);
+      Object.assign(Admin.aset, { markup_percent: pct, markup_flat: flat, markup_round: rnd });
+      const r = await SW.fire({ icon: 'success', title: 'Pengaturan disimpan', text: 'Harga jual baru berlaku setelah sinkron. Sinkron sekarang?', showCancelButton: true, confirmButtonText: 'Sinkron Sekarang', cancelButtonText: 'Nanti' });
+      if (r.isConfirmed) syncPricesNow();
+    } catch (err) { Toast.fire({ icon: 'error', title: err.message }); }
+  }
+});
 
 /* ---------- Tab: Platform Game ---------- */
 function renderGamesTab() {
@@ -1169,6 +1352,21 @@ function renderSettingsTab() {
           <button id="setWaSave" class="btn-neon rounded-xl px-4 text-sm font-bold text-white">Simpan</button>
         </div>
       </div>
+      <div class="glass rounded-2xl p-5 lg:col-span-2">
+        <p class="font-bold flex items-center gap-2"><i data-lucide="store" class="w-4 h-4 text-amber-600"></i>Nama &amp; Logo Toko</p>
+        <p class="text-xs text-stone-500 mt-1">Bagian kedua tampil berwarna gold. Contoh: <b>ANCUA</b> + <b class="text-gold">STORE</b>. Kosongkan link logo untuk memakai ikon bawaan.</p>
+        <div class="grid sm:grid-cols-2 gap-2 mt-3">
+          <input id="brMain" value="${esc(brand().main)}" placeholder="Nama depan (mis: ANCUA)" maxlength="20" class="bg-stone-50 border border-stone-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-amber-500" />
+          <input id="brAccent" value="${esc(brand().accent)}" placeholder="Nama gold (mis: STORE)" maxlength="20" class="bg-stone-50 border border-stone-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-amber-500" />
+          <input id="brLogo" value="${esc(brand().logo)}" placeholder="Link gambar logo persegi (opsional), mis: https://i.ibb.co/xxx/logo.png" class="sm:col-span-2 bg-stone-50 border border-stone-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-amber-500" />
+        </div>
+        <div class="flex items-center justify-between gap-3 mt-3 flex-wrap">
+          <div class="flex items-center gap-2.5"><span class="text-xs text-stone-500">Pratinjau:</span>
+            <span id="brPrevLogo" class="w-9 h-9 rounded-xl btn-neon grid place-items-center overflow-hidden"></span>
+            <span id="brPrevText" class="font-display text-lg font-bold tracking-wider"></span></div>
+          <button id="brSave" class="btn-neon rounded-xl px-5 py-2.5 text-sm font-bold text-white">Simpan</button>
+        </div>
+      </div>
       <div class="glass rounded-2xl p-5">
         <p class="font-bold flex items-center gap-2"><i data-lucide="key-round" class="w-4 h-4 text-amber-600"></i>Ganti PIN Admin</p>
         <p class="text-xs text-stone-500 mt-1">PIN harus 6 digit angka.</p>
@@ -1192,6 +1390,19 @@ $('#dashContent').addEventListener('click', async e => {
   if (e.target.closest('#setWaSave')) {
     const v = normWa($('#setWa').value); if (v.length < 10) return Toast.fire({ icon: 'warning', title: 'Nomor tidak valid' });
     try { await Store.setSetting(Admin.pin, 'admin_wa', v); App.settings.admin_wa = v; $('#setWa').value = v; Toast.fire({ icon: 'success', title: 'Nomor admin disimpan' }); } catch (err) { Toast.fire({ icon: 'error', title: err.message }); }
+  }
+  if (e.target.closest('#brSave')) {
+    const m = $('#brMain').value.trim(), a = $('#brAccent').value.trim(), l = $('#brLogo').value.trim();
+    if (!m && !a) return Toast.fire({ icon: 'warning', title: 'Nama toko tidak boleh kosong' });
+    if (l && !/^https?:\/\//i.test(l) && !/^img\//i.test(l)) return Toast.fire({ icon: 'warning', title: 'Link logo harus diawali https://' });
+    try {
+      await Store.setSetting(Admin.pin, 'brand_main', m);
+      await Store.setSetting(Admin.pin, 'brand_accent', a);
+      await Store.setSetting(Admin.pin, 'brand_logo', l);
+      Object.assign(App.settings, { brand_main: m, brand_accent: a, brand_logo: l });
+      applyBrand(); refreshTicker();
+      Toast.fire({ icon: 'success', title: 'Nama & logo toko disimpan' });
+    } catch (err) { Toast.fire({ icon: 'error', title: err.message }); }
   }
   if (e.target.closest('#pinSave')) {
     const np = $('#newPin').value.trim(); if (!/^\d{6}$/.test(np)) return Toast.fire({ icon: 'warning', title: 'PIN harus 6 digit angka' });
@@ -1248,7 +1459,7 @@ async function init() {
   renderGames(false);
   refreshTicker();
   setInterval(refreshTicker, 30000);
-  setInterval(async () => { try { App.gameStatus = await Store.getGames(); renderGames(false); } catch (e) {} }, 60000);
+  setInterval(async () => { try { App.gameStatus = await Store.getGames(); renderGames(false); } catch (e) {} refreshPayments(); }, 60000);
   if (location.hash === '#admin') openAdmin();
 }
 init();
