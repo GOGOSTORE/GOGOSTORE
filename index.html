@@ -2,9 +2,10 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>GOGOSTORE — Top Up Game Murah, Cepat & Aman</title>
-<meta name="description" content="GOGOSTORE: top up diamond Mobile Legends, Free Fire, PUBG Mobile, Genshin Impact dan puluhan game lainnya. Proses cepat, harga bersahabat." />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#ffffff" />
+<title>ANCUASTORE — Top Up Game Murah, Cepat & Aman</title>
+<meta name="description" content="ANCUASTORE: top up diamond Mobile Legends, Free Fire, PUBG Mobile, Genshin Impact dan puluhan game lainnya. Proses cepat, harga bersahabat." />
 
 <!-- Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -23,8 +24,8 @@
           mono: ['"JetBrains Mono"', 'monospace']
         },
         colors: {
-          ink: '#07080f', panel: '#0d1022', panel2: '#121633', line: '#1f2448',
-          neon: '#a855f7', cyan2: '#22d3ee', gold: '#fbbf24'
+          ink: '#faf9f6', panel: '#ffffff', panel2: '#fdfbf6', line: '#ece7db',
+          neon: '#c9a227', cyan2: '#8a6a1f', gold: '#a87b16'
         }
       }
     }
@@ -45,87 +46,114 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-  :root { --glow: 168 85 247; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   body {
     background:
-      radial-gradient(900px 500px at 10% -10%, rgba(168,85,247,.18), transparent 60%),
-      radial-gradient(800px 500px at 100% 0%, rgba(34,211,238,.12), transparent 60%),
-      #07080f;
+      radial-gradient(900px 420px at 0% -10%, rgba(212,175,55,.10), transparent 60%),
+      radial-gradient(700px 400px at 100% 0%, rgba(212,175,55,.07), transparent 60%),
+      #faf9f6;
+    -webkit-tap-highlight-color: transparent;
   }
   .grid-bg {
-    background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
-                      linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-image: linear-gradient(rgba(120,100,60,.05) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(120,100,60,.05) 1px, transparent 1px);
     background-size: 42px 42px;
-    mask-image: radial-gradient(ellipse at top, black 30%, transparent 75%);
+    mask-image: radial-gradient(ellipse at top, black 20%, transparent 70%);
   }
-  .glass { background: linear-gradient(180deg, rgba(20,24,52,.75), rgba(13,16,34,.75)); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,.07); }
-  .text-grad { background: linear-gradient(90deg,#c084fc,#22d3ee 60%,#fbbf24); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .btn-neon { background: linear-gradient(135deg,#7c3aed,#a855f7 50%,#22d3ee); box-shadow: 0 10px 30px -10px rgba(168,85,247,.8); }
-  .btn-neon:hover { filter: brightness(1.1); }
-  .game-card { transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s, border-color .35s; }
-  .game-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px -18px rgba(168,85,247,.65); border-color: rgba(168,85,247,.5); }
-  .game-card .shine { position:absolute; inset:0; background: radial-gradient(300px circle at var(--mx,50%) var(--my,0%), rgba(255,255,255,.18), transparent 40%); opacity:0; transition: opacity .3s; pointer-events:none; }
+  .glass { background: rgba(255,255,255,.92); backdrop-filter: blur(14px); border: 1px solid #ece7db; box-shadow: 0 1px 2px rgba(28,25,23,.04), 0 8px 24px -16px rgba(28,25,23,.12); }
+  .text-grad { background: linear-gradient(90deg,#b8892b,#e3c16f 50%,#a87b16); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  /* Tombol utama: hitam elegan dengan garis gold tipis */
+  .btn-neon { background: linear-gradient(180deg,#292524,#1c1917); color:#fff; box-shadow: inset 0 0 0 1px rgba(212,175,55,.45), 0 8px 20px -10px rgba(28,25,23,.55); }
+  .btn-neon:hover { box-shadow: inset 0 0 0 1px rgba(212,175,55,.9), 0 10px 24px -10px rgba(168,123,22,.55); }
+  .gold-line { height:2px; background: linear-gradient(90deg, transparent, #d4af37, transparent); }
+  .game-card { transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s, border-color .35s; box-shadow: 0 1px 2px rgba(28,25,23,.05); }
+  .game-card:hover { transform: translateY(-5px); box-shadow: 0 18px 34px -18px rgba(168,123,22,.45); border-color: #e3c16f; }
+  .game-card .shine { position:absolute; inset:0; background: radial-gradient(260px circle at var(--mx,50%) var(--my,0%), rgba(255,255,255,.35), transparent 40%); opacity:0; transition: opacity .3s; pointer-events:none; z-index:2; }
   .game-card:hover .shine { opacity:1; }
-  .ticker-mask { mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent); }
-  .pick { transition: all .2s; }
-  .pick.active { border-color: #a855f7; background: linear-gradient(180deg, rgba(168,85,247,.22), rgba(34,211,238,.06)); box-shadow: 0 0 0 1px #a855f7 inset, 0 10px 30px -15px rgba(168,85,247,.9); }
-  .swiper-pagination-bullet { background:#fff; opacity:.35; }
-  .swiper-pagination-bullet-active { background:#a855f7; opacity:1; width:22px; border-radius:6px; }
+  .ticker-mask { mask-image: linear-gradient(90deg, transparent, black 5%, black 95%, transparent); }
+  .pick { transition: all .2s; background:#fff; }
+  .pick.active { border-color: #c9a227; background: #fffbeb; box-shadow: 0 0 0 1px #c9a227 inset, 0 8px 20px -14px rgba(168,123,22,.8); }
+  .swiper-pagination-bullet { background:#a8a29e; opacity:.5; }
+  .swiper-pagination-bullet-active { background:#c9a227; opacity:1; width:22px; border-radius:6px; }
   ::-webkit-scrollbar { width: 8px; height: 8px; }
-  ::-webkit-scrollbar-thumb { background: #2a2f5c; border-radius: 8px; }
+  ::-webkit-scrollbar-thumb { background: #e7e0cf; border-radius: 8px; }
+  .no-scrollbar { scrollbar-width: none; }
   .no-scrollbar::-webkit-scrollbar { display:none; }
-  .switch { appearance:none; width:44px; height:24px; border-radius:999px; background:#334155; position:relative; cursor:pointer; transition:.25s; flex-shrink:0; }
-  .switch::after { content:''; position:absolute; top:3px; left:3px; width:18px; height:18px; border-radius:50%; background:#fff; transition:.25s; }
-  .switch:checked { background: linear-gradient(90deg,#7c3aed,#22d3ee); }
+  .switch { appearance:none; -webkit-appearance:none; width:44px; height:24px; border-radius:999px; background:#d6d3d1; position:relative; cursor:pointer; transition:.25s; flex-shrink:0; }
+  .switch::after { content:''; position:absolute; top:3px; left:3px; width:18px; height:18px; border-radius:50%; background:#fff; transition:.25s; box-shadow:0 1px 3px rgba(0,0,0,.2); }
+  .switch:checked { background: linear-gradient(90deg,#b8892b,#e3c16f); }
   .switch:checked::after { left:23px; }
-  .pin-dot { width:14px; height:14px; border-radius:50%; border:2px solid #4c4f7a; transition:.2s; }
-  .pin-dot.on { background:#a855f7; border-color:#a855f7; box-shadow:0 0 14px #a855f7; }
-  .key { transition: transform .1s, background .2s; }
+  .pin-dot { width:14px; height:14px; border-radius:50%; border:2px solid #d6d3d1; transition:.2s; }
+  .pin-dot.on { background:#c9a227; border-color:#c9a227; box-shadow:0 0 12px rgba(201,162,39,.6); }
+  .key { transition: transform .1s, background .2s; color:#1c1917; }
   .key:active { transform: scale(.92); }
-  /* SweetAlert2 dark polish */
-  .swal2-popup { border:1px solid rgba(255,255,255,.08) !important; border-radius:20px !important; font-family:'Plus Jakarta Sans',sans-serif !important; }
-  .swal2-title { font-family:'Chakra Petch',sans-serif !important; }
-  .swal2-input, .swal2-select, .swal2-textarea { background:#0b0e20 !important; color:#e5e7eb !important; border:1px solid #2a2f5c !important; border-radius:12px !important; }
-  .sw-field { display:block; width:100%; background:#0b0e20; border:1px solid #2a2f5c; border-radius:12px; padding:10px 12px; color:#e5e7eb; font-size:14px; outline:none; }
-  .sw-field:focus { border-color:#a855f7; }
-  .sw-label { display:block; text-align:left; font-size:12px; color:#94a3b8; margin:12px 0 6px; font-weight:600; }
+  /* SweetAlert2 – tema putih */
+  .swal2-popup { border:1px solid #ece7db !important; border-radius:20px !important; font-family:'Plus Jakarta Sans',sans-serif !important; }
+  .swal2-title { font-family:'Chakra Petch',sans-serif !important; color:#1c1917 !important; }
+  .swal2-input, .swal2-select, .swal2-textarea { background:#fafaf9 !important; color:#292524 !important; border:1px solid #e7e5e4 !important; border-radius:12px !important; }
+  .swal2-checkbox { background:transparent !important; }
+  .swal2-checkbox input { accent-color:#c9a227; }
+  .swal2-timer-progress-bar { background:#c9a227 !important; }
+  .sw-field { display:block; width:100%; background:#fafaf9; border:1px solid #e7e5e4; border-radius:12px; padding:10px 12px; color:#292524; font-size:14px; outline:none; }
+  .sw-field:focus { border-color:#c9a227; }
+  .sw-label { display:block; text-align:left; font-size:12px; color:#78716c; margin:12px 0 6px; font-weight:600; }
+  h1, h2, h3, .font-display { color:#1c1917; }
+
+  /* ===== RESPONSIF HP ===== */
+  .safe-b { padding-bottom: env(safe-area-inset-bottom); }
+  @media (max-width: 767px) {
+    body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+    /* cegah iPhone auto-zoom saat mengetik */
+    input, select, textarea, .sw-field { font-size:16px !important; }
+    .swal2-popup { width: calc(100vw - 24px) !important; padding: 1.1em .85em 1.2em !important; }
+    .swal2-title { font-size: 1.3em !important; }
+    .swal2-html-container { margin: .8em .4em 0 !important; font-size: .95em !important; }
+    .swal2-actions { width:100%; flex-wrap: wrap; }
+    .swal2-actions button { flex: 1 1 auto; margin: .3em !important; }
+    .game-card:hover { transform:none; }
+  }
+  @media (max-width: 359px) {
+    .xs-tight { padding-left:.75rem !important; padding-right:.75rem !important; }
+  }
+  @media (max-height: 640px) {
+    .key { height: 3.25rem !important; }
+  }
 </style>
 </head>
 
-<body class="text-slate-200 font-sans antialiased min-h-screen overflow-x-hidden">
+<body class="text-stone-700 font-sans antialiased min-h-screen overflow-x-hidden">
 <div class="grid-bg fixed inset-0 -z-10 pointer-events-none"></div>
 
 <!-- DEMO BAR -->
-<div id="demoBar" class="hidden bg-amber-500/15 border-b border-amber-400/30 text-amber-200 text-xs sm:text-sm px-4 py-2 text-center">
+<div id="demoBar" class="hidden bg-amber-50 border-b border-amber-200 text-amber-800 text-xs sm:text-sm px-4 py-2 text-center">
   <b>MODE DEMO</b> — data tersimpan di browser ini. Isi <code class="font-mono">SUPABASE_URL</code> &amp; <code class="font-mono">SUPABASE_ANON_KEY</code> di CONFIG untuk mode live.
 </div>
 
 <!-- NAVBAR -->
-<header id="nav" class="sticky top-0 z-40 glass border-x-0 border-t-0">
-  <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
-    <button id="logo" class="flex items-center gap-2.5 select-none" aria-label="GOGOSTORE">
-      <span class="w-10 h-10 rounded-xl btn-neon grid place-items-center"><i data-lucide="gamepad-2" class="w-5 h-5 text-white"></i></span>
-      <span class="font-display text-xl font-bold tracking-wider">GOGO<span class="text-grad">STORE</span></span>
+<header id="nav" class="sticky top-0 z-40 glass border-x-0 border-t-0" style="padding-top:env(safe-area-inset-top)">
+  <div class="max-w-7xl mx-auto px-4 xs-tight h-14 sm:h-16 flex items-center justify-between gap-3">
+    <button id="logo" class="flex items-center gap-2.5 select-none" aria-label="ANCUASTORE">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl btn-neon grid place-items-center"><i data-lucide="gamepad-2" class="w-5 h-5 text-amber-300"></i></span>
+      <span class="font-display text-lg sm:text-xl font-bold tracking-wider">ANCUA<span class="text-grad">STORE</span></span>
     </button>
-    <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-300">
-      <a href="#beranda" class="hover:text-white">Beranda</a>
-      <a href="#games" class="hover:text-white">Daftar Game</a>
-      <a href="#cek" class="hover:text-white">Cek Pesanan</a>
-      <a href="#ketentuan" class="hover:text-white">Ketentuan</a>
+    <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-stone-600">
+      <a href="#beranda" class="hover:text-stone-900">Beranda</a>
+      <a href="#games" class="hover:text-stone-900">Daftar Game</a>
+      <a href="#cek" class="hover:text-stone-900">Cek Pesanan</a>
+      <a href="#ketentuan" class="hover:text-stone-900">Ketentuan</a>
     </nav>
-    <button data-contact class="flex items-center gap-2 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 px-3.5 py-2 text-sm font-bold hover:bg-emerald-500/25">
+    <button data-contact class="flex items-center gap-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 px-3.5 py-2 text-sm font-bold hover:bg-emerald-100">
       <i data-lucide="message-circle" class="w-4 h-4"></i><span class="hidden sm:inline">Hubungi Admin</span>
     </button>
   </div>
   <!-- TICKER -->
-  <div class="border-t border-white/5 bg-black/30">
-    <div class="max-w-7xl mx-auto flex items-center gap-3 px-4 h-10">
-      <span class="flex items-center gap-1.5 shrink-0 text-[11px] font-extrabold tracking-widest text-rose-300 bg-rose-500/15 border border-rose-400/30 rounded-md px-2 py-0.5">
-        <span class="w-1.5 h-1.5 rounded-full bg-rose-400 animate-pulse"></span>LIVE
+  <div class="border-t border-stone-100 bg-stone-50">
+    <div class="max-w-7xl mx-auto flex items-center gap-3 px-4 h-9 sm:h-10">
+      <span class="flex items-center gap-1.5 shrink-0 text-[11px] font-extrabold tracking-widest text-amber-700 bg-amber-50 border border-amber-200 rounded-md px-2 py-0.5">
+        <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>LIVE
       </span>
       <div class="ticker-mask overflow-hidden flex-1">
-        <div id="tickerTrack" class="flex w-max gap-10 text-sm whitespace-nowrap"></div>
+        <div id="tickerTrack" class="flex w-max gap-8 sm:gap-10 text-xs sm:text-sm whitespace-nowrap"></div>
       </div>
     </div>
   </div>
@@ -133,79 +161,48 @@
 
 <main>
   <!-- HERO / BANNER -->
-  <section id="beranda" class="max-w-7xl mx-auto px-4 pt-6">
-    <div class="swiper heroSwiper rounded-3xl overflow-hidden border border-white/10">
-      <div class="swiper-wrapper">
-        <div class="swiper-slide">
-          <div class="relative h-[220px] sm:h-[340px] bg-[radial-gradient(circle_at_80%_30%,#22d3ee55,transparent_45%),linear-gradient(120deg,#1e1b4b,#4c1d95_55%,#0e7490)] p-6 sm:p-12 flex items-center">
-            <div class="slide-txt max-w-xl">
-              <span class="inline-flex items-center gap-1.5 text-xs font-bold bg-white/10 rounded-full px-3 py-1 mb-3"><i data-lucide="zap" class="w-3.5 h-3.5 text-gold"></i> Proses 1–5 Menit</span>
-              <h1 class="font-display text-3xl sm:text-5xl font-bold leading-tight">Top Up Kilat,<br/><span class="text-grad">Harga Bersahabat</span></h1>
-              <p class="mt-3 text-slate-300 text-sm sm:text-base">26+ game favorit siap kamu isi sekarang juga.</p>
-            </div>
-            <i data-lucide="gem" class="absolute right-6 sm:right-16 bottom-6 sm:bottom-12 w-28 h-28 sm:w-52 sm:h-52 text-white/15 float-icon"></i>
-          </div>
-        </div>
-        <div class="swiper-slide">
-          <div class="relative h-[220px] sm:h-[340px] bg-[radial-gradient(circle_at_80%_40%,#fbbf2455,transparent_45%),linear-gradient(120deg,#1f0a3d,#7c2d12_60%,#b45309)] p-6 sm:p-12 flex items-center">
-            <div class="slide-txt max-w-xl">
-              <span class="inline-flex items-center gap-1.5 text-xs font-bold bg-white/10 rounded-full px-3 py-1 mb-3"><i data-lucide="flame" class="w-3.5 h-3.5 text-orange-300"></i> Paling Laris</span>
-              <h2 class="font-display text-3xl sm:text-5xl font-bold leading-tight">Diamond MLBB &amp;<br/><span class="text-gold">Free Fire</span> Termurah</h2>
-              <p class="mt-3 text-slate-200/80 text-sm sm:text-base">Push rank tanpa nunggu lama.</p>
-            </div>
-            <i data-lucide="swords" class="absolute right-6 sm:right-16 bottom-6 sm:bottom-12 w-28 h-28 sm:w-52 sm:h-52 text-white/15 float-icon"></i>
-          </div>
-        </div>
-        <div class="swiper-slide">
-          <div class="relative h-[220px] sm:h-[340px] bg-[radial-gradient(circle_at_80%_30%,#a855f766,transparent_45%),linear-gradient(120deg,#022c22,#0f766e_55%,#1e3a8a)] p-6 sm:p-12 flex items-center">
-            <div class="slide-txt max-w-xl">
-              <span class="inline-flex items-center gap-1.5 text-xs font-bold bg-white/10 rounded-full px-3 py-1 mb-3"><i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-300"></i> Aman &amp; Terpercaya</span>
-              <h2 class="font-display text-3xl sm:text-5xl font-bold leading-tight">Invoice Langsung<br/><span class="text-cyan2">ke WhatsApp</span></h2>
-              <p class="mt-3 text-slate-200/80 text-sm sm:text-base">Setiap pesanan tercatat dan bisa kamu lacak kapan saja.</p>
-            </div>
-            <i data-lucide="receipt-text" class="absolute right-6 sm:right-16 bottom-6 sm:bottom-12 w-28 h-28 sm:w-52 sm:h-52 text-white/15 float-icon"></i>
-          </div>
-        </div>
-      </div>
+  <section id="beranda" class="max-w-7xl mx-auto px-4 xs-tight pt-4 sm:pt-6 scroll-mt-28">
+    <div class="swiper heroSwiper rounded-2xl sm:rounded-3xl overflow-hidden border border-amber-200/70 shadow-[0_10px_30px_-18px_rgba(168,123,22,.5)]">
+      <div class="swiper-wrapper" id="bannerWrap"></div>
       <div class="swiper-pagination"></div>
     </div>
 
     <!-- Feature strip -->
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-5" id="features">
-      <div class="feat glass rounded-2xl p-4 flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-violet-500/15 grid place-items-center"><i data-lucide="zap" class="w-5 h-5 text-violet-300"></i></span><div><p class="font-bold text-sm">Proses Cepat</p><p class="text-xs text-slate-400">Terhubung Digiflazz</p></div></div>
-      <div class="feat glass rounded-2xl p-4 flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-amber-500/15 grid place-items-center"><i data-lucide="badge-percent" class="w-5 h-5 text-amber-300"></i></span><div><p class="font-bold text-sm">Harga Hemat</p><p class="text-xs text-slate-400">Tanpa biaya tambahan</p></div></div>
-      <div class="feat glass rounded-2xl p-4 flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-emerald-500/15 grid place-items-center"><i data-lucide="shield-check" class="w-5 h-5 text-emerald-300"></i></span><div><p class="font-bold text-sm">Aman 100%</p><p class="text-xs text-slate-400">Cukup ID, tanpa password</p></div></div>
-      <div class="feat glass rounded-2xl p-4 flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-cyan-500/15 grid place-items-center"><i data-lucide="headset" class="w-5 h-5 text-cyan-300"></i></span><div><p class="font-bold text-sm">CS Responsif</p><p class="text-xs text-slate-400">Via WhatsApp</p></div></div>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3 mt-4 sm:mt-5" id="features">
+      <div class="feat glass rounded-2xl p-3 sm:p-4 flex items-center gap-2.5 sm:gap-3"><span class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-amber-50 grid place-items-center"><i data-lucide="zap" class="w-5 h-5 text-amber-600"></i></span><div class="min-w-0"><p class="font-bold text-xs sm:text-sm text-stone-900">Proses Cepat</p><p class="text-[11px] sm:text-xs text-stone-500 leading-tight">Terhubung Digiflazz</p></div></div>
+      <div class="feat glass rounded-2xl p-3 sm:p-4 flex items-center gap-2.5 sm:gap-3"><span class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-amber-50 grid place-items-center"><i data-lucide="badge-percent" class="w-5 h-5 text-amber-700"></i></span><div class="min-w-0"><p class="font-bold text-xs sm:text-sm text-stone-900">Harga Hemat</p><p class="text-[11px] sm:text-xs text-stone-500 leading-tight">Tanpa biaya tambahan</p></div></div>
+      <div class="feat glass rounded-2xl p-3 sm:p-4 flex items-center gap-2.5 sm:gap-3"><span class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-emerald-50 grid place-items-center"><i data-lucide="shield-check" class="w-5 h-5 text-emerald-700"></i></span><div class="min-w-0"><p class="font-bold text-xs sm:text-sm text-stone-900">Aman 100%</p><p class="text-[11px] sm:text-xs text-stone-500 leading-tight">Cukup ID, tanpa password</p></div></div>
+      <div class="feat glass rounded-2xl p-3 sm:p-4 flex items-center gap-2.5 sm:gap-3"><span class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-amber-50 grid place-items-center"><i data-lucide="headset" class="w-5 h-5 text-amber-600"></i></span><div class="min-w-0"><p class="font-bold text-xs sm:text-sm text-stone-900">CS Responsif</p><p class="text-[11px] sm:text-xs text-stone-500 leading-tight">Via WhatsApp</p></div></div>
     </div>
   </section>
 
   <!-- GAMES -->
-  <section id="games" class="max-w-7xl mx-auto px-4 mt-14">
+  <section id="games" class="max-w-7xl mx-auto px-4 xs-tight mt-10 sm:mt-14 scroll-mt-28">
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
       <div>
-        <p class="text-xs font-bold tracking-[.3em] text-violet-300">PILIH GAME</p>
-        <h2 class="font-display text-3xl font-bold mt-1">Mau top up game apa hari ini?</h2>
+        <p class="text-xs font-bold tracking-[.3em] text-amber-600">PILIH GAME</p>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold mt-1">Mau top up game apa hari ini?</h2>
       </div>
       <label class="relative w-full md:w-80">
-        <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
-        <input id="searchGame" type="search" placeholder="Cari game…" class="w-full glass rounded-xl pl-10 pr-4 py-2.5 text-sm outline-none focus:border-violet-500" />
+        <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-500"></i>
+        <input id="searchGame" type="search" placeholder="Cari game…" class="w-full glass rounded-xl pl-10 pr-4 py-2.5 text-sm outline-none focus:border-amber-500" />
       </label>
     </div>
     <div id="catBar" class="flex gap-2 overflow-x-auto no-scrollbar mt-5 pb-1"></div>
-    <div id="gameGrid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-3 sm:gap-4 mt-5"></div>
-    <p id="gameEmpty" class="hidden text-center text-slate-400 py-10">Game tidak ditemukan.</p>
+    <div id="gameGrid" class="grid grid-cols-2 min-[360px]:grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-2.5 sm:gap-4 mt-5"></div>
+    <p id="gameEmpty" class="hidden text-center text-stone-500 py-10">Game tidak ditemukan.</p>
   </section>
 
   <!-- CEK PESANAN -->
-  <section id="cek" class="max-w-3xl mx-auto px-4 mt-16">
-    <div class="glass rounded-3xl p-6 sm:p-8">
+  <section id="cek" class="max-w-3xl mx-auto px-4 xs-tight mt-12 sm:mt-16 scroll-mt-28">
+    <div class="glass rounded-2xl sm:rounded-3xl p-4 sm:p-8">
       <div class="flex items-center gap-3">
-        <span class="w-11 h-11 rounded-xl bg-cyan-500/15 grid place-items-center"><i data-lucide="file-search" class="w-5 h-5 text-cyan-300"></i></span>
-        <div><h2 class="font-display text-2xl font-bold">Cek Pesanan</h2><p class="text-sm text-slate-400">Masukkan nomor invoice untuk melihat status.</p></div>
+        <span class="w-11 h-11 rounded-xl bg-amber-50 grid place-items-center"><i data-lucide="file-search" class="w-5 h-5 text-amber-600"></i></span>
+        <div><h2 class="font-display text-2xl font-bold">Cek Pesanan</h2><p class="text-sm text-stone-500">Masukkan nomor invoice untuk melihat status.</p></div>
       </div>
       <form id="cekForm" class="mt-5 flex gap-2">
-        <input id="cekInput" required placeholder="Contoh: GOGO-261202-AB12C" class="flex-1 bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-sm font-mono uppercase outline-none focus:border-violet-500" />
-        <button class="btn-neon rounded-xl px-5 font-bold text-sm text-white flex items-center gap-2"><i data-lucide="search" class="w-4 h-4"></i><span class="hidden sm:inline">Cek</span></button>
+        <input id="cekInput" required placeholder="ANCUA-261202-AB12C" class="flex-1 min-w-0 bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-sm font-mono uppercase outline-none focus:border-amber-500" />
+        <button class="btn-neon shrink-0 rounded-xl px-4 sm:px-5 font-bold text-sm text-white flex items-center gap-2"><i data-lucide="search" class="w-4 h-4"></i><span class="hidden sm:inline">Cek</span></button>
       </form>
       <div id="myInvoices" class="flex flex-wrap gap-2 mt-3"></div>
       <div id="cekResult" class="mt-5"></div>
@@ -213,27 +210,28 @@
   </section>
 
   <!-- KETENTUAN -->
-  <section id="ketentuan" class="max-w-5xl mx-auto px-4 mt-16">
-    <div class="rounded-3xl border border-rose-400/30 bg-gradient-to-br from-rose-500/10 to-amber-500/5 p-6 sm:p-8">
+  <section id="ketentuan" class="max-w-5xl mx-auto px-4 xs-tight mt-12 sm:mt-16 scroll-mt-28">
+    <div class="rounded-2xl sm:rounded-3xl border border-rose-200 bg-gradient-to-br from-rose-50 to-amber-50/60 p-4 sm:p-8">
       <div class="flex items-center gap-3">
-        <span class="w-11 h-11 rounded-xl bg-rose-500/20 grid place-items-center"><i data-lucide="triangle-alert" class="w-5 h-5 text-rose-300"></i></span>
-        <h2 class="font-display text-2xl font-bold">Catatan Penting Sebelum Membeli</h2>
+        <span class="w-11 h-11 shrink-0 rounded-xl bg-rose-100 grid place-items-center"><i data-lucide="triangle-alert" class="w-5 h-5 text-rose-600"></i></span>
+        <h2 class="font-display text-lg sm:text-2xl font-bold leading-tight">Catatan Penting Sebelum Membeli</h2>
       </div>
-      <ul class="mt-5 space-y-3 text-sm text-slate-300">
-        <li class="flex gap-3"><i data-lucide="circle-alert" class="w-4 h-4 text-rose-300 mt-0.5 shrink-0"></i><span>Pastikan <b>User ID, Zone ID / Server</b> yang kamu masukkan sudah <b>benar</b>. Periksa ulang sebelum menekan tombol beli.</span></li>
-        <li class="flex gap-3"><i data-lucide="ban" class="w-4 h-4 text-rose-300 mt-0.5 shrink-0"></i><span>Jika terjadi <b>kesalahan input ID</b> atau data lainnya, dan diamond/item <b>sudah berhasil diproses</b> serta ID tersebut <b>terdeteksi</b> oleh sistem game, maka <b class="text-rose-300">DANA TIDAK DAPAT DIKEMBALIKAN</b>.</span></li>
-        <li class="flex gap-3"><i data-lucide="gamepad" class="w-4 h-4 text-rose-300 mt-0.5 shrink-0"></i><span>Ketentuan ini <b>berlaku untuk semua permainan</b> yang tersedia di GOGOSTORE.</span></li>
-        <li class="flex gap-3"><i data-lucide="receipt" class="w-4 h-4 text-amber-300 mt-0.5 shrink-0"></i><span>Simpan nomor invoice dan kirimkan bukti pembayaran ke WhatsApp admin agar pesanan segera diproses.</span></li>
+      <ul class="mt-5 space-y-3 text-sm text-stone-600">
+        <li class="flex gap-3"><i data-lucide="circle-alert" class="w-4 h-4 text-rose-600 mt-0.5 shrink-0"></i><span>Pastikan <b>User ID, Zone ID / Server</b> yang kamu masukkan sudah <b>benar</b>. Periksa ulang sebelum menekan tombol beli.</span></li>
+        <li class="flex gap-3"><i data-lucide="ban" class="w-4 h-4 text-rose-600 mt-0.5 shrink-0"></i><span>Jika terjadi <b>kesalahan input ID</b> atau data lainnya, dan diamond/item <b>sudah berhasil diproses</b> serta ID tersebut <b>terdeteksi</b> oleh sistem game, maka <b class="text-rose-600">DANA TIDAK DAPAT DIKEMBALIKAN</b>.</span></li>
+        <li class="flex gap-3"><i data-lucide="gamepad" class="w-4 h-4 text-rose-600 mt-0.5 shrink-0"></i><span>Ketentuan ini <b>berlaku untuk semua permainan</b> yang tersedia di ANCUASTORE.</span></li>
+        <li class="flex gap-3"><i data-lucide="receipt" class="w-4 h-4 text-amber-700 mt-0.5 shrink-0"></i><span>Simpan nomor invoice dan kirimkan bukti pembayaran ke WhatsApp admin agar pesanan segera diproses.</span></li>
       </ul>
     </div>
   </section>
 </main>
 
-<footer class="mt-20 border-t border-white/5">
-  <div class="max-w-7xl mx-auto px-4 py-10 grid md:grid-cols-3 gap-8 text-sm">
+<footer class="mt-16 sm:mt-20 border-t border-amber-200/60 bg-white">
+  <div class="gold-line"></div>
+  <div class="max-w-7xl mx-auto px-4 xs-tight py-8 sm:py-10 grid md:grid-cols-3 gap-6 sm:gap-8 text-sm">
     <div>
-      <p class="font-display text-xl font-bold tracking-wider">GOGO<span class="text-grad">STORE</span></p>
-      <p class="text-slate-400 mt-2">Platform top up game cepat, murah, dan terpercaya.</p>
+      <p class="font-display text-xl font-bold tracking-wider">ANCUA<span class="text-grad">STORE</span></p>
+      <p class="text-stone-500 mt-2">Platform top up game cepat, murah, dan terpercaya.</p>
     </div>
     <div>
       <p class="font-bold mb-2">Metode Pembayaran</p>
@@ -244,18 +242,29 @@
       <button data-contact class="inline-flex items-center gap-2 rounded-xl bg-emerald-500 text-emerald-950 px-4 py-2.5 font-bold hover:bg-emerald-400"><i data-lucide="message-circle" class="w-4 h-4"></i> Chat Admin via WhatsApp</button>
     </div>
   </div>
-  <p class="text-center text-xs text-slate-500 pb-8">© <span id="yr"></span> GOGOSTORE. Semua merek dagang milik pemiliknya masing-masing.</p>
+  <p class="text-center text-xs text-stone-400 pb-8">© <span id="yr"></span> ANCUASTORE. Semua merek dagang milik pemiliknya masing-masing.</p>
 </footer>
 
-<!-- Floating WA -->
-<button data-contact class="fixed bottom-5 right-5 z-30 w-14 h-14 rounded-full bg-emerald-500 text-white grid place-items-center shadow-[0_10px_30px_-5px_rgba(16,185,129,.7)] hover:scale-105 transition" aria-label="Hubungi Admin">
+<!-- Floating WA (desktop/tablet) -->
+<button data-contact class="hidden md:grid fixed bottom-6 right-6 z-30 w-14 h-14 rounded-full bg-emerald-500 text-white place-items-center shadow-[0_10px_30px_-5px_rgba(16,185,129,.6)] hover:scale-105 transition" aria-label="Hubungi Admin">
   <i data-lucide="message-circle-more" class="w-6 h-6"></i>
 </button>
 
+<!-- Bottom nav (HP) -->
+<nav id="bottomNav" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-amber-200/70 safe-b">
+  <div class="grid grid-cols-4 h-16 text-[11px] font-semibold text-stone-500">
+    <a href="#beranda" class="flex flex-col items-center justify-center gap-1 active:text-amber-700"><i data-lucide="house" class="w-5 h-5"></i>Beranda</a>
+    <a href="#games" class="flex flex-col items-center justify-center gap-1 active:text-amber-700"><i data-lucide="gamepad-2" class="w-5 h-5"></i>Game</a>
+    <a href="#cek" class="flex flex-col items-center justify-center gap-1 active:text-amber-700"><i data-lucide="file-search" class="w-5 h-5"></i>Cek Pesanan</a>
+    <button data-contact class="flex flex-col items-center justify-center gap-1 text-emerald-600"><i data-lucide="message-circle" class="w-5 h-5"></i>Bantuan</button>
+  </div>
+</nav>
+
 <!-- ORDER MODAL -->
 <div id="orderModal" class="fixed inset-0 z-50 hidden">
-  <div class="om-overlay absolute inset-0 bg-black/70 backdrop-blur-sm" data-close-order></div>
-  <div class="om-panel absolute inset-x-0 bottom-0 sm:inset-auto sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 w-full sm:w-[640px] max-h-[92vh] flex flex-col bg-panel border border-white/10 rounded-t-3xl sm:rounded-3xl overflow-hidden">
+  <div class="om-overlay absolute inset-0 bg-stone-900/40 backdrop-blur-sm" data-close-order></div>
+  <div class="om-panel absolute inset-x-0 bottom-0 sm:inset-auto sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 w-full sm:w-[640px] max-h-[92vh] max-h-[92dvh] flex flex-col bg-panel border border-stone-200 rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl">
+    <div class="sm:hidden mx-auto mt-2 mb-1 w-10 h-1.5 rounded-full bg-stone-300"></div>
     <div id="orderBody" class="flex flex-col min-h-0 flex-1"></div>
   </div>
 </div>
@@ -264,12 +273,12 @@
 <div id="adminModal" class="fixed inset-0 z-50 hidden bg-ink">
   <div class="grid-bg absolute inset-0 pointer-events-none"></div>
   <!-- PIN -->
-  <div id="pinView" class="relative h-full grid place-items-center px-4">
+  <div id="pinView" class="relative h-full overflow-y-auto grid place-items-center px-4 py-10">
     <div class="w-full max-w-xs text-center">
-      <button data-close-admin class="absolute top-5 right-5 w-10 h-10 rounded-xl glass grid place-items-center"><i data-lucide="x" class="w-5 h-5"></i></button>
-      <span class="w-16 h-16 mx-auto rounded-2xl btn-neon grid place-items-center"><i data-lucide="lock-keyhole" class="w-7 h-7 text-white"></i></span>
+      <button data-close-admin class="fixed top-4 right-4 z-10 w-10 h-10 rounded-xl glass grid place-items-center"><i data-lucide="x" class="w-5 h-5"></i></button>
+      <span class="w-16 h-16 mx-auto rounded-2xl btn-neon grid place-items-center"><i data-lucide="lock-keyhole" class="w-7 h-7 text-amber-300"></i></span>
       <h2 class="font-display text-2xl font-bold mt-4">Developer Access</h2>
-      <p class="text-sm text-slate-400 mt-1">Masukkan 6 digit PIN admin</p>
+      <p class="text-sm text-stone-500 mt-1">Masukkan 6 digit PIN admin</p>
       <div id="pinDots" class="flex justify-center gap-3 mt-6"></div>
       <div id="pinPad" class="grid grid-cols-3 gap-3 mt-8"></div>
     </div>
@@ -277,20 +286,20 @@
   <!-- DASHBOARD -->
   <div id="dashView" class="relative h-full hidden flex-col">
     <div class="glass border-x-0 border-t-0">
-      <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="max-w-7xl mx-auto px-4 xs-tight h-14 sm:h-16 flex items-center justify-between gap-2" style="margin-top:env(safe-area-inset-top)">
         <div class="flex items-center gap-2.5">
-          <span class="w-9 h-9 rounded-xl btn-neon grid place-items-center"><i data-lucide="layout-dashboard" class="w-4 h-4 text-white"></i></span>
-          <div><p class="font-display font-bold leading-none">Dashboard Admin</p><p class="text-[11px] text-slate-400" id="dashMode"></p></div>
+          <span class="w-9 h-9 rounded-xl btn-neon grid place-items-center"><i data-lucide="layout-dashboard" class="w-4 h-4 text-amber-300"></i></span>
+          <div><p class="font-display font-bold leading-none">Dashboard Admin</p><p class="text-[11px] text-stone-500" id="dashMode"></p></div>
         </div>
         <div class="flex items-center gap-2">
           <button id="dashRefresh" class="w-10 h-10 rounded-xl glass grid place-items-center" title="Muat ulang"><i data-lucide="refresh-cw" class="w-4 h-4"></i></button>
-          <button id="dashLogout" class="h-10 px-3 rounded-xl bg-rose-500/15 border border-rose-400/30 text-rose-300 text-sm font-bold flex items-center gap-2"><i data-lucide="log-out" class="w-4 h-4"></i><span class="hidden sm:inline">Keluar</span></button>
+          <button id="dashLogout" class="h-10 px-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 text-sm font-bold flex items-center gap-2"><i data-lucide="log-out" class="w-4 h-4"></i><span class="hidden sm:inline">Keluar</span></button>
         </div>
       </div>
     </div>
     <div class="flex-1 overflow-y-auto">
-      <div class="max-w-7xl mx-auto px-4 py-6">
-        <div id="dashStats" class="grid grid-cols-2 lg:grid-cols-5 gap-3"></div>
+      <div class="max-w-7xl mx-auto px-4 xs-tight py-4 sm:py-6 safe-b">
+        <div id="dashStats" class="grid grid-cols-2 lg:grid-cols-5 gap-2 sm:gap-3"></div>
         <div id="dashTabs" class="flex gap-2 mt-6 overflow-x-auto no-scrollbar"></div>
         <div id="dashContent" class="mt-5 pb-16"></div>
       </div>
@@ -303,12 +312,37 @@
    KONFIGURASI — isi bagian ini untuk mode LIVE
    ===================================================================== */
 const CONFIG = {
-  SUPABASE_URL: 'https://pcwlmwzllmermdwtqmaz.supabase.co',            // contoh: https://xxxx.supabase.co
+  SUPABASE_URL: 'https://pcwlmwzllmermdwtqmaz.supabase.co', // contoh: https://xxxx.supabase.co
   SUPABASE_ANON_KEY: 'sb_publishable_HLCCOSiNkFm3rxw-c2iUtA_O7jZbYhi',       // anon public key dari Supabase
   EDGE_FUNCTION: 'digiflazz-topup',
   ADMIN_WA_DEFAULT: '62877270536', // dipakai jika belum diatur di dashboard
   DEMO_PIN: '123456'           // HANYA untuk mode demo (tanpa Supabase)
 };
+/* =====================================================================
+   BANNER — ganti / tambah / hapus slide di sini
+   img   : link gambar banner (disarankan 1600x600 px). Kosongkan '' = pakai warna gradasi.
+   title / subtitle / badge : teks di atas banner. Kosongkan jika gambar sudah ada tulisannya.
+   link  : (opsional) tujuan saat banner diklik, contoh '#games'
+   ===================================================================== */
+const BANNERS = [
+  { img: '', badge: 'Proses 1–5 Menit', title: 'Top Up Kilat,<br/><span class="text-grad">Harga Bersahabat</span>', subtitle: '26+ game favorit siap kamu isi sekarang juga.', icon: 'gem', bg: 'radial-gradient(circle at 85% 25%,rgba(227,193,111,.45),transparent 45%),linear-gradient(120deg,#ffffff,#fdf8ec 55%,#f6e7c4)', link: '#games' },
+  { img: '', badge: 'Paling Laris', title: 'Diamond MLBB &amp;<br/><span class="text-gold">Free Fire</span> Termurah', subtitle: 'Push rank tanpa nunggu lama.', icon: 'swords', bg: 'radial-gradient(circle at 85% 40%,rgba(212,175,55,.40),transparent 45%),linear-gradient(120deg,#fffdf7,#fbf1dc 60%,#f1dca9)', link: '#games' },
+  { img: '', badge: 'Aman &amp; Terpercaya', title: 'Invoice Langsung<br/><span class="text-cyan2">ke WhatsApp</span>', subtitle: 'Setiap pesanan tercatat dan bisa kamu lacak kapan saja.', icon: 'receipt-text', bg: 'radial-gradient(circle at 85% 30%,rgba(227,193,111,.40),transparent 45%),linear-gradient(120deg,#ffffff,#f9f6ef 55%,#efe4cc)', link: '#cek' }
+];
+
+/* =====================================================================
+   GAMBAR / LOGO GAME — isi link gambar (persegi, min. 300x300 px).
+   Yang dikosongkan tetap memakai ikon + warna gradasi bawaan.
+   Bisa pakai link online atau file lokal, contoh: 'img/mlbb.png'
+   ===================================================================== */
+const GAME_IMAGES = {
+  freefire: '', mobilelegend: '', pubgmobile: '', callofdutymobile: '', sausageman: '',
+  freefiremax: '', honorofkings: '', arenaofvalor: '', racingmaster: '', crossfire: '',
+  footballmaster2: '', amongus: '', bloodstrike: '', heartopia: '', stumbleguys: '',
+  smashlegend: '', lastwarsurvival: '', kingshot: '', dragoncity: '', fcmobile: '',
+  deltaforce: '', zepeto: '', genshinimpact: '', arenabreakout: '', oncehuman: '', wherewindsmeet: ''
+};
+
 const DEMO = !CONFIG.SUPABASE_URL || !CONFIG.SUPABASE_ANON_KEY;
 
 /* =====================================================================
@@ -362,18 +396,18 @@ const productsOf = g => (TIERS[g.code] || DEFAULT_TIERS).map(([amount, price]) =
 }));
 
 const DEFAULT_PAYMENTS = [
-  { name:'DANA',      type:'ewallet', account_number:'081234567890', account_name:'GOGOSTORE', active:true, sort:1 },
-  { name:'OVO',       type:'ewallet', account_number:'081234567890', account_name:'GOGOSTORE', active:true, sort:2 },
-  { name:'GoPay',     type:'ewallet', account_number:'081234567890', account_name:'GOGOSTORE', active:true, sort:3 },
-  { name:'ShopeePay', type:'ewallet', account_number:'081234567890', account_name:'GOGOSTORE', active:true, sort:4 },
-  { name:'QRIS',      type:'qris',    account_number:'Minta QRIS via WhatsApp', account_name:'GOGOSTORE', active:true, sort:5 },
-  { name:'BCA',       type:'bank',    account_number:'1234567890', account_name:'GOGOSTORE', active:true, sort:6 }
+  { name:'DANA',      type:'ewallet', account_number:'081234567890', account_name:'ANCUASTORE', active:true, sort:1 },
+  { name:'OVO',       type:'ewallet', account_number:'081234567890', account_name:'ANCUASTORE', active:true, sort:2 },
+  { name:'GoPay',     type:'ewallet', account_number:'081234567890', account_name:'ANCUASTORE', active:true, sort:3 },
+  { name:'ShopeePay', type:'ewallet', account_number:'081234567890', account_name:'ANCUASTORE', active:true, sort:4 },
+  { name:'QRIS',      type:'qris',    account_number:'Minta QRIS via WhatsApp', account_name:'ANCUASTORE', active:true, sort:5 },
+  { name:'BCA',       type:'bank',    account_number:'1234567890', account_name:'ANCUASTORE', active:true, sort:6 }
 ];
 const PAY_ICON = { ewallet:'wallet', bank:'landmark', qris:'qr-code', pulsa:'smartphone', other:'credit-card' };
 const STATUS = {
-  pending: { label:'Pending',  cls:'bg-amber-500/15 text-amber-300 border-amber-400/30',     icon:'clock' },
-  success: { label:'Berhasil', cls:'bg-emerald-500/15 text-emerald-300 border-emerald-400/30', icon:'circle-check' },
-  failed:  { label:'Gagal',    cls:'bg-rose-500/15 text-rose-300 border-rose-400/30',         icon:'circle-x' }
+  pending: { label:'Pending',  cls:'bg-amber-50 text-amber-700 border-amber-200',     icon:'clock' },
+  success: { label:'Berhasil', cls:'bg-emerald-50 text-emerald-700 border-emerald-200', icon:'circle-check' },
+  failed:  { label:'Gagal',    cls:'bg-rose-50 text-rose-600 border-rose-200',         icon:'circle-x' }
 };
 const REFUND_NOTE = 'Kesalahan input ID / data lainnya menjadi tanggung jawab pembeli. Jika item sudah berhasil diproses dan ID terdeteksi, DANA TIDAK DAPAT DIKEMBALIKAN. Berlaku untuk semua game.';
 
@@ -391,7 +425,7 @@ const normWa = s => { s = String(s || '').replace(/\D/g, ''); if (s.startsWith('
 const genInvoice = () => {
   const d = new Date(), p = n => String(n).padStart(2, '0');
   const rnd = Array.from(crypto.getRandomValues(new Uint8Array(5))).map(b => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b % 32]).join('');
-  return `GOGO-${String(d.getFullYear()).slice(2)}${p(d.getMonth() + 1)}${p(d.getDate())}-${rnd}`;
+  return `ANCUA-${String(d.getFullYear()).slice(2)}${p(d.getMonth() + 1)}${p(d.getDate())}-${rnd}`;
 };
 const icons = () => window.lucide && lucide.createIcons();
 const openWA = (number, text) => {
@@ -400,13 +434,15 @@ const openWA = (number, text) => {
   if (!w) location.href = url;
 };
 const statusBadge = s => { const x = STATUS[s] || STATUS.pending; return `<span class="inline-flex items-center gap-1 text-xs font-bold border rounded-full px-2.5 py-1 ${x.cls}"><i data-lucide="${x.icon}" class="w-3.5 h-3.5"></i>${x.label}</span>`; };
-const gameTile = (g, size = 'w-12 h-12', text = 'text-xs') =>
-  `<span class="${size} rounded-xl grid place-items-center shrink-0 relative overflow-hidden" style="background:linear-gradient(135deg,${g.c[0]},${g.c[1]})">
+const gameImg = g => GAME_IMAGES[g.code] || '';
+const gameTile = (g, size = 'w-12 h-12') => gameImg(g)
+  ? `<img src="${esc(gameImg(g))}" alt="${esc(g.name)}" class="${size} rounded-xl object-cover shrink-0 bg-stone-100" loading="lazy" />`
+  : `<span class="${size} rounded-xl grid place-items-center shrink-0 relative overflow-hidden" style="background:linear-gradient(135deg,${g.c[0]},${g.c[1]})">
      <i data-lucide="${g.icon}" class="w-1/2 h-1/2 text-white/90"></i>
    </span>`;
 
-const SW = Swal.mixin({ background:'#0d1022', color:'#e5e7eb', confirmButtonColor:'#7c3aed', cancelButtonColor:'#334155', reverseButtons:true });
-const Toast = Swal.mixin({ toast:true, position:'top-end', showConfirmButton:false, timer:2600, timerProgressBar:true, background:'#121633', color:'#e5e7eb' });
+const SW = Swal.mixin({ background:'#ffffff', color:'#292524', confirmButtonColor:'#1c1917', cancelButtonColor:'#a8a29e', reverseButtons:true, iconColor:'#c9a227' });
+const Toast = Swal.mixin({ toast:true, position:'top-end', showConfirmButton:false, timer:2600, timerProgressBar:true, background:'#ffffff', color:'#292524' });
 
 /* =====================================================================
    DATA LAYER — Demo (localStorage) & Supabase
@@ -535,13 +571,13 @@ async function refreshTicker() {
   const track = $('#tickerTrack');
   const items = rows.length ? rows.map(r => {
     const g = gameBy(r.game_code);
-    return `<span class="inline-flex items-center gap-2 text-slate-300">
-      <i data-lucide="badge-check" class="w-4 h-4 text-emerald-400"></i>
-      ID <b class="font-mono text-white">${esc(r.masked_id)}</b> telah topup
+    return `<span class="inline-flex items-center gap-2 text-stone-600">
+      <i data-lucide="badge-check" class="w-4 h-4 text-amber-500"></i>
+      ID <b class="font-mono text-stone-900">${esc(r.masked_id)}</b> telah topup
       <b class="text-gold">${esc(r.product_name)}</b>
       <span class="font-bold text-cyan2">${esc(g ? g.short : r.game_code)}</span>
     </span>`;
-  }) : [`<span class="inline-flex items-center gap-2 text-slate-400"><i data-lucide="sparkles" class="w-4 h-4 text-violet-300"></i>Selamat datang di GOGOSTORE — top up cepat, murah &amp; aman!</span>`];
+  }) : [`<span class="inline-flex items-center gap-2 text-stone-500"><i data-lucide="sparkles" class="w-4 h-4 text-amber-600"></i>Selamat datang di ANCUASTORE — top up cepat, murah &amp; aman!</span>`];
   let html = items.join('');
   while (items.length && html.length < 1200) html += items.join(''); // agar cukup panjang
   track.innerHTML = html + html;
@@ -558,7 +594,7 @@ $('#tickerTrack').addEventListener('mouseleave', () => tickerTween && tickerTwee
    ===================================================================== */
 function renderCats() {
   $('#catBar').innerHTML = CATS.map(c =>
-    `<button data-cat="${c}" class="shrink-0 px-4 py-2 rounded-xl text-sm font-semibold border transition ${App.cat === c ? 'btn-neon text-white border-transparent' : 'glass text-slate-300 hover:text-white'}">${c}</button>`
+    `<button data-cat="${c}" class="shrink-0 px-4 py-2 rounded-xl text-sm font-semibold border transition ${App.cat === c ? 'btn-neon text-white border-transparent' : 'bg-white border-stone-200 text-stone-600 hover:border-amber-300'}">${c}</button>`
   ).join('');
 }
 function renderGames(animate = true) {
@@ -567,16 +603,16 @@ function renderGames(animate = true) {
   $('#gameEmpty').classList.toggle('hidden', list.length > 0);
   $('#gameGrid').innerHTML = list.map(g => {
     const on = isActive(g.code);
-    return `<button data-game="${g.code}" class="game-card relative text-left rounded-2xl overflow-hidden border border-white/10 bg-panel ${on ? '' : 'opacity-60 grayscale'}">
+    return `<button data-game="${g.code}" class="game-card relative text-left rounded-2xl overflow-hidden border border-stone-200 bg-panel ${on ? '' : 'opacity-60 grayscale'}">
       <span class="shine"></span>
-      <div class="aspect-square relative grid place-items-center" style="background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.25),transparent 50%),linear-gradient(145deg,${g.c[0]},${g.c[1]})">
-        <i data-lucide="${g.icon}" class="w-1/3 h-1/3 text-white drop-shadow-lg"></i>
-        <span class="absolute bottom-2 left-2 font-display text-[10px] sm:text-xs font-bold bg-black/40 rounded-md px-1.5 py-0.5 tracking-wider">${g.short}</span>
+      <div class="aspect-square relative grid place-items-center overflow-hidden" style="background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.25),transparent 50%),linear-gradient(145deg,${g.c[0]},${g.c[1]})">
+        ${gameImg(g) ? `<img src="${esc(gameImg(g))}" alt="${esc(g.name)}" loading="lazy" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()" />` : `<i data-lucide="${g.icon}" class="w-1/3 h-1/3 text-white drop-shadow-lg"></i>`}
+        <span class="absolute bottom-2 left-2 font-display text-[10px] sm:text-xs font-bold bg-black/45 text-white rounded-md px-1.5 py-0.5 tracking-wider z-[1]">${g.short}</span>
         ${on ? '' : `<span class="absolute inset-0 grid place-items-center bg-black/50"><span class="flex items-center gap-1 text-[10px] sm:text-xs font-extrabold bg-rose-600 text-white rounded-md px-2 py-1"><i data-lucide="wrench" class="w-3 h-3"></i>GANGGUAN</span></span>`}
       </div>
-      <div class="p-2.5 sm:p-3">
-        <p class="font-bold text-xs sm:text-sm leading-tight line-clamp-1">${g.name}</p>
-        <p class="text-[10px] sm:text-xs text-slate-400 mt-0.5">${g.cur}</p>
+      <div class="p-2 sm:p-3">
+        <p class="font-bold text-xs sm:text-sm leading-tight line-clamp-1 text-stone-900">${g.name}</p>
+        <p class="text-[10px] sm:text-xs text-stone-500 mt-0.5">${g.cur}</p>
       </div>
     </button>`;
   }).join('');
@@ -603,7 +639,7 @@ $('#gameGrid').addEventListener('click', e => {
 });
 
 function renderFooterPay() {
-  $('#footPay').innerHTML = App.payments.map(p => `<span class="text-xs font-bold glass rounded-lg px-2.5 py-1.5">${esc(p.name)}</span>`).join('') || '<span class="text-slate-500 text-xs">—</span>';
+  $('#footPay').innerHTML = App.payments.map(p => `<span class="text-xs font-bold glass rounded-lg px-2.5 py-1.5">${esc(p.name)}</span>`).join('') || '<span class="text-stone-400 text-xs">—</span>';
 }
 
 /* =====================================================================
@@ -614,59 +650,59 @@ const Order = { game: null, products: [], product: null, payment: null };
 function openOrder(g) {
   Order.game = g; Order.products = productsOf(g); Order.product = null; Order.payment = null;
   const zoneField = !g.zone ? '' : g.zoneOpts
-    ? `<select id="oZone" class="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-sm outline-none focus:border-violet-500">
+    ? `<select id="oZone" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-amber-500">
          <option value="">Pilih ${g.zone}</option>${g.zoneOpts.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}
        </select>`
-    : `<input id="oZone" inputmode="numeric" placeholder="${g.zone} (${g.zonePh || ''})" class="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-sm outline-none focus:border-violet-500" />`;
+    : `<input id="oZone" inputmode="numeric" placeholder="${g.zone} (${g.zonePh || ''})" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-amber-500" />`;
 
   $('#orderBody').innerHTML = `
-    <div class="relative p-5 flex items-center gap-4 border-b border-white/10" style="background:linear-gradient(120deg,${g.c[0]}33,${g.c[1]}22)">
-      ${gameTile(g, 'w-14 h-14')}
-      <div class="flex-1 min-w-0"><p class="text-xs text-slate-300">Top Up</p><h3 class="font-display text-xl font-bold truncate">${g.name}</h3></div>
-      <button data-close-order class="w-10 h-10 rounded-xl bg-black/30 grid place-items-center"><i data-lucide="x" class="w-5 h-5"></i></button>
+    <div class="relative p-4 sm:p-5 flex items-center gap-3 sm:gap-4 border-b border-amber-200/70 bg-gradient-to-r from-amber-50 to-white">
+      ${gameTile(g, 'w-12 h-12 sm:w-14 sm:h-14')}
+      <div class="flex-1 min-w-0"><p class="text-xs text-stone-600">Top Up</p><h3 class="font-display text-lg sm:text-xl font-bold truncate">${g.name}</h3></div>
+      <button data-close-order class="w-10 h-10 shrink-0 rounded-xl bg-white border border-stone-200 grid place-items-center"><i data-lucide="x" class="w-5 h-5"></i></button>
     </div>
-    <div class="flex-1 overflow-y-auto p-5 space-y-6">
+    <div class="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-5 space-y-5 sm:space-y-6">
       <div class="o-step">
-        <p class="font-bold flex items-center gap-2"><span class="w-6 h-6 rounded-lg btn-neon grid place-items-center text-xs text-white">1</span>Masukkan Data Akun</p>
-        <div class="grid ${g.zone ? 'grid-cols-[1fr_auto] sm:grid-cols-2' : 'grid-cols-1'} gap-2 mt-3">
-          <input id="oUid" placeholder="User ID" autocomplete="off" class="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-sm outline-none focus:border-violet-500" />
+        <p class="font-bold flex items-center gap-2"><span class="w-6 h-6 rounded-lg btn-neon grid place-items-center text-xs text-amber-300">1</span>Masukkan Data Akun</p>
+        <div class="grid ${g.zone ? (g.zoneOpts ? 'grid-cols-1 min-[400px]:grid-cols-2' : 'grid-cols-[1fr_96px] sm:grid-cols-2') : 'grid-cols-1'} gap-2 mt-3">
+          <input id="oUid" placeholder="User ID" autocomplete="off" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-amber-500" />
           ${zoneField}
         </div>
-        <p class="text-xs text-slate-400 mt-2 flex items-center gap-1.5"><i data-lucide="info" class="w-3.5 h-3.5"></i>Cek ID di profil akun game kamu.</p>
+        <p class="text-xs text-stone-500 mt-2 flex items-center gap-1.5"><i data-lucide="info" class="w-3.5 h-3.5"></i>Cek ID di profil akun game kamu.</p>
       </div>
       <div class="o-step">
-        <p class="font-bold flex items-center gap-2"><span class="w-6 h-6 rounded-lg btn-neon grid place-items-center text-xs text-white">2</span>Pilih Nominal</p>
-        <div id="oProducts" class="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-3">
-          ${Order.products.map((p, i) => `<button data-prod="${i}" class="pick relative text-left rounded-xl border border-white/10 bg-black/20 p-3 hover:border-violet-400/50">
+        <p class="font-bold flex items-center gap-2"><span class="w-6 h-6 rounded-lg btn-neon grid place-items-center text-xs text-amber-300">2</span>Pilih Nominal</p>
+        <div id="oProducts" class="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-3 pt-1">
+          ${Order.products.map((p, i) => `<button data-prod="${i}" class="pick relative text-left rounded-xl border border-stone-200 bg-stone-50 p-3 hover:border-amber-400">
             ${i === 4 ? '<span class="absolute -top-2 right-2 text-[9px] font-extrabold bg-gold text-black rounded px-1.5 py-0.5">POPULER</span>' : ''}
             <p class="font-bold text-sm flex items-center gap-1.5"><i data-lucide="gem" class="w-3.5 h-3.5 text-cyan2"></i>${p.amount.toLocaleString('id-ID')}</p>
-            <p class="text-[11px] text-slate-400">${g.cur}</p>
+            <p class="text-[11px] text-stone-500">${g.cur}</p>
             <p class="text-sm font-extrabold text-gold mt-1">${rupiah(p.price)}</p>
           </button>`).join('')}
         </div>
       </div>
       <div class="o-step">
-        <p class="font-bold flex items-center gap-2"><span class="w-6 h-6 rounded-lg btn-neon grid place-items-center text-xs text-white">3</span>Pilih Pembayaran</p>
-        <div id="oPays" class="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-3">
-          ${App.payments.length ? App.payments.map(p => `<button data-pay="${p.id}" class="pick flex items-center gap-2.5 rounded-xl border border-white/10 bg-black/20 p-3 hover:border-violet-400/50">
-            <span class="w-9 h-9 rounded-lg bg-white/5 grid place-items-center"><i data-lucide="${PAY_ICON[p.type] || 'credit-card'}" class="w-4 h-4 text-violet-300"></i></span>
-            <span class="text-left"><span class="block font-bold text-sm">${esc(p.name)}</span><span class="block text-[11px] text-slate-400 capitalize">${esc(p.type)}</span></span>
-          </button>`).join('') : '<p class="col-span-full text-sm text-rose-300">Belum ada metode pembayaran aktif. Silakan hubungi admin.</p>'}
+        <p class="font-bold flex items-center gap-2"><span class="w-6 h-6 rounded-lg btn-neon grid place-items-center text-xs text-amber-300">3</span>Pilih Pembayaran</p>
+        <div id="oPays" class="grid grid-cols-1 min-[360px]:grid-cols-2 sm:grid-cols-3 gap-2 mt-3">
+          ${App.payments.length ? App.payments.map(p => `<button data-pay="${p.id}" class="pick flex items-center gap-2.5 rounded-xl border border-stone-200 bg-stone-50 p-3 hover:border-amber-400">
+            <span class="w-9 h-9 shrink-0 rounded-lg bg-amber-50 grid place-items-center"><i data-lucide="${PAY_ICON[p.type] || 'credit-card'}" class="w-4 h-4 text-amber-600"></i></span>
+            <span class="text-left min-w-0"><span class="block font-bold text-sm truncate">${esc(p.name)}</span><span class="block text-[11px] text-stone-500 capitalize">${esc(p.type)}</span></span>
+          </button>`).join('') : '<p class="col-span-full text-sm text-rose-600">Belum ada metode pembayaran aktif. Silakan hubungi admin.</p>'}
         </div>
       </div>
       <div class="o-step">
-        <p class="font-bold flex items-center gap-2"><span class="w-6 h-6 rounded-lg btn-neon grid place-items-center text-xs text-white">4</span>Nomor WhatsApp</p>
-        <input id="oWa" inputmode="tel" placeholder="08xxxxxxxxxx" class="mt-3 w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-sm outline-none focus:border-violet-500" />
-        <p class="text-xs text-slate-400 mt-2">Untuk konfirmasi pesanan oleh admin.</p>
+        <p class="font-bold flex items-center gap-2"><span class="w-6 h-6 rounded-lg btn-neon grid place-items-center text-xs text-amber-300">4</span>Nomor WhatsApp</p>
+        <input id="oWa" inputmode="tel" placeholder="08xxxxxxxxxx" class="mt-3 w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-amber-500" />
+        <p class="text-xs text-stone-500 mt-2">Untuk konfirmasi pesanan oleh admin.</p>
       </div>
-      <div class="o-step rounded-2xl border border-rose-400/30 bg-rose-500/10 p-4 text-xs text-rose-100 flex gap-3">
-        <i data-lucide="triangle-alert" class="w-5 h-5 text-rose-300 shrink-0"></i>
+      <div class="o-step rounded-2xl border border-rose-200 bg-rose-50 p-4 text-xs text-rose-800 flex gap-3">
+        <i data-lucide="triangle-alert" class="w-5 h-5 text-rose-600 shrink-0"></i>
         <p><b>PERHATIAN:</b> ${REFUND_NOTE}</p>
       </div>
     </div>
-    <div class="border-t border-white/10 p-4 flex items-center gap-3 bg-panel2">
-      <div class="flex-1 min-w-0"><p class="text-xs text-slate-400">Total Bayar</p><p id="oTotal" class="font-display text-xl font-bold text-gold truncate">Rp 0</p></div>
-      <button id="oBuy" class="btn-neon rounded-xl px-6 py-3 font-bold text-white flex items-center gap-2"><i data-lucide="shopping-cart" class="w-4 h-4"></i>Beli Sekarang</button>
+    <div class="border-t border-amber-200/70 p-3 sm:p-4 flex items-center gap-3 bg-panel2 safe-b">
+      <div class="flex-1 min-w-0"><p class="text-xs text-stone-500">Total Bayar</p><p id="oTotal" class="font-display text-lg sm:text-xl font-bold text-gold truncate">Rp 0</p></div>
+      <button id="oBuy" class="btn-neon shrink-0 rounded-xl px-4 sm:px-6 py-3 font-bold text-sm sm:text-base text-white flex items-center gap-2"><i data-lucide="shopping-cart" class="w-4 h-4"></i>Beli Sekarang</button>
     </div>`;
   icons();
   const m = $('#orderModal'); m.classList.remove('hidden'); document.body.style.overflow = 'hidden';
@@ -714,9 +750,9 @@ async function submitOrder() {
     title: 'Konfirmasi Pesanan',
     html: `<div class="text-left text-sm space-y-2">
       ${[['Game', g.name], ['User ID', uid + (zone ? ` (${zoneLabel})` : '')], ['Item', Order.product.name], ['Pembayaran', Order.payment.name], ['WhatsApp', wa]]
-        .map(([k, v]) => `<div class="flex justify-between gap-4 border-b border-white/5 pb-2"><span class="text-slate-400">${k}</span><b class="text-right break-all">${esc(v)}</b></div>`).join('')}
-      <div class="flex justify-between pt-1"><span class="text-slate-400">Total</span><b class="text-lg text-amber-300">${rupiah(Order.product.price)}</b></div>
-      <div class="mt-3 rounded-xl border border-rose-400/40 bg-rose-500/10 p-3 text-xs text-rose-100">⚠️ ${REFUND_NOTE}</div>
+        .map(([k, v]) => `<div class="flex justify-between gap-4 border-b border-stone-100 pb-2"><span class="text-stone-500">${k}</span><b class="text-right break-all">${esc(v)}</b></div>`).join('')}
+      <div class="flex justify-between pt-1"><span class="text-stone-500">Total</span><b class="text-lg text-amber-700">${rupiah(Order.product.price)}</b></div>
+      <div class="mt-3 rounded-xl border border-rose-300 bg-rose-50 p-3 text-xs text-rose-800">⚠️ ${REFUND_NOTE}</div>
     </div>`,
     input: 'checkbox', inputValue: 0,
     inputPlaceholder: 'Saya sudah memastikan ID benar dan menyetujui ketentuan di atas',
@@ -745,17 +781,17 @@ async function submitOrder() {
   const r = await SW.fire({
     icon: 'success', title: 'Pesanan Dibuat!',
     html: `<div class="text-sm">
-      <p class="text-slate-400">Nomor Invoice</p>
-      <p class="font-mono text-xl font-bold text-violet-300 mt-1">${order.invoice}</p>
-      <div class="mt-4 rounded-xl bg-black/30 border border-white/10 p-4 text-left space-y-1">
-        <p class="text-slate-400 text-xs">Transfer sebesar</p>
-        <p class="text-2xl font-bold text-amber-300">${rupiah(order.price)}</p>
-        <p class="text-slate-400 text-xs mt-2">ke ${esc(pay.name)}</p>
+      <p class="text-stone-500">Nomor Invoice</p>
+      <p class="font-mono text-xl font-bold text-amber-600 mt-1">${order.invoice}</p>
+      <div class="mt-4 rounded-xl bg-stone-50 border border-stone-200 p-4 text-left space-y-1">
+        <p class="text-stone-500 text-xs">Transfer sebesar</p>
+        <p class="text-2xl font-bold text-amber-700">${rupiah(order.price)}</p>
+        <p class="text-stone-500 text-xs mt-2">ke ${esc(pay.name)}</p>
         <div class="flex items-center justify-between gap-2"><b class="font-mono break-all">${esc(pay.account_number)}</b>
-          <button id="copyAcc" class="text-xs bg-violet-600 rounded-lg px-2.5 py-1 font-bold shrink-0">Salin</button></div>
+          <button id="copyAcc" class="text-xs bg-stone-900 text-white rounded-lg px-2.5 py-1 font-bold shrink-0">Salin</button></div>
         <p class="text-xs">a.n. ${esc(pay.account_name)}</p>
       </div>
-      <p class="text-xs text-slate-400 mt-3">Setelah transfer, kirim invoice + bukti bayar ke WhatsApp admin agar pesanan segera diproses.</p>
+      <p class="text-xs text-stone-500 mt-3">Setelah transfer, kirim invoice + bukti bayar ke WhatsApp admin agar pesanan segera diproses.</p>
     </div>`,
     showCancelButton: true, confirmButtonText: 'Kirim Invoice ke WhatsApp', cancelButtonText: 'Nanti', confirmButtonColor: '#10b981',
     didOpen: () => $('#copyAcc')?.addEventListener('click', () => navigator.clipboard?.writeText(pay.account_number).then(() => Toast.fire({ icon: 'success', title: 'Disalin' })))
@@ -765,7 +801,7 @@ async function submitOrder() {
 
 function buildInvoiceText(o, pay, zoneLabel) {
   return [
-    '*INVOICE GOGOSTORE*',
+    '*INVOICE ANCUASTORE*',
     '━━━━━━━━━━━━━━━',
     `No. Invoice : *${o.invoice}*`,
     `Tanggal     : ${fmtDate(new Date())}`,
@@ -791,28 +827,28 @@ const myInvoices = () => { try { return JSON.parse(localStorage.getItem(MY_KEY))
 function rememberInvoice(inv) { const l = [inv, ...myInvoices().filter(x => x !== inv)].slice(0, 5); try { localStorage.setItem(MY_KEY, JSON.stringify(l)); } catch (e) {} renderMyInvoices(); }
 function renderMyInvoices() {
   const l = myInvoices();
-  $('#myInvoices').innerHTML = l.length ? `<span class="text-xs text-slate-500 self-center">Riwayat:</span>` + l.map(i => `<button data-inv="${esc(i)}" class="text-xs font-mono glass rounded-lg px-2.5 py-1 hover:border-violet-400/50">${esc(i)}</button>`).join('') : '';
+  $('#myInvoices').innerHTML = l.length ? `<span class="text-xs text-stone-400 self-center">Riwayat:</span>` + l.map(i => `<button data-inv="${esc(i)}" class="text-xs font-mono glass rounded-lg px-2.5 py-1 hover:border-amber-400">${esc(i)}</button>`).join('') : '';
 }
 $('#myInvoices').addEventListener('click', e => { const b = e.target.closest('[data-inv]'); if (b) { $('#cekInput').value = b.dataset.inv; doCheck(); } });
 $('#cekForm').addEventListener('submit', e => { e.preventDefault(); doCheck(); });
 async function doCheck() {
   const inv = $('#cekInput').value.trim().toUpperCase(); if (!inv) return;
   const box = $('#cekResult');
-  box.innerHTML = `<div class="flex items-center gap-2 text-slate-400 text-sm"><i data-lucide="loader-circle" class="w-4 h-4 animate-spin"></i>Mencari…</div>`; icons();
+  box.innerHTML = `<div class="flex items-center gap-2 text-stone-500 text-sm"><i data-lucide="loader-circle" class="w-4 h-4 animate-spin"></i>Mencari…</div>`; icons();
   let o = null;
-  try { o = await Store.checkOrder(inv); } catch (e) { box.innerHTML = `<p class="text-rose-300 text-sm">${esc(e.message)}</p>`; return; }
-  if (!o) { box.innerHTML = `<div class="rounded-2xl border border-white/10 bg-black/20 p-5 text-center text-sm text-slate-400">Invoice <b class="font-mono">${esc(inv)}</b> tidak ditemukan.</div>`; return; }
-  box.innerHTML = `<div class="rounded-2xl border border-white/10 bg-black/20 p-5">
-    <div class="flex items-center justify-between gap-3 flex-wrap"><p class="font-mono font-bold text-violet-300">${esc(o.invoice)}</p>${statusBadge(o.status)}</div>
+  try { o = await Store.checkOrder(inv); } catch (e) { box.innerHTML = `<p class="text-rose-600 text-sm">${esc(e.message)}</p>`; return; }
+  if (!o) { box.innerHTML = `<div class="rounded-2xl border border-stone-200 bg-stone-50 p-5 text-center text-sm text-stone-500">Invoice <b class="font-mono">${esc(inv)}</b> tidak ditemukan.</div>`; return; }
+  box.innerHTML = `<div class="rounded-2xl border border-stone-200 bg-stone-50 p-5">
+    <div class="flex items-center justify-between gap-3 flex-wrap"><p class="font-mono font-bold text-amber-600">${esc(o.invoice)}</p>${statusBadge(o.status)}</div>
     <div class="grid grid-cols-2 gap-3 mt-4 text-sm">
-      <div><p class="text-xs text-slate-400">Game</p><p class="font-semibold">${esc(o.game_name)}</p></div>
-      <div><p class="text-xs text-slate-400">User ID</p><p class="font-semibold font-mono">${esc(o.masked_id)}</p></div>
-      <div><p class="text-xs text-slate-400">Item</p><p class="font-semibold">${esc(o.product_name)}</p></div>
-      <div><p class="text-xs text-slate-400">Total</p><p class="font-semibold text-gold">${rupiah(o.price)}</p></div>
-      <div><p class="text-xs text-slate-400">Pembayaran</p><p class="font-semibold">${esc(o.payment_method)}</p></div>
-      <div><p class="text-xs text-slate-400">Tanggal</p><p class="font-semibold">${fmtDate(o.created_at)}</p></div>
+      <div><p class="text-xs text-stone-500">Game</p><p class="font-semibold">${esc(o.game_name)}</p></div>
+      <div><p class="text-xs text-stone-500">User ID</p><p class="font-semibold font-mono">${esc(o.masked_id)}</p></div>
+      <div><p class="text-xs text-stone-500">Item</p><p class="font-semibold">${esc(o.product_name)}</p></div>
+      <div><p class="text-xs text-stone-500">Total</p><p class="font-semibold text-gold">${rupiah(o.price)}</p></div>
+      <div><p class="text-xs text-stone-500">Pembayaran</p><p class="font-semibold">${esc(o.payment_method)}</p></div>
+      <div><p class="text-xs text-stone-500">Tanggal</p><p class="font-semibold">${fmtDate(o.created_at)}</p></div>
     </div>
-    ${o.status === 'pending' ? `<button data-contact-inv="${esc(o.invoice)}" class="mt-4 w-full rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 py-2.5 text-sm font-bold flex items-center justify-center gap-2"><i data-lucide="message-circle" class="w-4 h-4"></i>Tanyakan ke Admin</button>` : ''}
+    ${o.status === 'pending' ? `<button data-contact-inv="${esc(o.invoice)}" class="mt-4 w-full rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 py-2.5 text-sm font-bold flex items-center justify-center gap-2"><i data-lucide="message-circle" class="w-4 h-4"></i>Tanyakan ke Admin</button>` : ''}
   </div>`;
   icons(); gsap.from(box.firstElementChild, { y: 12, opacity: 0, duration: .4 });
 }
@@ -821,7 +857,7 @@ $('#cekResult').addEventListener('click', e => { const b = e.target.closest('[da
 /* =====================================================================
    HUBUNGI ADMIN
    ===================================================================== */
-function contactAdmin(text = 'Halo admin GOGOSTORE, saya butuh bantuan.') { openWA(adminWa(), text); }
+function contactAdmin(text = 'Halo admin ANCUASTORE, saya butuh bantuan.') { openWA(adminWa(), text); }
 document.addEventListener('click', e => { if (e.target.closest('[data-contact]')) contactAdmin(); });
 
 /* =====================================================================
@@ -843,8 +879,8 @@ function showPin() {
   $('#dashView').classList.add('hidden'); $('#dashView').classList.remove('flex'); $('#pinView').classList.remove('hidden');
   Admin.entry = ''; renderDots();
   const keys = ['1','2','3','4','5','6','7','8','9','clr','0','del'];
-  $('#pinPad').innerHTML = keys.map(k => `<button data-key="${k}" class="key h-16 rounded-2xl glass font-display text-2xl font-bold hover:bg-white/10 grid place-items-center">
-    ${k === 'del' ? '<i data-lucide="delete" class="w-6 h-6"></i>' : k === 'clr' ? '<span class="text-sm text-slate-400">C</span>' : k}</button>`).join('');
+  $('#pinPad').innerHTML = keys.map(k => `<button data-key="${k}" class="key h-14 sm:h-16 rounded-2xl glass font-display text-2xl font-bold hover:bg-stone-100 grid place-items-center">
+    ${k === 'del' ? '<i data-lucide="delete" class="w-6 h-6"></i>' : k === 'clr' ? '<span class="text-sm text-stone-500">C</span>' : k}</button>`).join('');
   icons();
   gsap.from('#pinPad .key', { scale: .6, opacity: 0, stagger: .025, duration: .35, ease: 'back.out(2)' });
 }
@@ -905,20 +941,20 @@ function renderStats() {
   const o = Admin.orders, c = s => o.filter(x => x.status === s).length;
   const omzet = o.filter(x => x.status === 'success').reduce((a, x) => a + Number(x.price || 0), 0);
   const cards = [
-    ['Total Pesanan', o.length, 'shopping-bag', 'text-violet-300 bg-violet-500/15'],
-    ['Pending', c('pending'), 'clock', 'text-amber-300 bg-amber-500/15'],
-    ['Berhasil', c('success'), 'circle-check', 'text-emerald-300 bg-emerald-500/15'],
-    ['Gagal', c('failed'), 'circle-x', 'text-rose-300 bg-rose-500/15'],
-    ['Omzet Berhasil', rupiah(omzet), 'wallet', 'text-cyan-300 bg-cyan-500/15']
+    ['Total Pesanan', o.length, 'shopping-bag', 'text-amber-600 bg-amber-50'],
+    ['Pending', c('pending'), 'clock', 'text-amber-700 bg-amber-50'],
+    ['Berhasil', c('success'), 'circle-check', 'text-emerald-700 bg-emerald-50'],
+    ['Gagal', c('failed'), 'circle-x', 'text-rose-600 bg-rose-50'],
+    ['Omzet Berhasil', rupiah(omzet), 'wallet', 'text-amber-600 bg-amber-50']
   ];
-  $('#dashStats').innerHTML = cards.map(([l, v, i, cl], idx) => `<div class="glass rounded-2xl p-4 ${idx === 4 ? 'col-span-2 lg:col-span-1' : ''}">
-    <div class="flex items-center justify-between"><p class="text-xs text-slate-400 font-semibold">${l}</p><span class="w-8 h-8 rounded-lg grid place-items-center ${cl}"><i data-lucide="${i}" class="w-4 h-4"></i></span></div>
-    <p class="font-display text-2xl font-bold mt-2 truncate">${v}</p></div>`).join('');
+  $('#dashStats').innerHTML = cards.map(([l, v, i, cl], idx) => `<div class="glass rounded-2xl p-3 sm:p-4 ${idx === 4 ? 'col-span-2 lg:col-span-1' : ''}">
+    <div class="flex items-center justify-between"><p class="text-xs text-stone-500 font-semibold">${l}</p><span class="w-8 h-8 rounded-lg grid place-items-center ${cl}"><i data-lucide="${i}" class="w-4 h-4"></i></span></div>
+    <p class="font-display text-xl sm:text-2xl font-bold mt-2 truncate">${v}</p></div>`).join('');
   icons();
 }
 const TABS = [['orders', 'Pesanan', 'list-checks'], ['games', 'Platform Game', 'gamepad-2'], ['payments', 'Pembayaran', 'credit-card'], ['settings', 'Pengaturan', 'settings']];
 function renderTabs() {
-  $('#dashTabs').innerHTML = TABS.map(([k, l, i]) => `<button data-tab="${k}" class="shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold border ${Admin.tab === k ? 'btn-neon text-white border-transparent' : 'glass text-slate-300'}"><i data-lucide="${i}" class="w-4 h-4"></i>${l}</button>`).join('');
+  $('#dashTabs').innerHTML = TABS.map(([k, l, i]) => `<button data-tab="${k}" class="shrink-0 flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border ${Admin.tab === k ? 'btn-neon text-white border-transparent' : 'bg-white border-stone-200 text-stone-600'}"><i data-lucide="${i}" class="w-4 h-4"></i>${l}</button>`).join('');
   icons();
 }
 $('#dashTabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (!b) return; Admin.tab = b.dataset.tab; renderTabs(); renderTab(true); });
@@ -936,11 +972,11 @@ function renderOrdersTab() {
   const chips = [['all', 'Semua'], ['pending', 'Pending'], ['success', 'Berhasil'], ['failed', 'Gagal']];
   $('#dashContent').innerHTML = `
     <div class="flex flex-col sm:flex-row gap-3 sm:items-center justify-between">
-      <div class="flex gap-2 overflow-x-auto no-scrollbar">${chips.map(([k, l]) => `<button data-filter="${k}" class="shrink-0 px-3.5 py-2 rounded-lg text-xs font-bold border ${Admin.filter === k ? 'bg-white text-ink border-white' : 'glass text-slate-300'}">${l}</button>`).join('')}</div>
+      <div class="flex gap-2 overflow-x-auto no-scrollbar">${chips.map(([k, l]) => `<button data-filter="${k}" class="shrink-0 px-3.5 py-2 rounded-lg text-xs font-bold border ${Admin.filter === k ? 'bg-stone-900 text-white border-stone-900' : 'bg-white border-stone-200 text-stone-600'}">${l}</button>`).join('')}</div>
       <input id="aSearch" value="${esc(Admin.q)}" placeholder="Cari invoice / ID / WA…" class="glass rounded-xl px-4 py-2.5 text-sm outline-none w-full sm:w-72" />
     </div>
     <div id="aOrderList" class="mt-4 grid lg:grid-cols-2 gap-3">
-      ${list.length ? list.map(orderCard).join('') : '<p class="text-slate-400 text-sm py-10 text-center lg:col-span-2">Belum ada pesanan.</p>'}
+      ${list.length ? list.map(orderCard).join('') : '<p class="text-stone-500 text-sm py-10 text-center lg:col-span-2">Belum ada pesanan.</p>'}
     </div>`;
 }
 function orderCard(o) {
@@ -950,25 +986,25 @@ function orderCard(o) {
     <div class="flex items-start gap-3">
       ${gameTile(g, 'w-11 h-11')}
       <div class="flex-1 min-w-0">
-        <div class="flex items-center justify-between gap-2 flex-wrap"><p class="font-mono text-sm font-bold text-violet-300">${esc(o.invoice)}</p>${statusBadge(o.status)}</div>
-        <p class="text-xs text-slate-400 mt-0.5">${fmtDate(o.created_at)}</p>
+        <div class="flex items-center justify-between gap-2 flex-wrap"><p class="font-mono text-sm font-bold text-amber-600">${esc(o.invoice)}</p>${statusBadge(o.status)}</div>
+        <p class="text-xs text-stone-500 mt-0.5">${fmtDate(o.created_at)}</p>
       </div>
     </div>
-    <div class="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-2 mt-3 text-sm">
-      <div><p class="text-[11px] text-slate-500">Game</p><p class="font-semibold truncate">${esc(o.game_name)}</p></div>
-      <div><p class="text-[11px] text-slate-500">User ID</p><p class="font-semibold font-mono break-all">${esc(o.user_id)}${o.zone_id ? ` <span class="text-slate-400">(${esc(o.zone_id)})</span>` : ''}</p></div>
-      <div><p class="text-[11px] text-slate-500">Item</p><p class="font-semibold">${esc(o.product_name)}</p></div>
-      <div><p class="text-[11px] text-slate-500">Harga</p><p class="font-semibold text-gold">${rupiah(o.price)}</p></div>
-      <div><p class="text-[11px] text-slate-500">Pembayaran</p><p class="font-semibold">${esc(o.payment_method)}</p></div>
-      <div><p class="text-[11px] text-slate-500">WhatsApp</p><p class="font-semibold font-mono">${esc(o.whatsapp)}</p></div>
+    <div class="grid grid-cols-2 sm:grid-cols-3 gap-x-3 sm:gap-x-4 gap-y-2 mt-3 text-[13px] sm:text-sm">
+      <div><p class="text-[11px] text-stone-400">Game</p><p class="font-semibold truncate">${esc(o.game_name)}</p></div>
+      <div><p class="text-[11px] text-stone-400">User ID</p><p class="font-semibold font-mono break-all">${esc(o.user_id)}${o.zone_id ? ` <span class="text-stone-500">(${esc(o.zone_id)})</span>` : ''}</p></div>
+      <div><p class="text-[11px] text-stone-400">Item</p><p class="font-semibold">${esc(o.product_name)}</p></div>
+      <div><p class="text-[11px] text-stone-400">Harga</p><p class="font-semibold text-gold">${rupiah(o.price)}</p></div>
+      <div><p class="text-[11px] text-stone-400">Pembayaran</p><p class="font-semibold">${esc(o.payment_method)}</p></div>
+      <div><p class="text-[11px] text-stone-400">WhatsApp</p><p class="font-semibold font-mono">${esc(o.whatsapp)}</p></div>
     </div>
-    ${o.sn || o.note ? `<div class="mt-3 rounded-lg bg-black/30 px-3 py-2 text-xs text-slate-300">${o.sn ? `SN: <b class="font-mono">${esc(o.sn)}</b>` : ''}${o.sn && o.note ? ' · ' : ''}${o.note ? esc(o.note) : ''}</div>` : ''}
+    ${o.sn || o.note ? `<div class="mt-3 rounded-lg bg-stone-50 px-3 py-2 text-xs text-stone-600">${o.sn ? `SN: <b class="font-mono">${esc(o.sn)}</b>` : ''}${o.sn && o.note ? ' · ' : ''}${o.note ? esc(o.note) : ''}</div>` : ''}
     <div class="flex flex-wrap gap-2 mt-3">
-      ${btn('success', 'Konfirmasi', 'check', 'bg-emerald-500/15 border-emerald-400/30 text-emerald-300', o.status === 'success')}
-      ${btn('pending', 'Pending', 'clock', 'bg-amber-500/15 border-amber-400/30 text-amber-300', o.status === 'pending')}
-      ${btn('failed', 'Gagal', 'x', 'bg-rose-500/15 border-rose-400/30 text-rose-300', o.status === 'failed')}
-      ${btn('dfz', 'Proses Digiflazz', 'zap', 'bg-violet-500/15 border-violet-400/30 text-violet-300', o.status === 'success')}
-      ${btn('chat', 'Chat Pembeli', 'message-circle', 'bg-white/5 border-white/10 text-slate-200', false)}
+      ${btn('success', 'Konfirmasi', 'check', 'bg-emerald-50 border-emerald-200 text-emerald-700', o.status === 'success')}
+      ${btn('pending', 'Pending', 'clock', 'bg-amber-50 border-amber-200 text-amber-700', o.status === 'pending')}
+      ${btn('failed', 'Gagal', 'x', 'bg-rose-50 border-rose-200 text-rose-600', o.status === 'failed')}
+      ${btn('dfz', 'Proses Digiflazz', 'zap', 'bg-amber-50 border-amber-200 text-amber-600', o.status === 'success')}
+      ${btn('chat', 'Chat Pembeli', 'message-circle', 'bg-stone-100 border-stone-200 text-stone-700', false)}
     </div>
   </div>`;
 }
@@ -993,7 +1029,7 @@ async function setStatus(o, status) {
     const r = await SW.fire({ title: 'Tandai Gagal', input: 'text', inputLabel: 'Alasan (opsional, terlihat oleh admin)', inputPlaceholder: 'Mis: Pembayaran tidak ditemukan', showCancelButton: true, confirmButtonText: 'Tandai Gagal', confirmButtonColor: '#e11d48' });
     if (!r.isConfirmed) return; note = r.value || null;
   } else if (status === 'success') {
-    const r = await SW.fire({ icon: 'question', title: 'Konfirmasi Berhasil?', html: `Pesanan <b>${esc(o.invoice)}</b> akan ditandai <b class="text-emerald-300">BERHASIL</b> dan tampil di ticker:<br><br><i class="text-sm text-slate-300">"ID ${esc(maskId(o.user_id))} telah topup ${esc(o.product_name)} ${esc(gameBy(o.game_code)?.short || '')}"</i>`, showCancelButton: true, confirmButtonText: 'Ya, Berhasil', confirmButtonColor: '#10b981' });
+    const r = await SW.fire({ icon: 'question', title: 'Konfirmasi Berhasil?', html: `Pesanan <b>${esc(o.invoice)}</b> akan ditandai <b class="text-emerald-700">BERHASIL</b> dan tampil di ticker:<br><br><i class="text-sm text-stone-600">"ID ${esc(maskId(o.user_id))} telah topup ${esc(o.product_name)} ${esc(gameBy(o.game_code)?.short || '')}"</i>`, showCancelButton: true, confirmButtonText: 'Ya, Berhasil', confirmButtonColor: '#10b981' });
     if (!r.isConfirmed) return;
   }
   try {
@@ -1004,20 +1040,20 @@ async function setStatus(o, status) {
   } catch (e) { SW.fire({ icon: 'error', title: 'Gagal', text: e.message }); }
 }
 async function processDfz(o) {
-  const r = await SW.fire({ icon: 'info', title: 'Proses via Digiflazz?', html: `Kirim <b>${esc(o.product_name)}</b> ke ID <b class="font-mono">${esc(o.user_id)}${o.zone_id ? ' (' + esc(o.zone_id) + ')' : ''}</b><br><span class="text-xs text-slate-400">SKU: ${esc(o.sku)} · Pastikan pembayaran sudah diterima.</span>`, showCancelButton: true, confirmButtonText: 'Proses Sekarang' });
+  const r = await SW.fire({ icon: 'info', title: 'Proses via Digiflazz?', html: `Kirim <b>${esc(o.product_name)}</b> ke ID <b class="font-mono">${esc(o.user_id)}${o.zone_id ? ' (' + esc(o.zone_id) + ')' : ''}</b><br><span class="text-xs text-stone-500">SKU: ${esc(o.sku)} · Pastikan pembayaran sudah diterima.</span>`, showCancelButton: true, confirmButtonText: 'Proses Sekarang' });
   if (!r.isConfirmed) return;
   SW.fire({ title: 'Memproses ke Digiflazz…', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
   try {
     const d = await Store.processDigiflazz(Admin.pin, o.id);
     const icon = d.status === 'Sukses' ? 'success' : d.status === 'Gagal' ? 'error' : 'info';
-    await SW.fire({ icon, title: `Status: ${esc(d.status || '-')}`, html: `${esc(d.message || '')}${d.sn ? `<br><span class="font-mono text-sm">SN: ${esc(d.sn)}</span>` : ''}${d.status === 'Pending' ? '<br><span class="text-xs text-slate-400">Klik "Proses Digiflazz" lagi nanti untuk cek status terbaru.</span>' : ''}` });
+    await SW.fire({ icon, title: `Status: ${esc(d.status || '-')}`, html: `${esc(d.message || '')}${d.sn ? `<br><span class="font-mono text-sm">SN: ${esc(d.sn)}</span>` : ''}${d.status === 'Pending' ? '<br><span class="text-xs text-stone-500">Klik "Proses Digiflazz" lagi nanti untuk cek status terbaru.</span>' : ''}` });
     await loadAdmin(true); refreshTicker();
   } catch (e) { SW.fire({ icon: 'error', title: 'Gagal memproses', text: e.message }); }
 }
 function chatBuyer(o) {
   const st = STATUS[o.status]?.label.toUpperCase();
   const txt = o.status === 'success'
-    ? `Halo kak 👋\nPesanan *${o.invoice}* (${o.product_name} ${o.game_name}) untuk ID ${o.user_id} telah *BERHASIL* diproses ✅\nTerima kasih sudah top up di GOGOSTORE!`
+    ? `Halo kak 👋\nPesanan *${o.invoice}* (${o.product_name} ${o.game_name}) untuk ID ${o.user_id} telah *BERHASIL* diproses ✅\nTerima kasih sudah top up di ANCUASTORE!`
     : o.status === 'failed'
     ? `Halo kak 👋\nMohon maaf, pesanan *${o.invoice}* (${o.product_name} ${o.game_name}) berstatus *GAGAL*.${o.note ? `\nKeterangan: ${o.note}` : ''}\nSilakan balas pesan ini untuk info lebih lanjut.`
     : `Halo kak 👋\nPesanan *${o.invoice}* (${o.product_name} ${o.game_name}) saat ini berstatus *${st}*. Mohon kirimkan bukti pembayaran agar segera kami proses 🙏`;
@@ -1028,15 +1064,15 @@ function chatBuyer(o) {
 function renderGamesTab() {
   const off = GAMES.filter(g => !isActive(g.code)).length;
   $('#dashContent').innerHTML = `
-    <p class="text-sm text-slate-400 mb-4">Nonaktifkan game yang sedang gangguan/maintenance. Pembeli tidak bisa memesan game yang nonaktif. <b class="text-rose-300">${off}</b> game nonaktif.</p>
+    <p class="text-sm text-stone-500 mb-4">Nonaktifkan game yang sedang gangguan/maintenance. Pembeli tidak bisa memesan game yang nonaktif. <b class="text-rose-600">${off}</b> game nonaktif.</p>
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-      ${GAMES.map(g => { const s = App.gameStatus[g.code] || {}; const on = isActive(g.code); return `<div class="glass rounded-2xl p-3.5 ${on ? '' : 'border-rose-400/40'}">
+      ${GAMES.map(g => { const s = App.gameStatus[g.code] || {}; const on = isActive(g.code); return `<div class="glass rounded-2xl p-3.5 ${on ? '' : 'border-rose-300'}">
         <div class="flex items-center gap-3">
           ${gameTile(g, 'w-10 h-10')}
-          <div class="flex-1 min-w-0"><p class="font-bold text-sm truncate">${g.name}</p><p class="text-xs ${on ? 'text-emerald-300' : 'text-rose-300'}">${on ? 'Aktif' : 'Nonaktif / Gangguan'}</p></div>
+          <div class="flex-1 min-w-0"><p class="font-bold text-sm truncate">${g.name}</p><p class="text-xs ${on ? 'text-emerald-700' : 'text-rose-600'}">${on ? 'Aktif' : 'Nonaktif / Gangguan'}</p></div>
           <input type="checkbox" class="switch" data-gtoggle="${g.code}" ${on ? 'checked' : ''} />
         </div>
-        <input data-gnote="${g.code}" value="${esc(s.note || '')}" placeholder="Keterangan (mis: Maintenance s/d 18:00)" class="mt-3 w-full bg-black/30 border border-white/10 rounded-lg px-3 py-2 text-xs outline-none focus:border-violet-500" />
+        <input data-gnote="${g.code}" value="${esc(s.note || '')}" placeholder="Keterangan (mis: Maintenance s/d 18:00)" class="mt-3 w-full bg-stone-50 border border-stone-200 rounded-lg px-3 py-2 text-xs outline-none focus:border-amber-500" />
       </div>`; }).join('')}
     </div>`;
 }
@@ -1058,22 +1094,22 @@ $('#dashContent').addEventListener('change', async e => {
 function renderPaymentsTab() {
   $('#dashContent').innerHTML = `
     <div class="flex items-center justify-between gap-3 mb-4">
-      <p class="text-sm text-slate-400">Edit nomor/rekening jika sudah limit atau tidak aktif. Metode nonaktif tidak tampil di halaman pembeli.</p>
+      <p class="text-sm text-stone-500">Edit nomor/rekening jika sudah limit atau tidak aktif. Metode nonaktif tidak tampil di halaman pembeli.</p>
       <button id="payAdd" class="btn-neon shrink-0 rounded-xl px-4 py-2.5 text-sm font-bold text-white flex items-center gap-2"><i data-lucide="plus" class="w-4 h-4"></i>Tambah</button>
     </div>
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
       ${Admin.payments.map(p => `<div class="glass rounded-2xl p-4 ${p.active ? '' : 'opacity-60'}">
         <div class="flex items-center gap-3">
-          <span class="w-10 h-10 rounded-xl bg-violet-500/15 grid place-items-center"><i data-lucide="${PAY_ICON[p.type] || 'credit-card'}" class="w-5 h-5 text-violet-300"></i></span>
-          <div class="flex-1 min-w-0"><p class="font-bold">${esc(p.name)}</p><p class="text-xs text-slate-400 capitalize">${esc(p.type)} · urutan ${Number(p.sort) || 0}</p></div>
+          <span class="w-10 h-10 rounded-xl bg-amber-50 grid place-items-center"><i data-lucide="${PAY_ICON[p.type] || 'credit-card'}" class="w-5 h-5 text-amber-600"></i></span>
+          <div class="flex-1 min-w-0"><p class="font-bold">${esc(p.name)}</p><p class="text-xs text-stone-500 capitalize">${esc(p.type)} · urutan ${Number(p.sort) || 0}</p></div>
           <input type="checkbox" class="switch" data-ptoggle="${p.id}" ${p.active ? 'checked' : ''} />
         </div>
-        <div class="mt-3 rounded-lg bg-black/30 px-3 py-2 text-sm"><p class="font-mono break-all">${esc(p.account_number)}</p><p class="text-xs text-slate-400">a.n. ${esc(p.account_name)}</p></div>
+        <div class="mt-3 rounded-lg bg-stone-50 px-3 py-2 text-sm"><p class="font-mono break-all">${esc(p.account_number)}</p><p class="text-[11px] sm:text-xs text-stone-500 leading-tight">a.n. ${esc(p.account_name)}</p></div>
         <div class="flex gap-2 mt-3">
           <button data-pedit="${p.id}" class="flex-1 rounded-lg py-2 text-xs font-bold glass flex items-center justify-center gap-1.5"><i data-lucide="pencil" class="w-3.5 h-3.5"></i>Edit</button>
-          <button data-pdel="${p.id}" class="rounded-lg px-3 py-2 text-xs font-bold bg-rose-500/15 border border-rose-400/30 text-rose-300"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+          <button data-pdel="${p.id}" class="rounded-lg px-3 py-2 text-xs font-bold bg-rose-50 border border-rose-200 text-rose-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
         </div>
-      </div>`).join('') || '<p class="text-slate-400 text-sm">Belum ada metode pembayaran.</p>'}
+      </div>`).join('') || '<p class="text-stone-500 text-sm">Belum ada metode pembayaran.</p>'}
     </div>`;
 }
 async function paymentForm(p = {}) {
@@ -1126,25 +1162,25 @@ function renderSettingsTab() {
   $('#dashContent').innerHTML = `
     <div class="grid lg:grid-cols-2 gap-4">
       <div class="glass rounded-2xl p-5">
-        <p class="font-bold flex items-center gap-2"><i data-lucide="message-circle" class="w-4 h-4 text-emerald-300"></i>Nomor WhatsApp Admin</p>
-        <p class="text-xs text-slate-400 mt-1">Tujuan tombol "Hubungi Admin" dan pengiriman invoice.</p>
+        <p class="font-bold flex items-center gap-2"><i data-lucide="message-circle" class="w-4 h-4 text-emerald-700"></i>Nomor WhatsApp Admin</p>
+        <p class="text-xs text-stone-500 mt-1">Tujuan tombol "Hubungi Admin" dan pengiriman invoice.</p>
         <div class="flex gap-2 mt-3">
-          <input id="setWa" value="${esc(App.settings.admin_wa || '')}" placeholder="628xxxxxxxxxx" class="flex-1 bg-black/30 border border-white/10 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-violet-500" />
+          <input id="setWa" value="${esc(App.settings.admin_wa || '')}" placeholder="628xxxxxxxxxx" class="flex-1 bg-stone-50 border border-stone-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-amber-500" />
           <button id="setWaSave" class="btn-neon rounded-xl px-4 text-sm font-bold text-white">Simpan</button>
         </div>
       </div>
       <div class="glass rounded-2xl p-5">
-        <p class="font-bold flex items-center gap-2"><i data-lucide="key-round" class="w-4 h-4 text-violet-300"></i>Ganti PIN Admin</p>
-        <p class="text-xs text-slate-400 mt-1">PIN harus 6 digit angka.</p>
+        <p class="font-bold flex items-center gap-2"><i data-lucide="key-round" class="w-4 h-4 text-amber-600"></i>Ganti PIN Admin</p>
+        <p class="text-xs text-stone-500 mt-1">PIN harus 6 digit angka.</p>
         <div class="flex gap-2 mt-3">
-          <input id="newPin" type="password" inputmode="numeric" maxlength="6" placeholder="PIN baru" class="flex-1 bg-black/30 border border-white/10 rounded-xl px-4 py-2.5 text-sm font-mono outline-none focus:border-violet-500" />
+          <input id="newPin" type="password" inputmode="numeric" maxlength="6" placeholder="PIN baru" class="flex-1 bg-stone-50 border border-stone-200 rounded-xl px-4 py-2.5 text-sm font-mono outline-none focus:border-amber-500" />
           <button id="pinSave" class="btn-neon rounded-xl px-4 text-sm font-bold text-white">Ganti</button>
         </div>
       </div>
-      <div class="glass rounded-2xl p-5 lg:col-span-2 text-sm text-slate-300">
-        <p class="font-bold flex items-center gap-2"><i data-lucide="info" class="w-4 h-4 text-cyan-300"></i>Info Sistem</p>
-        <ul class="mt-2 space-y-1 text-xs text-slate-400 list-disc pl-5">
-          <li>Mode: <b class="text-slate-200">${DEMO ? 'DEMO (data hanya di browser ini)' : 'LIVE — Supabase'}</b></li>
+      <div class="glass rounded-2xl p-5 lg:col-span-2 text-sm text-stone-600">
+        <p class="font-bold flex items-center gap-2"><i data-lucide="info" class="w-4 h-4 text-amber-600"></i>Info Sistem</p>
+        <ul class="mt-2 space-y-1 text-xs text-stone-500 list-disc pl-5">
+          <li>Mode: <b class="text-stone-700">${DEMO ? 'DEMO (data hanya di browser ini)' : 'LIVE — Supabase'}</b></li>
           <li>Akses admin: klik logo 5x, buka URL <code>#admin</code>, atau tekan Ctrl+Shift+A.</li>
           <li>PIN diverifikasi di server (Supabase RPC) dan terkunci 15 menit setelah 5x salah.</li>
           <li>Kredensial Digiflazz hanya disimpan di Supabase Edge Function, tidak pernah ada di halaman ini.</li>
@@ -1168,11 +1204,28 @@ $('#dashContent').addEventListener('click', async e => {
 /* =====================================================================
    INIT + ANIMASI
    ===================================================================== */
+function renderBanners() {
+  $('#bannerWrap').innerHTML = BANNERS.map(b => {
+    const hasText = b.title || b.subtitle || b.badge;
+    const inner = `<div class="relative h-[170px] min-[380px]:h-[200px] sm:h-[300px] lg:h-[340px] p-5 sm:p-12 flex items-center bg-cover bg-center" style="${b.img ? `background-image:url('${esc(b.img)}')` : `background:${b.bg || 'linear-gradient(120deg,#1e1b4b,#4c1d95)'}`}">
+      ${b.img && hasText ? '<div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent"></div>' : ''}
+      ${hasText ? `<div class="slide-txt relative max-w-[78%] sm:max-w-xl ${b.img ? 'text-white [&_h2]:text-white' : ''}">
+        ${b.badge ? `<span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-bold bg-white/90 text-amber-800 border border-amber-200 rounded-full px-2.5 sm:px-3 py-1 mb-2 sm:mb-3"><i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-600"></i> ${b.badge}</span>` : ''}
+        ${b.title ? `<h2 class="font-display text-[1.35rem] min-[380px]:text-2xl sm:text-4xl lg:text-5xl font-bold leading-tight">${b.title}</h2>` : ''}
+        ${b.subtitle ? `<p class="mt-2 sm:mt-3 ${b.img ? 'text-white/90' : 'text-stone-600'} text-xs sm:text-base">${b.subtitle}</p>` : ''}
+      </div>` : ''}
+      ${!b.img && b.icon ? `<i data-lucide="${b.icon}" class="absolute right-3 sm:right-16 bottom-4 sm:bottom-12 w-20 h-20 min-[380px]:w-28 min-[380px]:h-28 sm:w-52 sm:h-52 text-amber-500/25 float-icon"></i>` : ''}
+    </div>`;
+    return `<div class="swiper-slide">${b.link ? `<a href="${esc(b.link)}" class="block">${inner}</a>` : inner}</div>`;
+  }).join('');
+}
+
 async function init() {
   $('#yr').textContent = new Date().getFullYear();
   if (DEMO) $('#demoBar').classList.remove('hidden');
   renderCats(); renderGames(false); renderMyInvoices(); icons();
 
+  renderBanners(); icons();
   const swiper = new Swiper('.heroSwiper', {
     loop: true, speed: 800, autoplay: { delay: 4500, disableOnInteraction: false },
     pagination: { el: '.swiper-pagination', clickable: true },
