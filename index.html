@@ -1173,7 +1173,10 @@ async function paymentForm(p = {}) {
     if (oldK && oldK !== newK) delete map[oldK];
     if (icon) map[newK] = icon; else delete map[newK];
     const json = JSON.stringify(map);
-    if (json !== (App.settings.pay_icons || '{}')) await Store.setSetting(Admin.pin, 'pay_icons', json);
+    if (json !== (App.settings.pay_icons || '{}')) {
+      await Store.setSetting(Admin.pin, 'pay_icons', json);
+      if (((await Store.getSettings()).pay_icons || '{}') !== json) throw new Error('Icon belum tersimpan di server (key pay_icons belum ada di tabel settings).');
+    }
     App.settings.pay_icons = json;
     Toast.fire({ icon: 'success', title: 'Pembayaran disimpan' }); await afterPaymentChange();
   }
@@ -1402,6 +1405,10 @@ $('#dashContent').addEventListener('click', async e => {
       await Store.setSetting(Admin.pin, 'popup_image', Admin.popImg);
       await Store.setSetting(Admin.pin, 'popup_link', link);
       await Store.setSetting(Admin.pin, 'popup_active', active ? '1' : '0');
+      const fresh = await Store.getSettings();   // cek ulang: benarkah tersimpan di server?
+      if ((fresh.popup_image || '') !== Admin.popImg || String(fresh.popup_active) !== (active ? '1' : '0')) {
+        return SW.fire({ icon: 'error', title: 'Belum tersimpan di server', html: '<div class="text-sm text-left">Perintah simpan diterima, tapi data popup tidak tersimpan. Biasanya karena tabel <b>settings</b> belum punya baris untuk key <code>popup_image</code>, <code>popup_link</code>, <code>popup_active</code> dan <code>pay_icons</code>, atau fungsi <code>admin_set_setting</code> hanya meng-update key yang sudah ada.</div>' });
+      }
       Object.assign(App.settings, { popup_image: Admin.popImg, popup_link: link, popup_active: active ? '1' : '0' });
       Toast.fire({ icon: 'success', title: 'Popup promo disimpan' });
     } catch (err) { SW.fire({ icon: 'error', title: 'Gagal menyimpan', text: err.message }); }
