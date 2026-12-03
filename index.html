@@ -121,11 +121,8 @@
   @media (max-height: 640px) {
     .key { height: 3.25rem !important; }
   }
-  /* ===== VANTA BANNER (aktif hanya jika .has-vanta ditambahkan oleh JS) ===== */
-  .heroSwiper .vanta-layer { position:absolute; inset:0; z-index:0; pointer-events:none; }
-  .heroSwiper .vanta-tint  { position:absolute; inset:0; z-index:0; pointer-events:none; background:linear-gradient(90deg,rgba(255,255,255,.75),rgba(255,255,255,.25) 55%,transparent); }
-  .heroSwiper.has-vanta .swiper-slide > div:not([style*="background-image"]),
-  .heroSwiper.has-vanta .swiper-slide > a > div:not([style*="background-image"]) { background: transparent !important; }
+  /* ===== VANTA BANNER: lapisan 3D di ATAS gambar banner (blend), tidak menutupi teks karena pointer-events:none ===== */
+  .heroSwiper .vanta-layer { position:absolute; inset:0; z-index:2; pointer-events:none; }
 </style>
 </head>
 
@@ -333,9 +330,9 @@ const CONFIG = {
    link  : (opsional) tujuan saat banner diklik, contoh '#games'
    ===================================================================== */
 const BANNERS = [
-  { img: 'https://i.ibb.co.com/prbDx5NN/download.png', badge: 'Proses 1–5 Menit', title: 'Top Up Kilat,<br/><span class="text-grad">Harga Bersahabat</span>', subtitle: '26+ game favorit siap kamu isi sekarang juga.', icon: 'gem', bg: 'radial-gradient(circle at 85% 25%,rgba(227,193,111,.45),transparent 45%),linear-gradient(120deg,#ffffff,#fdf8ec 55%,#f6e7c4)', link: '#games' },
-  { img: 'https://i.ibb.co.com/prbDx5NN/download.png', badge: 'Paling Laris', title: 'Diamond MLBB &amp;<br/><span class="text-gold">Free Fire</span> Termurah', subtitle: 'Push rank tanpa nunggu lama.', icon: 'swords', bg: 'radial-gradient(circle at 85% 40%,rgba(212,175,55,.40),transparent 45%),linear-gradient(120deg,#fffdf7,#fbf1dc 60%,#f1dca9)', link: '#games' },
-  { img: 'https://i.ibb.co.com/prbDx5NN/download.png', badge: 'Aman &amp; Terpercaya', title: 'Invoice Langsung<br/><span class="text-cyan2">ke WhatsApp</span>', subtitle: 'Setiap pesanan tercatat dan bisa kamu lacak kapan saja.', icon: 'receipt-text', bg: 'radial-gradient(circle at 85% 30%,rgba(227,193,111,.40),transparent 45%),linear-gradient(120deg,#ffffff,#f9f6ef 55%,#efe4cc)', link: '#cek' }
+  { img: '', badge: 'Proses 1–5 Menit', title: 'Top Up Kilat,<br/><span class="text-grad">Harga Bersahabat</span>', subtitle: '26+ game favorit siap kamu isi sekarang juga.', icon: 'gem', bg: 'radial-gradient(circle at 85% 25%,rgba(227,193,111,.45),transparent 45%),linear-gradient(120deg,#ffffff,#fdf8ec 55%,#f6e7c4)', link: '#games' },
+  { img: '', badge: 'Paling Laris', title: 'Diamond MLBB &amp;<br/><span class="text-gold">Free Fire</span> Termurah', subtitle: 'Push rank tanpa nunggu lama.', icon: 'swords', bg: 'radial-gradient(circle at 85% 40%,rgba(212,175,55,.40),transparent 45%),linear-gradient(120deg,#fffdf7,#fbf1dc 60%,#f1dca9)', link: '#games' },
+  { img: '', badge: 'Aman &amp; Terpercaya', title: 'Invoice Langsung<br/><span class="text-cyan2">ke WhatsApp</span>', subtitle: 'Setiap pesanan tercatat dan bisa kamu lacak kapan saja.', icon: 'receipt-text', bg: 'radial-gradient(circle at 85% 30%,rgba(227,193,111,.40),transparent 45%),linear-gradient(120deg,#ffffff,#f9f6ef 55%,#efe4cc)', link: '#cek' }
 ];
 
 /* =====================================================================
@@ -1436,21 +1433,23 @@ $('#dashContent').addEventListener('click', async e => {
 
 /* ---------- Vanta (banner 3D) ---------- */
 let vantaFx = null;
+const VANTA_BLEND = 'overlay';   // overlay = kuat | soft-light = halus | multiply = gelap
+const VANTA_OPACITY = 0.75;     // 0–1, makin besar makin tebal efek 3D-nya
 function initVanta() {
   try {
     if (!window.VANTA || !window.THREE) return;                       // CDN gagal: banner tetap seperti semula
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const host = document.querySelector('.heroSwiper'); if (!host) return;
     const layer = document.createElement('div'); layer.className = 'vanta-layer';
-    const tint = document.createElement('div'); tint.className = 'vanta-tint';
-    host.prepend(tint); host.prepend(layer);
+    layer.style.mixBlendMode = VANTA_BLEND; layer.style.opacity = VANTA_OPACITY;
+    host.appendChild(layer);
     vantaFx = VANTA.WAVES({
       el: layer, mouseControls: true, touchControls: true, gyroControls: false,
       minHeight: 150, minWidth: 200, scale: 1, scaleMobile: 1,
-      color: 0xe9d594,      // warna gelombang
-      shininess: 28,        // kilau
-      waveHeight: 14,       // tinggi gelombang
-      waveSpeed: 0.55,      // kecil = lebih smooth
+      color: 0xc8b27a,      // warna gelombang (tint gold)
+      shininess: 45,        // kilau/highlight
+      waveHeight: 22,       // tinggi gelombang (lebih tinggi = lebih terasa 3D)
+      waveSpeed: 0.6,       // kecil = lebih smooth
       zoom: 0.9
     });
     host.classList.add('has-vanta');
