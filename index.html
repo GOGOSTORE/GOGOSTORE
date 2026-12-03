@@ -504,6 +504,7 @@ const LocalStore = (() => {
       save();
     },
     async deletePayment(pin, id) { guard(pin); db.payments = db.payments.filter(p => p.id !== id); save(); },
+    async deleteOrder(pin, id) { guard(pin); db.orders = db.orders.filter(o => o.id !== id); save(); },
     async setSetting(pin, key, value) { guard(pin); db.settings[key] = value; save(); },
     async changePin(pin, np) { guard(pin); db.pin = np; save(); },
     async processDigiflazz(pin, id) {
@@ -539,6 +540,7 @@ const SupaStore = (() => {
         p_number: p.account_number, p_holder: p.account_name, p_active: p.active, p_sort: p.sort || 0 })));
     },
     async deletePayment(pin, id) { ok(chk(await sb.rpc('admin_delete_payment', { p_pin: pin, p_id: id }))); },
+    async deleteOrder(pin, id) { ok(chk(await sb.rpc('admin_delete_order', { p_pin: pin, p_id: id }))); },
     async setSetting(pin, key, value) { ok(chk(await sb.rpc('admin_set_setting', { p_pin: pin, p_key: key, p_value: value }))); },
     async changePin(pin, np) { ok(chk(await sb.rpc('admin_change_pin', { p_pin: pin, p_new: np }))); },
     async processDigiflazz(pin, id) {
@@ -1013,6 +1015,7 @@ function orderCard(o) {
       ${btn('failed', 'Gagal', 'x', 'bg-rose-50 border-rose-200 text-rose-600', o.status === 'failed')}
       ${btn('dfz', 'Proses Digiflazz', 'zap', 'bg-amber-50 border-amber-200 text-amber-600', o.status === 'success')}
       ${btn('chat', 'Chat Pembeli', 'message-circle', 'bg-stone-100 border-stone-200 text-stone-700', false)}
+      ${btn('del', 'Hapus', 'trash-2', 'bg-white border-rose-200 text-rose-600', false)}
     </div>
   </div>`;
 }
@@ -1024,6 +1027,7 @@ $('#dashContent').addEventListener('click', async e => {
     const act = a.dataset.act;
     if (act === 'chat') return chatBuyer(o);
     if (act === 'dfz') return processDfz(o);
+    if (act === 'del') return deleteOrder(o);
     return setStatus(o, act);
   }
 });
@@ -1057,6 +1061,21 @@ async function processDfz(o) {
     await SW.fire({ icon, title: `Status: ${esc(d.status || '-')}`, html: `${esc(d.message || '')}${d.sn ? `<br><span class="font-mono text-sm">SN: ${esc(d.sn)}</span>` : ''}${d.status === 'Pending' ? '<br><span class="text-xs text-stone-500">Klik "Proses Digiflazz" lagi nanti untuk cek status terbaru.</span>' : ''}` });
     await loadAdmin(true); refreshTicker();
   } catch (e) { SW.fire({ icon: 'error', title: 'Gagal memproses', text: e.message }); }
+}
+async function deleteOrder(o) {
+  const r = await SW.fire({
+    icon: 'warning', title: 'Hapus pesanan?',
+    html: `<div class="text-sm">Pesanan <b class="font-mono">${esc(o.invoice)}</b><br>${esc(o.product_name)} · ${esc(o.game_name)} · ${rupiah(o.price)}<br>akan dihapus <b>permanen</b> dan tidak bisa dikembalikan.${o.status === 'success' ? '<br><br><span class="text-xs text-rose-600">Pesanan ini berstatus BERHASIL: menghapusnya juga mengurangi omzet dan menghilangkannya dari ticker.</span>' : ''}</div>`,
+    showCancelButton: true, confirmButtonText: 'Ya, Hapus', confirmButtonColor: '#e11d48'
+  });
+  if (!r.isConfirmed) return;
+  try {
+    await Store.deleteOrder(Admin.pin, o.id);
+    const left = await Store.listOrders(Admin.pin);   // cek ulang: benarkah terhapus di server?
+    if (left.some(x => String(x.id) === String(o.id))) throw new Error('Server tidak menghapus pesanan. Pastikan fungsi admin_delete_order sudah dibuat di Supabase.');
+    Toast.fire({ icon: 'success', title: 'Pesanan dihapus' });
+    await loadAdmin(true); refreshTicker();
+  } catch (e) { SW.fire({ icon: 'error', title: 'Gagal menghapus', text: e.message }); }
 }
 function chatBuyer(o) {
   const st = STATUS[o.status]?.label.toUpperCase();
