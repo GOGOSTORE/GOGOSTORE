@@ -38,6 +38,9 @@
 <!-- GSAP -->
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<!-- Vanta.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.waves.min.js"></script>
 <!-- Lucide -->
 <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 <!-- SweetAlert2 -->
@@ -118,6 +121,11 @@
   @media (max-height: 640px) {
     .key { height: 3.25rem !important; }
   }
+  /* ===== VANTA BANNER (aktif hanya jika .has-vanta ditambahkan oleh JS) ===== */
+  .heroSwiper .vanta-layer { position:absolute; inset:0; z-index:0; pointer-events:none; }
+  .heroSwiper .vanta-tint  { position:absolute; inset:0; z-index:0; pointer-events:none; background:linear-gradient(90deg,rgba(255,255,255,.75),rgba(255,255,255,.25) 55%,transparent); }
+  .heroSwiper.has-vanta .swiper-slide > div:not([style*="background-image"]),
+  .heroSwiper.has-vanta .swiper-slide > a > div:not([style*="background-image"]) { background: transparent !important; }
 </style>
 </head>
 
@@ -564,11 +572,27 @@ async function loadPublic() {
 /* =====================================================================
    TICKER
    ===================================================================== */
-let tickerTween;
+let tickerItems = [], tickerSig = '', tickerIdx = 0, tickerTimer = null;
+const TICKER_HOLD = 3200; // ms tiap item tampil
+function tickerShow() {
+  if (!tickerItems.length) return;
+  const track = $('#tickerTrack');
+  const prev = [...track.children];
+  prev.forEach(p => { gsap.killTweensOf(p); p.style.position = 'absolute'; });
+  const el = document.createElement('div');
+  el.innerHTML = tickerItems[tickerIdx % tickerItems.length];
+  tickerIdx++;
+  track.appendChild(el); icons();
+  gsap.fromTo(el, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: .6, ease: 'power3.out' });                       // masuk: fade in + naik
+  prev.forEach(p => gsap.to(p, { y: -16, opacity: 0, duration: .45, ease: 'power2.in', onComplete: () => p.remove() })); // keluar: fade out + naik
+}
+function tickerPlay() {
+  clearInterval(tickerTimer);
+  if (tickerItems.length > 1) tickerTimer = setInterval(tickerShow, TICKER_HOLD);
+}
 async function refreshTicker() {
   let rows = [];
   try { rows = await Store.getTicker(); } catch (e) { console.error(e); }
-  const track = $('#tickerTrack');
   const items = rows.length ? rows.map(r => {
     const g = gameBy(r.game_code);
     return `<span class="inline-flex items-center gap-2 text-stone-600">
@@ -578,16 +602,13 @@ async function refreshTicker() {
       <span class="font-bold text-cyan2">${esc(g ? g.short : r.game_code)}</span>
     </span>`;
   }) : [`<span class="inline-flex items-center gap-2 text-stone-500"><i data-lucide="sparkles" class="w-4 h-4 text-amber-600"></i>Selamat datang di ANCUASTORE — top up cepat, murah &amp; aman!</span>`];
-  let html = items.join('');
-  while (items.length && html.length < 1200) html += items.join(''); // agar cukup panjang
-  track.innerHTML = html + html;
-  icons();
-  tickerTween && tickerTween.kill();
-  gsap.set(track, { xPercent: 0 });
-  tickerTween = gsap.to(track, { xPercent: -50, ease: 'none', repeat: -1, duration: Math.max(20, track.scrollWidth / 90) });
+  const sig = items.join('|');
+  if (sig === tickerSig) return; // data sama: jangan reset animasi
+  tickerSig = sig; tickerItems = items; tickerIdx = 0;
+  tickerShow(); tickerPlay();
 }
-$('#tickerTrack').addEventListener('mouseenter', () => tickerTween && tickerTween.pause());
-$('#tickerTrack').addEventListener('mouseleave', () => tickerTween && tickerTween.play());
+$('#tickerTrack').addEventListener('mouseenter', () => clearInterval(tickerTimer));
+$('#tickerTrack').addEventListener('mouseleave', tickerPlay);
 
 /* =====================================================================
    GAME GRID
@@ -1220,12 +1241,30 @@ function renderBanners() {
   }).join('');
 }
 
+let vantaFx = null;
+function initVanta() {
+  try {
+    if (!window.VANTA || !window.THREE) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const host = document.querySelector('.heroSwiper'); if (!host) return;
+    const layer = document.createElement('div'); layer.className = 'vanta-layer';
+    const tint = document.createElement('div'); tint.className = 'vanta-tint';
+    host.prepend(tint); host.prepend(layer);
+    vantaFx = VANTA.WAVES({
+      el: layer, mouseControls: true, touchControls: true, gyroControls: false,
+      minHeight: 150, minWidth: 200, scale: 1, scaleMobile: 1,
+      color: 0xe9d594, shininess: 28, waveHeight: 14, waveSpeed: 0.55, zoom: 0.9
+    });
+    host.classList.add('has-vanta');
+  } catch (e) { console.error('Vanta gagal dimuat', e); }
+}
+
 async function init() {
   $('#yr').textContent = new Date().getFullYear();
   if (DEMO) $('#demoBar').classList.remove('hidden');
   renderCats(); renderGames(false); renderMyInvoices(); icons();
 
-  renderBanners(); icons();
+  renderBanners(); icons(); initVanta();
   const swiper = new Swiper('.heroSwiper', {
     loop: true, speed: 800, autoplay: { delay: 4500, disableOnInteraction: false },
     pagination: { el: '.swiper-pagination', clickable: true },
