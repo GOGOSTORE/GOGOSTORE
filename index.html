@@ -45,6 +45,8 @@
 <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 <!-- SweetAlert2 -->
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<!-- QR Code (untuk QRIS dinamis) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <!-- Supabase -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -444,6 +446,36 @@ const REFUND_NOTE = 'Kesalahan input ID / data lainnya menjadi tanggung jawab pe
 /* =====================================================================
    UTIL
    ===================================================================== */
+  /* ===== QRIS DINAMIS ===== */
+function crc16(str) {
+  let crc = 0xFFFF;
+  for (let i = 0; i < str.length; i++) {
+    crc ^= str.charCodeAt(i) << 8;
+    for (let j = 0; j < 8; j++) crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) & 0xFFFF : (crc << 1) & 0xFFFF;
+  }
+  return crc.toString(16).toUpperCase().padStart(4, '0');
+}
+function parseTLV(s) {
+  const out = []; let i = 0;
+  while (i + 4 <= s.length) {
+    const tag = s.substr(i, 2), len = parseInt(s.substr(i + 2, 2), 10);
+    if (isNaN(len)) throw new Error('String QRIS rusak');
+    out.push([tag, s.substr(i + 4, len)]); i += 4 + len;
+  }
+  return out;
+}
+function makeDynamicQris(staticQris, amount) {
+  const raw = String(staticQris || '').trim();
+  if (raw.length < 40 || !raw.startsWith('000201')) throw new Error('String QRIS tidak valid');
+  const nominal = String(Math.round(Number(amount)));
+  if (!/^[1-9]\d*$/.test(nominal)) throw new Error('Nominal tidak valid');
+  let items = parseTLV(raw).filter(([t]) => t !== '63' && t !== '54'); // buang CRC lama & nominal lama
+  items = items.map(([t, v]) => t === '01' ? ['01', '12'] : [t, v]);   // statis -> dinamis
+  items.push(['54', nominal]);
+  items.sort((a, b) => Number(a[0]) - Number(b[0]));
+  const body = items.map(([t, v]) => t + String(v.length).padStart(2, '0') + v).join('') + '6304';
+  return body + crc16(body);
+}
 const $  = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const rupiah = n => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
@@ -851,23 +883,46 @@ async function submitOrder() {
   closeOrder();
   const pay = Order.payment;
   const invoiceText = buildInvoiceText(order, pay, zoneLabel);
+    let qrisDyn = '';
+  if (pay.type === 'qris' && App.settings.qris_string) {
+    try { qrisDyn = makeDynamicQris(App.settings.qris_string, order.price); }
+    catch (e) { console.error(e); }
+  }
+  const payBox = qrisDyn
+    ? `<div class="mt-4 rounded-xl bg-stone-50 border border-stone-200 p-4 text-center">
+         <p class="text-stone-500 text-xs">Scan QRIS — nominal otomatis</p>
+         <div id="qrisBox" class="inline-block bg-white p-2 rounded-xl border border-stone-200 mt-2"></div>
+         <p class="text-2xl font-bold text-amber-700 mt-2">${rupiah(order.price)}</p>
+         <p class="text-xs text-stone-500">a.n. ${esc(pay.account_name)}</p>
+         <button id="dlQris" class="mt-2 text-xs bg-stone-900 text-white rounded-lg px-3 py-1.5 font-bold">Simpan QR</button>
+       </div>`
+    : `<div class="mt-4 rounded-xl bg-stone-50 border border-stone-200 p-4 text-left space-y-1">
+         <p class="text-stone-500 text-xs">Transfer sebesar</p>
+         <p class="text-2xl font-bold text-amber-700">${rupiah(order.price)}</p>
+         <p class="text-stone-500 text-xs mt-2">ke ${esc(pay.name)}</p>
+         <div class="flex items-center justify-between gap-2"><b class="font-mono break-all">${esc(pay.account_number)}</b>
+           <button id="copyAcc" class="text-xs bg-stone-900 text-white rounded-lg px-2.5 py-1 font-bold shrink-0">Salin</button></div>
+         <p class="text-xs">a.n. ${esc(pay.account_name)}</p>
+       </div>`;
   const r = await SW.fire({
     icon: 'success', title: 'Pesanan Dibuat!',
     html: `<div class="text-sm">
       <p class="text-stone-500">Nomor Invoice</p>
       <p class="font-mono text-xl font-bold text-amber-600 mt-1">${order.invoice}</p>
-      <div class="mt-4 rounded-xl bg-stone-50 border border-stone-200 p-4 text-left space-y-1">
-        <p class="text-stone-500 text-xs">Transfer sebesar</p>
-        <p class="text-2xl font-bold text-amber-700">${rupiah(order.price)}</p>
-        <p class="text-stone-500 text-xs mt-2">ke ${esc(pay.name)}</p>
-        <div class="flex items-center justify-between gap-2"><b class="font-mono break-all">${esc(pay.account_number)}</b>
-          <button id="copyAcc" class="text-xs bg-stone-900 text-white rounded-lg px-2.5 py-1 font-bold shrink-0">Salin</button></div>
-        <p class="text-xs">a.n. ${esc(pay.account_name)}</p>
-      </div>
-      <p class="text-xs text-stone-500 mt-3">Setelah transfer, kirim invoice + bukti bayar ke WhatsApp admin agar pesanan segera diproses.</p>
+      ${payBox}
+      <p class="text-xs text-stone-500 mt-3">Setelah bayar, kirim invoice + bukti bayar ke WhatsApp admin agar pesanan segera diproses.</p>
     </div>`,
     showCancelButton: true, confirmButtonText: 'Kirim Invoice ke WhatsApp', cancelButtonText: 'Nanti', confirmButtonColor: '#10b981',
-    didOpen: () => $('#copyAcc')?.addEventListener('click', () => navigator.clipboard?.writeText(pay.account_number).then(() => Toast.fire({ icon: 'success', title: 'Disalin' })))
+    didOpen: () => {
+      $('#copyAcc')?.addEventListener('click', () => navigator.clipboard?.writeText(pay.account_number).then(() => Toast.fire({ icon: 'success', title: 'Disalin' })));
+      if (qrisDyn && window.QRCode) {
+        new QRCode($('#qrisBox'), { text: qrisDyn, width: 220, height: 220, correctLevel: QRCode.CorrectLevel.M });
+        $('#dlQris').addEventListener('click', () => {
+          const c = $('#qrisBox canvas'); if (!c) return;
+          const a = document.createElement('a'); a.href = c.toDataURL('image/png'); a.download = `QRIS-${order.invoice}.png`; a.click();
+        });
+      }
+    }
   });
   if (r.isConfirmed) openWA(adminWa(), invoiceText);
 }
@@ -1403,6 +1458,12 @@ function renderSettingsTab() {
         </div>
       </div>
       <div class="glass rounded-2xl p-5 lg:col-span-2">
+        <p class="font-bold flex items-center gap-2"><i data-lucide="qr-code" class="w-4 h-4 text-amber-600"></i>String QRIS Statis</p>
+        <p class="text-xs text-stone-500 mt-1">Tempel isi QRIS toko (diawali <code>000201</code>). Dipakai membuat QR dinamis dengan nominal otomatis. Metode pembayaran bertipe <b>qris</b> harus aktif.</p>
+        <textarea id="qrisStr" rows="3" class="mt-3 w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-2.5 text-xs font-mono outline-none focus:border-amber-500" placeholder="00020101021126...">${esc(App.settings.qris_string || '')}</textarea>
+        <button id="qrisSave" class="btn-neon mt-3 rounded-xl px-5 py-2.5 text-sm font-bold text-white">Simpan &amp; Tes</button>
+      </div>
+      <div class="glass rounded-2xl p-5 lg:col-span-2">
         <p class="font-bold flex items-center gap-2"><i data-lucide="store" class="w-4 h-4 text-amber-600"></i>Nama &amp; Logo Toko</p>
         <p class="text-xs text-stone-500 mt-1">Bagian kedua tampil berwarna gold. Contoh: <b>ANCUA</b> + <b class="text-gold">STORE</b>. Kosongkan link logo untuk memakai ikon bawaan.</p>
         <div class="grid sm:grid-cols-2 gap-2 mt-3">
@@ -1453,6 +1514,16 @@ $('#dashContent').addEventListener('click', async e => {
       applyBrand(); refreshTicker();
       Toast.fire({ icon: 'success', title: 'Nama & logo toko disimpan' });
     } catch (err) { Toast.fire({ icon: 'error', title: err.message }); }
+  }
+    if (e.target.closest('#qrisSave')) {
+    const v = $('#qrisStr').value.trim();
+    try {
+      if (v) makeDynamicQris(v, 10000);   // tes: kalau string salah, langsung error
+      await Store.setSetting(Admin.pin, 'qris_string', v);
+      if ((await Store.getSettings()).qris_string !== v) throw new Error('Belum tersimpan di server. Jalankan SQL insert key qris_string di Supabase.');
+      App.settings.qris_string = v;
+      Toast.fire({ icon: 'success', title: 'QRIS disimpan' });
+    } catch (err) { SW.fire({ icon: 'error', title: 'Gagal', text: err.message }); }
   }
   if (e.target.closest('#pinSave')) {
     const np = $('#newPin').value.trim(); if (!/^\d{6}$/.test(np)) return Toast.fire({ icon: 'warning', title: 'PIN harus 6 digit angka' });
