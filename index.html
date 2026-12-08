@@ -84,6 +84,44 @@
   ::-webkit-scrollbar-thumb { background: #e7e0cf; border-radius: 8px; }
   .no-scrollbar { scrollbar-width: none; }
   .no-scrollbar::-webkit-scrollbar { display:none; }
+
+  /* ===== KATEGORI: GLASSMORPHISM ===== */
+#games { position: relative; }
+/* blob gold di belakang bar supaya efek kacanya terlihat */
+#games::before {
+  content: ''; position: absolute; left: 6%; top: 110px; width: 280px; height: 110px;
+  background: radial-gradient(circle, rgba(212,175,55,.55), transparent 70%);
+  filter: blur(34px); z-index: -1; pointer-events: none;
+}
+#games::after {
+  content: ''; position: absolute; right: 8%; top: 130px; width: 220px; height: 90px;
+  background: radial-gradient(circle, rgba(227,193,111,.40), transparent 70%);
+  filter: blur(34px); z-index: -1; pointer-events: none;
+}
+#catBar {
+  padding: 8px; border-radius: 20px;
+  background: linear-gradient(135deg, rgba(255,255,255,.55), rgba(255,255,255,.18));
+  border: 1px solid rgba(255,255,255,.7);
+  backdrop-filter: blur(16px) saturate(170%);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  box-shadow: 0 8px 28px -12px rgba(120,90,20,.28), inset 0 1px 0 rgba(255,255,255,.9);
+}
+.cat-chip {
+  background: rgba(255,255,255,.35); color: #44403c;
+  border: 1px solid rgba(255,255,255,.75);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 2px 8px -4px rgba(28,25,23,.15), inset 0 1px 0 rgba(255,255,255,.8);
+  transition: all .25s ease;
+}
+.cat-chip:hover {
+  background: rgba(255,255,255,.65); border-color: rgba(212,175,55,.7);
+  transform: translateY(-1px);
+}
+.cat-chip.active {
+  background: linear-gradient(180deg, rgba(41,37,36,.88), rgba(28,25,23,.9));
+  color: #fff; border-color: rgba(212,175,55,.65);
+  box-shadow: 0 8px 20px -10px rgba(28,25,23,.6), inset 0 1px 0 rgba(255,255,255,.15);
+}
   .switch { appearance:none; -webkit-appearance:none; width:44px; height:24px; border-radius:999px; background:#d6d3d1; position:relative; cursor:pointer; transition:.25s; flex-shrink:0; }
   .switch::after { content:''; position:absolute; top:3px; left:3px; width:18px; height:18px; border-radius:50%; background:#fff; transition:.25s; box-shadow:0 1px 3px rgba(0,0,0,.2); }
   .switch:checked { background: linear-gradient(90deg,#b8892b,#e3c16f); }
@@ -125,6 +163,63 @@
   }
   /* ===== VANTA BANNER: lapisan 3D di ATAS gambar banner (blend), tidak menutupi teks karena pointer-events:none ===== */
   .heroSwiper .vanta-layer { position:absolute; inset:0; z-index:2; pointer-events:none; }
+  /* ===== GLASSMORPHISM GLOBAL ===== */
+/* blob warna tetap di belakang halaman supaya efek kaca terlihat */
+body::before {
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(420px 260px at 8% 22%, rgba(212,175,55,.30), transparent 70%),
+    radial-gradient(380px 240px at 92% 38%, rgba(227,193,111,.28), transparent 70%),
+    radial-gradient(460px 280px at 30% 90%, rgba(212,175,55,.22), transparent 70%);
+  filter: blur(30px);
+}
+
+/* semua elemen .glass (navbar, fitur, search, cek pesanan, dll) */
+.glass {
+  background: linear-gradient(135deg, rgba(255,255,255,.62), rgba(255,255,255,.32));
+  border: 1px solid rgba(255,255,255,.75);
+  backdrop-filter: blur(16px) saturate(170%);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  box-shadow: 0 8px 28px -14px rgba(120,90,20,.28), inset 0 1px 0 rgba(255,255,255,.9);
+}
+#nav.glass { background: rgba(255,255,255,.68); }
+
+/* pill menu (desktop & HP) */
+.nav-pill {
+  padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; color: #44403c;
+  background: rgba(255,255,255,.45); border: 1px solid rgba(255,255,255,.8);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 2px 8px -4px rgba(28,25,23,.18), inset 0 1px 0 rgba(255,255,255,.85);
+  transition: all .25s ease; white-space: nowrap;
+}
+.nav-pill:hover, .nav-pill:active { background: rgba(255,255,255,.85); border-color: rgba(212,175,55,.7); color: #1c1917; }
+.nav-pill.active {
+  background: linear-gradient(180deg, rgba(41,37,36,.9), rgba(28,25,23,.92));
+  color: #fff; border-color: rgba(212,175,55,.65);
+}
+
+/* kartu game (selector pakai #gameGrid agar menang dari class Tailwind bg-panel) */
+#gameGrid .game-card {
+  background: linear-gradient(145deg, rgba(255,255,255,.7), rgba(255,255,255,.35));
+  border: 1px solid rgba(255,255,255,.8);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  box-shadow: 0 8px 24px -14px rgba(120,90,20,.3), inset 0 1px 0 rgba(255,255,255,.9);
+}
+#gameGrid .game-card:hover { border-color: rgba(212,175,55,.8); }
+
+/* menu bawah di HP */
+#bottomNav {
+  background: rgba(255,255,255,.62);
+  backdrop-filter: blur(18px) saturate(180%); -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border-top: 1px solid rgba(255,255,255,.8);
+  box-shadow: 0 -8px 24px -14px rgba(120,90,20,.3);
+}
+
+/* header jadi lebih tinggi di HP (ada baris menu), jadi tambah jarak saat scroll ke section */
+@media (max-width: 767px) {
+  main > section { scroll-margin-top: 150px !important; }
+}
 </style>
 </head>
 
@@ -143,16 +238,25 @@
       <span id="brandLogo" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl btn-neon grid place-items-center overflow-hidden shrink-0"><i data-lucide="gamepad-2" class="w-5 h-5 text-amber-300"></i></span>
       <span class="font-display text-lg sm:text-xl font-bold tracking-wider" data-brand>ANCUA<span class="text-grad">STORE</span></span>
     </button>
-    <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-stone-600">
-      <a href="#beranda" class="hover:text-stone-900">Beranda</a>
-      <a href="#games" class="hover:text-stone-900">Daftar Game</a>
-      <a href="#cek" class="hover:text-stone-900">Cek Pesanan</a>
-      <a href="#ketentuan" class="hover:text-stone-900">Ketentuan</a>
-    </nav>
+    <nav class="hidden md:flex items-center gap-2 text-sm font-semibold text-stone-600">
+  <a href="#beranda" class="nav-pill">Beranda</a>
+  <a href="#games" class="nav-pill">Daftar Game</a>
+  <a href="#cek" class="nav-pill">Cek Pesanan</a>
+  <a href="#ketentuan" class="nav-pill">Ketentuan</a>
+</nav>
     <button data-contact class="flex items-center gap-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 px-3.5 py-2 text-sm font-bold hover:bg-emerald-100">
       <i data-lucide="message-circle" class="w-4 h-4"></i><span class="hidden sm:inline">Hubungi Admin</span>
     </button>
   </div>
+<!-- MENU HP -->
+<nav class="md:hidden">
+  <div class="flex gap-2 overflow-x-auto no-scrollbar px-4 pb-2.5 pt-0.5">
+    <a href="#beranda" class="nav-pill shrink-0 flex items-center gap-1.5"><i data-lucide="house" class="w-3.5 h-3.5"></i>Beranda</a>
+    <a href="#games" class="nav-pill shrink-0 flex items-center gap-1.5"><i data-lucide="gamepad-2" class="w-3.5 h-3.5"></i>Daftar Game</a>
+    <a href="#cek" class="nav-pill shrink-0 flex items-center gap-1.5"><i data-lucide="file-search" class="w-3.5 h-3.5"></i>Cek Pesanan</a>
+    <a href="#ketentuan" class="nav-pill shrink-0 flex items-center gap-1.5"><i data-lucide="triangle-alert" class="w-3.5 h-3.5"></i>Ketentuan</a>
+  </div>
+</nav>
   <!-- TICKER -->
   <div class="border-t border-stone-100 bg-stone-50">
     <div class="max-w-7xl mx-auto flex items-center gap-3 px-4 h-9 sm:h-10">
@@ -195,7 +299,7 @@
         <input id="searchGame" type="search" placeholder="Cari game…" class="w-full glass rounded-xl pl-10 pr-4 py-2.5 text-sm outline-none focus:border-amber-500" />
       </label>
     </div>
-    <div id="catBar" class="flex gap-2 overflow-x-auto no-scrollbar mt-5 pb-1"></div>
+    <div id="catBar" class="flex gap-2 overflow-x-auto no-scrollbar mt-5"></div>
     <div id="gameGrid" class="grid grid-cols-2 min-[360px]:grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-2.5 sm:gap-4 mt-5"></div>
     <p id="gameEmpty" class="hidden text-center text-stone-500 py-10">Game tidak ditemukan.</p>
   </section>
@@ -674,7 +778,7 @@ $('#tickerTrack').addEventListener('mouseleave', () => tickerTween && tickerTwee
    ===================================================================== */
 function renderCats() {
   $('#catBar').innerHTML = CATS.map(c =>
-    `<button data-cat="${c}" class="shrink-0 px-4 py-2 rounded-xl text-sm font-semibold border transition ${App.cat === c ? 'btn-neon text-white border-transparent' : 'bg-white border-stone-200 text-stone-600 hover:border-amber-300'}">${c}</button>`
+    `<button data-cat="${c}" class="cat-chip shrink-0 px-4 py-2 rounded-xl text-sm font-semibold ${App.cat === c ? 'active' : ''}">${c}</button>`
   ).join('');
 }
 function renderGames(animate = true) {
@@ -1747,7 +1851,14 @@ async function init() {
   gsap.to('.float-icon', { y: -14, rotate: 6, duration: 2.4, repeat: -1, yoyo: true, ease: 'sine.inOut' });
   gsap.from('#gameGrid .game-card', { scrollTrigger: { trigger: '#games', start: 'top 80%' }, y: 30, opacity: 0, stagger: .03, duration: .55, ease: 'power3.out', clearProps: 'all' });
   ['#cek', '#ketentuan'].forEach(s => gsap.from(`${s} > div`, { scrollTrigger: { trigger: s, start: 'top 85%' }, y: 40, opacity: 0, duration: .7, ease: 'power3.out' }));
-
+const pills = $$('.nav-pill');
+const secIds = ['beranda', 'games', 'cek', 'ketentuan'];
+const io = new IntersectionObserver(es => es.forEach(en => {
+  if (!en.isIntersecting) return;
+  pills.forEach(p => p.classList.toggle('active', p.getAttribute('href') === '#' + en.target.id));
+}), { rootMargin: '-35% 0px -55% 0px' });
+secIds.forEach(id => { const s = document.getElementById(id); s && io.observe(s); });    
+  
   await loadPublic();
   renderGames(false);
   refreshTicker();
