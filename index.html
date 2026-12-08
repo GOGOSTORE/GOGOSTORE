@@ -451,7 +451,7 @@ const GAME_IMAGES = {
   freefiremax: 'https://i.ibb.co.com/zWF4VdZz/1fd77afc-a03b-4434-91e0-44a7b7490ad4.jpg', honorofkings: 'https://i.ibb.co.com/2YFm2TCz/5b091692-6fe2-4678-b613-df08a68689d2.jpg', arenaofvalor: 'https://i.ibb.co.com/xSGnC8HM/image.png', racingmaster: 'https://i.ibb.co.com/YBpHhVQX/bbcbcbb5-cfb1-48fe-a3e4-cf404267ef39.jpg', crossfire: 'https://i.ibb.co.com/gb8xWwyL/fecc1f50-f525-4d5a-aaa5-7d5634e0501a.jpg',
   footballmaster2: 'https://i.ibb.co.com/N2mNGMM5/0e8b89de-c790-4750-8d86-48ace55a6f08.jpg', amongus: 'https://i.ibb.co.com/4gdMH5vD/bbec2898-272a-4f29-b876-8e8b8ed5f1c9.jpg', bloodstrike: 'https://i.ibb.co.com/99ypLGtN/1d131db3-10e7-4c0e-a1c6-7ecb60ee5d62.jpg', heartopia: 'https://i.ibb.co.com/8nKM06G4/e09b8f98-8780-4226-9007-0f2a40d3f537.jpg', stumbleguys: 'https://i.ibb.co.com/p6BDJ2P2/cc9ad68b-550b-4192-b903-81af550eb2aa.jpg',
   smashlegend: 'https://i.ibb.co.com/Kpzcbpd8/3ca8756e-fa87-41a0-b727-d22bebee8a66.jpg', lastwarsurvival: 'https://i.ibb.co.com/1fLZvcTj/9661d5cc-d577-4b51-a916-509222bd5a30.jpg', kingshot: 'https://i.ibb.co.com/wF6pQ27g/7f589396-3a73-4924-9cd3-189c2c58aae7.jpg', dragoncity: 'https://i.ibb.co.com/mr96DVk8/0464821c-725e-4deb-ab15-f1b9e774276a.jpg', fcmobile: 'https://i.ibb.co.com/DgkNYcjN/ed22f2e9-40c8-4a9d-b77c-369800f240fc.jpg',
-  deltaforce: 'https://i.ibb.co.com/dwQzjTRF/3b7487e5-d452-4ef0-9b5c-a875da7be346.jpg', zepeto: 'https://i.ibb.co.com/9H8vVZNX/3fa173c4-72c6-4f91-b4eb-ac7e203dc4b6.jpg', genshinimpact: 'https://i.ibb.co.com/SDbN0NRN/f50f6743-fe74-46ce-9e5f-74396fcf7cfe.jpg', arenabreakout: 'https://i.ibb.co.com/prBL1mYR/f222a487-0305-4a7c-bbc1-ba78ac681fd5.jpg', oncehuman: 'https://i.ibb.co.com/4Z3fNC3y/175dd5cb-bd47-40de-8568-05f2808083cb.jpg', wherewindsmeet: 'https://i.ibb.co.com/2TMfkcS/e0e9b46f-c644-4b93-a6d7-785efca4fa2f.jpg'
+  deltaforce: 'https://i.ibb.co.com/dwQzjTRF/3b7487e5-d452-4ef0-9b5c-a875da7be346.jpg', zepeto: 'https://i.ibb.co.com/9H8vVZNX/3fa173c4-72c6-4f91-b4eb-ac7e203dc4b6.jpg', genshinimpact: 'https://i.ibb.co.com/SDbN0NRN/f50f6743-fe74-46ce-9e5f-74396fcf7cfe.jpg', arenabreakout: 'https://i.ibb.co.com/prBL1mYR/f222a487-0305-4a7c-bbc1-ba78ac681fd5.jpg', oncehuman: 'https://i.ibb.co.com/4Z3fNC3y/175dd5cb-bd47-40de-8568-05f2808083cb.jpg', wherewindsmeet: 'https://i.ibb.co.com/2TMfkcS/e0e9b46f-c644-4b93-a6d7-785efca4fa2f.jpg', higgsdomino: ''
 };
 
 const DEMO = !CONFIG.SUPABASE_URL || !CONFIG.SUPABASE_ANON_KEY;
@@ -488,6 +488,7 @@ const GAMES = [
   { code:'arenabreakout',   name:'Arena Breakout',     short:'AB',      cur:'Bonds',           cat:'FPS',           icon:'backpack',       c:['#a3a3a3','#3f3f46'] },
   { code:'oncehuman',       name:'Once Human',         short:'OH',      cur:'Crystal',         cat:'RPG',           icon:'biohazard',      c:['#14b8a6','#3f6212'] },
   { code:'wherewindsmeet',  name:'Where Winds Meet',   short:'WWM',     cur:'Coin',            cat:'RPG',           icon:'wind',           c:['#e2e8f0','#475569'] }
+  { code:'higgsdomino',     name:'Higgs Domino',       short:'HIGGS',   cur:'Chip',            cat:'Casual',        icon:'dices',          c:['#dc2626','#f59e0b'] }
 ];
 const CATS = ['Semua','MOBA','Battle Royale','FPS','RPG','Strategy','Sports','Casual'];
 
@@ -500,6 +501,7 @@ const TIERS = {
   callofdutymobile:[[31,5000],[63,10000],[128,20000],[321,50000],[645,100000],[1373,200000]],
   genshinimpact:   [[60,16000],[330,79000],[1090,249000],[2240,479000],[3880,799000],[8080,1599000]],
   honorofkings:    [[16,3500],[80,16000],[240,48000],[400,79000],[560,110000],[830,160000]]
+  higgsdomino: [[10,10000],[30,29000],[60,57000],[150,140000],[300,275000]]
 };
 const DEFAULT_TIERS = [[50,8000],[100,15500],[250,38000],[500,75000],[1000,149000],[2500,370000]];
 // Jika sudah sinkron dengan Digiflazz (tabel products berisi), harga diambil dari sana.
