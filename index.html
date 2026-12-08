@@ -506,10 +506,18 @@ const TIERS = {
 const DEFAULT_TIERS = [[50,8000],[100,15500],[250,38000],[500,75000],[1000,149000],[2500,370000]];
 // Jika sudah sinkron dengan Digiflazz (tabel products berisi), harga diambil dari sana.
 // TIERS di atas hanya dipakai sebelum sinkron pertama / mode demo.
+// Game yang TIDAK ada di Digiflazz: harga diambil dari TIERS (diatur manual)
+const MANUAL_GAMES = ['higgsdomino'];
+
 const productsOf = g => {
+  const manual = () => (TIERS[g.code] || DEFAULT_TIERS).map(([amount, price]) =>
+    ({ amount, price, name: `${amount} ${g.cur}`, sku: `${g.code}${amount}`, live: false }));
+
+  if (MANUAL_GAMES.includes(g.code)) return manual();
+
   if (App.products.length) return App.products.filter(p => p.game_code === g.code)
     .map(p => ({ name: p.name, price: p.sell_price, sku: p.sku, live: true }));
-  return (TIERS[g.code] || DEFAULT_TIERS).map(([amount, price]) => ({ amount, price, name: `${amount} ${g.cur}`, sku: `${g.code}${amount}`, live: false }));
+  return manual();
 };
 
 
