@@ -238,6 +238,24 @@ body::before {
 .hero-thumb { width:58px; height:24px; border-radius:7px; overflow:hidden; border:2px solid transparent; opacity:.5; transition:all .25s; background-size:cover; background-position:right center; }
 .hero-thumb.on { opacity:1; border-color:#c9a227; width:72px; }
 .flash-wrap { background:linear-gradient(135deg,rgba(255,251,235,.95),rgba(255,255,255,.75)); border:1px solid rgba(227,193,111,.6); box-shadow:0 12px 30px -20px rgba(168,123,22,.55); }
+/* judul Flash Sale berbentuk badge + petir berkedip pelan */
+.fs-badge { display:inline-flex; align-items:center; gap:.55rem; padding:.4rem .95rem .4rem .45rem; border-radius:999px; background:linear-gradient(180deg,#292524,#1c1917); color:#fff; font-family:'Chakra Petch',sans-serif; font-weight:700; font-size:clamp(.95rem,3.6vw,1.2rem); letter-spacing:.08em; text-transform:uppercase; box-shadow:inset 0 0 0 1px rgba(212,175,55,.55), 0 10px 22px -12px rgba(28,25,23,.7); }
+.fs-badge #flashTitle { color:#fff; }
+.fs-bolt { width:2rem; height:2rem; border-radius:999px; display:grid; place-items:center; background:linear-gradient(180deg,#facc15,#d4a017); color:#1c1917; animation:boltBlink 1.8s ease-in-out infinite; }
+@keyframes boltBlink { 0%,100% { opacity:1; box-shadow:0 0 0 0 rgba(250,204,21,.0), 0 0 14px rgba(250,204,21,.75); } 50% { opacity:.45; box-shadow:0 0 0 4px rgba(250,204,21,.18), 0 0 4px rgba(250,204,21,.2); } }
+/* produk flash sale bergeser kanan → kiri, berhenti saat disentuh / diarahkan kursor */
+.fs-view { overflow:hidden; -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent); mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent); }
+.fs-track { display:flex; gap:.75rem; width:max-content; padding:.25rem 0 .4rem; animation:fsMove var(--fs-dur,30s) linear infinite; will-change:transform; }
+.fs-view:hover .fs-track, .fs-view.hold .fs-track { animation-play-state:paused; }
+@keyframes fsMove { from { transform:translate3d(0,0,0); } to { transform:translate3d(-50%,0,0); } }
+.fs-track .flash-card { width:168px; flex:none; }
+@media (min-width:640px){ .fs-track .flash-card { width:200px; } }
+/* gerakan halus lain */
+.soft-blink { animation:softBlink 2s ease-in-out infinite; }
+@keyframes softBlink { 0%,100% { opacity:1; } 50% { opacity:.35; } }
+.beat { animation:beat 1.6s ease-in-out infinite; transform-origin:center; }
+@keyframes beat { 0%,100% { transform:scale(1); } 15% { transform:scale(1.18); } 30% { transform:scale(.96); } 45% { transform:scale(1.1); } 60% { transform:scale(1); } }
+@media (prefers-reduced-motion: reduce) { .fs-track, .fs-bolt, .soft-blink, .beat { animation:none !important; } .fs-view { overflow-x:auto; } }
 .flash-card { position:relative; display:flex; flex-direction:column; text-align:left; padding:.7rem; min-width:0; border-radius:16px; background:#fff; border:1px solid #f1e8d2; transition:transform .25s, border-color .25s, box-shadow .25s; }
 .flash-card:hover { transform:translateY(-3px); border-color:#e3c16f; box-shadow:0 14px 26px -18px rgba(168,123,22,.6); }
 .flash-off { position:absolute; top:.6rem; right:.6rem; font-size:11px; font-weight:800; color:#fff; background:#e11d48; border-radius:7px; padding:.15rem .45rem; }
@@ -249,6 +267,24 @@ body::before {
 .tx-success { background:#d1fae5; color:#065f46; border-color:#a7f3d0; }
 @keyframes txIn { from { background:#fef3c7; } to { background:transparent; } }
 .tx-new { animation: txIn 2.2s ease-out; }
+/* ===== PERFORMA HP: efek blur (backdrop-filter) sangat berat di HP → diganti latar padat ===== */
+button, a, [data-game], [data-flash] { touch-action: manipulation; }
+body::before, .grid-bg { transform: translateZ(0); will-change: transform; }
+@media (max-width: 1023px), (hover: none) {
+  .glass, #nav.glass, #catBar, .cat-chip, .nav-pill, #bottomNav, #gameGrid .game-card, .om-overlay, .promo-ov, .swal2-container {
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  }
+  .glass { background: rgba(255,255,255,.94) !important; }
+  #nav.glass { background: rgba(255,255,255,.97) !important; }
+  #bottomNav { background: rgba(255,255,255,.98) !important; }
+  #catBar { background: rgba(255,255,255,.85); }
+  .cat-chip, .nav-pill { background: #fff; }
+  .cat-chip.active, .nav-pill.active { background: linear-gradient(180deg,#292524,#1c1917); }
+  #gameGrid .game-card { background: #fff !important; box-shadow: 0 4px 14px -10px rgba(120,90,20,.35) !important; }
+  #games::before, #games::after { display: none; }
+  body::before { filter: none; }
+  .game-card .shine { display: none; }
+}
 /* header jadi lebih tinggi di HP (ada baris menu), jadi tambah jarak saat scroll ke section */
 @media (max-width: 767px) {
   main > section { scroll-margin-top: 150px !important; }
@@ -333,10 +369,10 @@ body::before {
   <section id="flash" class="hidden max-w-6xl mx-auto px-4 xs-tight mt-10 sm:mt-12 scroll-mt-28">
     <div class="flash-wrap rounded-2xl sm:rounded-3xl p-4 sm:p-6">
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <h2 class="font-display text-xl sm:text-2xl font-bold flex items-center gap-2"><span class="w-9 h-9 rounded-xl btn-neon grid place-items-center"><i data-lucide="zap" class="w-5 h-5 text-amber-300"></i></span><span id="flashTitle">Flash Sale</span></h2>
+        <h2 class="fs-badge"><span class="fs-bolt"><i data-lucide="zap" class="w-4 h-4 sm:w-5 sm:h-5"></i></span><span id="flashTitle">Flash Sale</span></h2>
         <p class="text-xs sm:text-sm text-stone-500">Harga spesial, terbatas waktu.</p>
       </div>
-      <div id="flashGrid" class="grid grid-cols-1 min-[360px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-3 mt-4"></div>
+      <div id="flashView" class="fs-view mt-4"><div id="flashGrid" class="fs-track"></div></div>
     </div>
   </section>
 
@@ -382,8 +418,8 @@ body::before {
     <div class="glass rounded-2xl sm:rounded-3xl p-4 sm:p-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div class="flex items-center gap-3">
-          <span class="w-11 h-11 shrink-0 rounded-xl btn-neon grid place-items-center"><i data-lucide="activity" class="w-5 h-5 text-amber-300"></i></span>
-          <div><h2 class="font-display text-xl sm:text-2xl font-bold flex items-center gap-2">Transaksi Terbaru <span class="flex items-center gap-1 text-[10px] font-extrabold tracking-widest text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-md px-1.5 py-0.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>LIVE</span></h2>
+          <span class="w-11 h-11 shrink-0 rounded-xl btn-neon grid place-items-center"><span class="beat grid place-items-center"><i data-lucide="activity" class="w-5 h-5 text-amber-300"></i></span></span>
+          <div><h2 class="font-display text-xl sm:text-2xl font-bold flex items-center gap-2">Transaksi Terbaru <span class="soft-blink flex items-center gap-1 text-[10px] font-extrabold tracking-widest text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-md px-1.5 py-0.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>LIVE</span></h2>
           <p class="text-xs sm:text-sm text-stone-500">Pesanan semua pembeli, diperbarui otomatis. Data disamarkan demi privasi.</p></div>
         </div>
         <div id="txCount" class="flex gap-2 flex-wrap"></div>
@@ -402,7 +438,7 @@ body::before {
   <section id="ketentuan" class="max-w-6xl mx-auto px-4 xs-tight mt-12 sm:mt-16 scroll-mt-28">
     <div class="rounded-2xl sm:rounded-3xl border border-rose-200 bg-gradient-to-br from-rose-50 to-amber-50/60 p-4 sm:p-8">
       <div class="flex items-center gap-3">
-        <span class="w-11 h-11 shrink-0 rounded-xl bg-rose-100 grid place-items-center"><i data-lucide="triangle-alert" class="w-5 h-5 text-rose-600"></i></span>
+        <span class="w-11 h-11 shrink-0 rounded-xl bg-rose-100 grid place-items-center"><span class="soft-blink grid place-items-center"><i data-lucide="triangle-alert" class="w-5 h-5 text-rose-600"></i></span></span>
         <h2 class="font-display text-lg sm:text-2xl font-bold leading-tight">Catatan Penting Sebelum Membeli</h2>
       </div>
       <ul class="mt-5 space-y-3 text-sm text-stone-600">
@@ -671,6 +707,7 @@ function makeDynamicQris(staticQris, amount) {
   const body = items.map(([t, v]) => t + String(v.length).padStart(2, '0') + v).join('') + '6304';
   return body + crc16(body);
 }
+const TOUCH = matchMedia('(hover: none)').matches;   // HP / tablet layar sentuh
 const $  = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const rupiah = n => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
@@ -900,11 +937,12 @@ function renderGames(animate = true) {
     </button>`;
   }).join('');
   icons();
-  if (animate) gsap.from('#gameGrid .game-card', { y: 24, opacity: 0, duration: .5, stagger: .03, ease: 'power3.out', clearProps: 'all' });
+  if (animate && !TOUCH) gsap.from('#gameGrid .game-card', { y: 24, opacity: 0, duration: .5, stagger: .03, ease: 'power3.out', clearProps: 'all' });
 }
 $('#catBar').addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (!b) return; App.cat = b.dataset.cat; renderCats(); renderGames(); });
 $('#searchGame').addEventListener('input', e => { App.q = e.target.value; renderGames(false); });
 $('#gameGrid').addEventListener('mousemove', e => {
+  if (TOUCH) return;
   const c = e.target.closest('.game-card'); if (!c) return;
   const r = c.getBoundingClientRect();
   c.style.setProperty('--mx', `${e.clientX - r.left}px`); c.style.setProperty('--my', `${e.clientY - r.top}px`);
@@ -1267,7 +1305,7 @@ function renderFlash() {
   sec.classList.toggle('hidden', !list.length); $$('.flash-link').forEach(a => a.classList.toggle('hidden', !list.length));
   if (!list.length) return;
   $('#flashTitle').textContent = c.title;
-  $('#flashGrid').innerHTML = list.map(it => {
+  const one = list.map(it => {
     const g = gameBy(it.game), normal = flashNormal(it), off = normal > it.price ? Math.round((1 - it.price / normal) * 100) : 0;
     return `<button data-flash="${esc(it.id)}" class="flash-card">
       ${off ? `<span class="flash-off">-${off}%</span>` : ''}
@@ -1282,6 +1320,12 @@ function renderFlash() {
       </span>
     </button>`;
   }).join('');
+  // ulangi kartu sampai lebih lebar dari layar, lalu digandakan → gerakan mulus tanpa putus
+  const cardW = innerWidth >= 640 ? 212 : 180, view = $('#flashView').clientWidth || innerWidth;
+  const rep = Math.max(1, Math.ceil(view / (cardW * list.length)));
+  const set = Array(rep).fill(one).join('');
+  $('#flashGrid').innerHTML = set + set;
+  $('#flashGrid').style.setProperty('--fs-dur', Math.max(12, (cardW * list.length * rep) / 38) + 's');
   icons();
 }
 setInterval(() => {
@@ -1289,6 +1333,9 @@ setInterval(() => {
   $$('[data-cd]').forEach(e => { if (new Date(e.dataset.cd).getTime() <= Date.now()) ended = true; e.textContent = cdText(e.dataset.cd); });
   if (ended) renderFlash();
 }, 1000);
+// berhenti sebentar saat disentuh di HP agar mudah dipilih
+['touchstart', 'pointerdown'].forEach(ev => $('#flashView').addEventListener(ev, () => { const v = $('#flashView'); v.classList.add('hold'); clearTimeout(v._t); v._t = setTimeout(() => v.classList.remove('hold'), 2500); }, { passive: true }));
+let fsRT; addEventListener('resize', () => { clearTimeout(fsRT); fsRT = setTimeout(renderFlash, 250); });
 $('#flashGrid').addEventListener('click', e => {
   const b = e.target.closest('[data-flash]'); if (!b) return;
   const it = flashActive().find(x => String(x.id) === b.dataset.flash); if (!it) return renderFlash();
@@ -2154,7 +2201,7 @@ function initVanta() {
     layer.style.mixBlendMode = VANTA_BLEND; layer.style.opacity = VANTA_OPACITY;
     host.appendChild(layer);
     vantaFx = VANTA.WAVES({
-      el: layer, mouseControls: true, touchControls: true, gyroControls: false,
+      el: layer, mouseControls: !TOUCH, touchControls: false, gyroControls: false,
       minHeight: 150, minWidth: 200, scale: 1, scaleMobile: 1,
       color: 0xc8b27a,      // warna gelombang (tint gold)
       shininess: 45,        // kilau/highlight
@@ -2163,6 +2210,13 @@ function initVanta() {
       zoom: 0.9
     });
     host.classList.add('has-vanta');
+    try { if (TOUCH && vantaFx.renderer) vantaFx.renderer.setPixelRatio(1); } catch (e) {}
+    // hentikan animasi 3D saat banner tidak terlihat / tab disembunyikan → scroll di HP lebih ringan
+    let shown = true;
+    const pause = () => { if (vantaFx && vantaFx.req) { cancelAnimationFrame(vantaFx.req); vantaFx.req = null; } };
+    const play = () => { if (vantaFx && !vantaFx.req && vantaFx.animationLoop) vantaFx.req = requestAnimationFrame(vantaFx.animationLoop); };
+    new IntersectionObserver(es => { shown = es[0].isIntersecting; shown && !document.hidden ? play() : pause(); }).observe(host);
+    document.addEventListener('visibilitychange', () => document.hidden || !shown ? pause() : play());
   } catch (e) { console.error('Vanta gagal dimuat', e); }
 }
 
