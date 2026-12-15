@@ -240,7 +240,7 @@ body::before {
     <nav class="hidden md:flex items-center gap-2 text-sm font-semibold text-stone-600">
   <a href="#beranda" class="nav-pill">Beranda</a>
   <a href="#games" class="nav-pill">Daftar Game</a>
-  <a href="#cek" class="nav-pill">Cek Pesanan</a>
+  <a href="#riwayat" class="nav-pill">Riwayat</a>
   <a href="#ketentuan" class="nav-pill">Ketentuan</a>
 </nav>
     <button data-contact class="flex items-center gap-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 px-3.5 py-2 text-sm font-bold hover:bg-emerald-100">
@@ -252,7 +252,7 @@ body::before {
   <div class="flex gap-2 overflow-x-auto no-scrollbar px-4 pb-2.5 pt-0.5">
     <a href="#beranda" class="nav-pill shrink-0 flex items-center gap-1.5"><i data-lucide="house" class="w-3.5 h-3.5"></i>Beranda</a>
     <a href="#games" class="nav-pill shrink-0 flex items-center gap-1.5"><i data-lucide="gamepad-2" class="w-3.5 h-3.5"></i>Daftar Game</a>
-    <a href="#cek" class="nav-pill shrink-0 flex items-center gap-1.5"><i data-lucide="file-search" class="w-3.5 h-3.5"></i>Cek Pesanan</a>
+    <a href="#riwayat" class="nav-pill shrink-0 flex items-center gap-1.5"><i data-lucide="history" class="w-3.5 h-3.5"></i>Riwayat</a>
     <a href="#ketentuan" class="nav-pill shrink-0 flex items-center gap-1.5"><i data-lucide="triangle-alert" class="w-3.5 h-3.5"></i>Ketentuan</a>
   </div>
 </nav>
@@ -303,19 +303,23 @@ body::before {
     <p id="gameEmpty" class="hidden text-center text-stone-500 py-10">Game tidak ditemukan.</p>
   </section>
 
-  <!-- CEK PESANAN -->
-  <section id="cek" class="max-w-3xl mx-auto px-4 xs-tight mt-12 sm:mt-16 scroll-mt-28">
+  <!-- RIWAYAT PEMBELIAN -->
+  <section id="riwayat" class="max-w-3xl mx-auto px-4 xs-tight mt-12 sm:mt-16 scroll-mt-28">
     <div class="glass rounded-2xl sm:rounded-3xl p-4 sm:p-8">
       <div class="flex items-center gap-3">
-        <span class="w-11 h-11 rounded-xl bg-amber-50 grid place-items-center"><i data-lucide="file-search" class="w-5 h-5 text-amber-600"></i></span>
-        <div><h2 class="font-display text-2xl font-bold">Cek Pesanan</h2><p class="text-sm text-stone-500">Masukkan nomor invoice untuk melihat status.</p></div>
+        <span class="w-11 h-11 shrink-0 rounded-xl bg-amber-50 grid place-items-center"><i data-lucide="history" class="w-5 h-5 text-amber-600"></i></span>
+        <div class="min-w-0"><h2 class="font-display text-2xl font-bold">Riwayat Pembelian</h2><p class="text-sm text-stone-500">Pesanan dari perangkat ini, diperbarui otomatis.</p></div>
       </div>
-      <form id="cekForm" class="mt-5 flex gap-2">
-        <input id="cekInput" required placeholder="ANCUA-261202-AB12C" class="flex-1 min-w-0 bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-sm font-mono uppercase outline-none focus:border-amber-500" />
-        <button class="btn-neon shrink-0 rounded-xl px-4 sm:px-5 font-bold text-sm text-white flex items-center gap-2"><i data-lucide="search" class="w-4 h-4"></i><span class="hidden sm:inline">Cek</span></button>
-      </form>
-      <div id="myInvoices" class="flex flex-wrap gap-2 mt-3"></div>
-      <div id="cekResult" class="mt-5"></div>
+      <div id="hFilter" class="flex gap-2 overflow-x-auto no-scrollbar mt-5"></div>
+      <div id="hList" class="mt-4 space-y-3"></div>
+      <div class="mt-5 rounded-2xl bg-stone-50 border border-stone-200 p-4">
+        <p class="font-bold text-sm text-stone-900">Pesanan tidak muncul?</p>
+        <p class="text-xs text-stone-500 mt-1">Riwayat hanya menampilkan pesanan dari perangkat dan browser ini. Tekan Refresh atau hubungi admin.</p>
+        <div class="flex flex-wrap gap-2 mt-3">
+          <button id="hRefresh" class="rounded-xl px-4 py-2.5 text-sm font-bold bg-white border border-stone-200 flex items-center gap-2"><i data-lucide="refresh-cw" class="w-4 h-4"></i><span>Refresh</span></button>
+          <button data-contact class="rounded-xl px-4 py-2.5 text-sm font-bold bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center gap-2"><i data-lucide="message-circle" class="w-4 h-4"></i>Hubungi Admin</button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -365,7 +369,7 @@ body::before {
   <div class="grid grid-cols-4 h-16 text-[11px] font-semibold text-stone-500">
     <a href="#beranda" class="flex flex-col items-center justify-center gap-1 active:text-amber-700"><i data-lucide="house" class="w-5 h-5"></i>Beranda</a>
     <a href="#games" class="flex flex-col items-center justify-center gap-1 active:text-amber-700"><i data-lucide="gamepad-2" class="w-5 h-5"></i>Game</a>
-    <a href="#cek" class="flex flex-col items-center justify-center gap-1 active:text-amber-700"><i data-lucide="file-search" class="w-5 h-5"></i>Cek Pesanan</a>
+    <a href="#riwayat" class="flex flex-col items-center justify-center gap-1 active:text-amber-700"><i data-lucide="history" class="w-5 h-5"></i>Riwayat</a>
     <button data-contact class="flex flex-col items-center justify-center gap-1 text-emerald-600"><i data-lucide="message-circle" class="w-5 h-5"></i>Bantuan</button>
   </div>
 </nav>
@@ -434,11 +438,12 @@ const CONFIG = {
    img   : link gambar banner (disarankan 1600x600 px). Kosongkan '' = pakai warna gradasi.
    title / subtitle / badge : teks di atas banner. Kosongkan jika gambar sudah ada tulisannya.
    link  : (opsional) tujuan saat banner diklik, contoh '#games'
+   light : true = gambar terang: teks tetap gelap, tanpa lapisan hitam (efek Vanta tetap terlihat)
    ===================================================================== */
 const BANNERS = [
-  { img: '', badge: 'Proses 1–5 Menit', title: 'Top Up Kilat,<br/><span class="text-grad">Harga Bersahabat</span>', subtitle: '26+ game favorit siap kamu isi sekarang juga.', icon: 'gem', bg: 'radial-gradient(circle at 85% 25%,rgba(227,193,111,.45),transparent 45%),linear-gradient(120deg,#ffffff,#fdf8ec 55%,#f6e7c4)', link: '#games' },
-  { img: '', badge: 'Paling Laris', title: 'Diamond MLBB &amp;<br/><span class="text-gold">Free Fire</span> Termurah', subtitle: 'Push rank tanpa nunggu lama.', icon: 'swords', bg: 'radial-gradient(circle at 85% 40%,rgba(212,175,55,.40),transparent 45%),linear-gradient(120deg,#fffdf7,#fbf1dc 60%,#f1dca9)', link: '#games' },
-  { img: '', badge: 'Aman &amp; Terpercaya', title: 'Invoice Langsung<br/><span class="text-cyan2">ke WhatsApp</span>', subtitle: 'Setiap pesanan tercatat dan bisa kamu lacak kapan saja.', icon: 'receipt-text', bg: 'radial-gradient(circle at 85% 30%,rgba(227,193,111,.40),transparent 45%),linear-gradient(120deg,#ffffff,#f9f6ef 55%,#efe4cc)', link: '#cek' }
+  { img: 'banner1.webp', light: true, badge: 'Proses 1–5 Menit', title: 'Top Up Kilat,<br/><span class="text-grad">Harga Bersahabat</span>', subtitle: '26+ game favorit siap kamu isi sekarang juga.', icon: 'gem', bg: 'radial-gradient(circle at 85% 25%,rgba(227,193,111,.45),transparent 45%),linear-gradient(120deg,#ffffff,#fdf8ec 55%,#f6e7c4)', link: '#games' },
+  { img: 'banner2.webp', light: true, badge: 'Paling Laris', title: 'Diamond MLBB &amp;<br/><span class="text-gold">Free Fire</span> Termurah', subtitle: 'Push rank tanpa nunggu lama.', icon: 'swords', bg: 'radial-gradient(circle at 85% 40%,rgba(212,175,55,.40),transparent 45%),linear-gradient(120deg,#fffdf7,#fbf1dc 60%,#f1dca9)', link: '#games' },
+  { img: 'banner3.webp', light: true, badge: 'Aman &amp; Terpercaya', title: 'Invoice Langsung<br/><span class="text-cyan2">ke WhatsApp</span>', subtitle: 'Setiap pesanan tercatat dan bisa kamu lacak kapan saja.', icon: 'receipt-text', bg: 'radial-gradient(circle at 85% 30%,rgba(227,193,111,.40),transparent 45%),linear-gradient(120deg,#ffffff,#f9f6ef 55%,#efe4cc)', link: '#riwayat' }
 ];
 
 /* =====================================================================
@@ -1061,39 +1066,89 @@ function buildInvoiceText(o, pay, zoneLabel) {
 }
 
 /* =====================================================================
-   CEK PESANAN
+   RIWAYAT PEMBELIAN (pesanan dari perangkat ini, diperbarui otomatis)
    ===================================================================== */
 const MY_KEY = 'gogostore_my_invoices';
 const myInvoices = () => { try { return JSON.parse(localStorage.getItem(MY_KEY)) || []; } catch (e) { return []; } };
-function rememberInvoice(inv) { const l = [inv, ...myInvoices().filter(x => x !== inv)].slice(0, 5); try { localStorage.setItem(MY_KEY, JSON.stringify(l)); } catch (e) {} renderMyInvoices(); }
-function renderMyInvoices() {
+function rememberInvoice(inv) { const l = [inv, ...myInvoices().filter(x => x !== inv)].slice(0, 30); try { localStorage.setItem(MY_KEY, JSON.stringify(l)); } catch (e) {} loadHistory(); }
+const H = { rows: [], filter: 'all', sig: '', busy: false };
+const gameByName = n => GAMES.find(g => g.name === n);
+async function loadHistory(force = false) {
+  if (H.busy) return; H.busy = true;
   const l = myInvoices();
-  $('#myInvoices').innerHTML = l.length ? `<span class="text-xs text-stone-400 self-center">Riwayat:</span>` + l.map(i => `<button data-inv="${esc(i)}" class="text-xs font-mono glass rounded-lg px-2.5 py-1 hover:border-amber-400">${esc(i)}</button>`).join('') : '';
+  try {
+    const res = await Promise.all(l.map(inv => Store.checkOrder(inv).catch(() => null)));
+    const rows = res.filter(Boolean);
+    const sig = JSON.stringify(rows.map(o => [o.invoice, o.status]));
+    if (force || sig !== H.sig || !H.rows.length) { H.sig = sig; H.rows = rows; renderHistory(); }
+  } finally { H.busy = false; }
 }
-$('#myInvoices').addEventListener('click', e => { const b = e.target.closest('[data-inv]'); if (b) { $('#cekInput').value = b.dataset.inv; doCheck(); } });
-$('#cekForm').addEventListener('submit', e => { e.preventDefault(); doCheck(); });
-async function doCheck() {
-  const inv = $('#cekInput').value.trim().toUpperCase(); if (!inv) return;
-  const box = $('#cekResult');
-  box.innerHTML = `<div class="flex items-center gap-2 text-stone-500 text-sm"><i data-lucide="loader-circle" class="w-4 h-4 animate-spin"></i>Mencari…</div>`; icons();
-  let o = null;
-  try { o = await Store.checkOrder(inv); } catch (e) { box.innerHTML = `<p class="text-rose-600 text-sm">${esc(e.message)}</p>`; return; }
-  if (!o) { box.innerHTML = `<div class="rounded-2xl border border-stone-200 bg-stone-50 p-5 text-center text-sm text-stone-500">Invoice <b class="font-mono">${esc(inv)}</b> tidak ditemukan.</div>`; return; }
-  box.innerHTML = `<div class="rounded-2xl border border-stone-200 bg-stone-50 p-5">
-    <div class="flex items-center justify-between gap-3 flex-wrap"><p class="font-mono font-bold text-amber-600">${esc(o.invoice)}</p>${statusBadge(o.status)}</div>
-    <div class="grid grid-cols-2 gap-3 mt-4 text-sm">
-      <div><p class="text-xs text-stone-500">Game</p><p class="font-semibold">${esc(o.game_name)}</p></div>
-      <div><p class="text-xs text-stone-500">User ID</p><p class="font-semibold font-mono">${esc(o.masked_id)}</p></div>
-      <div><p class="text-xs text-stone-500">Item</p><p class="font-semibold">${esc(o.product_name)}</p></div>
-      <div><p class="text-xs text-stone-500">Total</p><p class="font-semibold text-gold">${rupiah(o.price)}</p></div>
-      <div><p class="text-xs text-stone-500">Pembayaran</p><p class="font-semibold">${esc(o.payment_method)}</p></div>
-      <div><p class="text-xs text-stone-500">Tanggal</p><p class="font-semibold">${fmtDate(o.created_at)}</p></div>
-    </div>
-    ${o.status === 'pending' ? `<button data-contact-inv="${esc(o.invoice)}" class="mt-4 w-full rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 py-2.5 text-sm font-bold flex items-center justify-center gap-2"><i data-lucide="message-circle" class="w-4 h-4"></i>Tanyakan ke Admin</button>` : ''}
-  </div>`;
-  icons(); gsap.from(box.firstElementChild, { y: 12, opacity: 0, duration: .4 });
+function renderHistory() {
+  const chips = [['all', 'Semua'], ['pending', 'Pending'], ['success', 'Berhasil'], ['failed', 'Gagal']];
+  $('#hFilter').innerHTML = H.rows.length ? chips.map(([k, l]) => `<button data-hf="${k}" class="cat-chip shrink-0 px-4 py-2 rounded-xl text-sm font-semibold ${H.filter === k ? 'active' : ''}">${l}${k !== 'all' ? ` (${H.rows.filter(o => o.status === k).length})` : ''}</button>`).join('') : '';
+  const list = H.rows.filter(o => H.filter === 'all' || o.status === H.filter);
+  const box = $('#hList');
+  if (!H.rows.length) { box.innerHTML = `<div class="rounded-2xl border border-dashed border-stone-300 p-6 text-center text-sm text-stone-500"><i data-lucide="shopping-bag" class="w-6 h-6 mx-auto text-stone-400 mb-2"></i>Belum ada pembelian di perangkat ini.<br><a href="#games" class="inline-block mt-3 btn-neon rounded-xl px-4 py-2 text-sm font-bold text-white">Mulai Top Up</a></div>`; icons(); return; }
+  box.innerHTML = list.map(o => {
+    const g = gameByName(o.game_name) || { c: ['#475569', '#1e293b'], icon: 'gamepad-2', name: o.game_name };
+    const btn = (attr, label, icon, cls) => `<button ${attr}="${esc(o.invoice)}" class="flex items-center gap-1.5 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-bold border ${cls}"><i data-lucide="${icon}" class="w-4 h-4"></i>${label}</button>`;
+    const pay = btn('data-hpay', 'Bayar Sekarang', 'qr-code', 'btn-neon text-white border-transparent');
+    const ask = btn('data-hask', 'Hubungi Admin', 'message-circle', 'bg-emerald-50 border-emerald-200 text-emerald-700');
+    const again = gameBy(g.code) ? btn('data-hbuy', 'Beli Lagi', 'repeat', 'bg-white border-stone-200 text-stone-700') : '';
+    const note = o.status === 'pending' ? 'Kirim bukti bayar ke admin. Pesanan diproses setelah pembayaran diverifikasi.'
+      : o.status === 'success' ? `${esc(o.product_name)} sudah dikirim ke ID ${esc(o.masked_id)}.`
+      : 'Pesanan gagal. Hubungi admin bila kamu sudah membayar.';
+    const acts = o.status === 'pending' ? pay + ask : o.status === 'success' ? again + ask : ask + again;
+    return `<div class="rounded-2xl border border-stone-200 bg-white p-4">
+      <div class="flex items-start gap-3">
+        ${gameTile(g, 'w-11 h-11')}
+        <div class="flex-1 min-w-0">
+          <div class="flex items-start justify-between gap-2"><p class="font-bold text-sm sm:text-base text-stone-900 leading-tight">${esc(o.product_name)}<span class="block text-xs font-semibold text-stone-500 mt-0.5">${esc(o.game_name)} · ID ${esc(o.masked_id)}</span></p>${statusBadge(o.status)}</div>
+          <p class="text-[11px] sm:text-xs text-stone-500 mt-1.5"><span class="font-mono text-amber-700">${esc(o.invoice)}</span> · ${fmtDate(o.created_at)} · ${esc(o.payment_method)}</p>
+        </div>
+      </div>
+      <div class="flex items-center justify-between mt-3 rounded-xl bg-stone-50 px-3 py-2"><span class="text-xs text-stone-500">Total</span><b class="text-gold">${rupiah(o.price)}</b></div>
+      <p class="text-xs text-stone-500 mt-2.5">${note}</p>
+      <div class="flex flex-wrap gap-2 mt-3">${acts}</div>
+    </div>`;
+  }).join('') || '<p class="text-sm text-stone-500 text-center py-6">Tidak ada pesanan untuk filter ini.</p>';
+  icons();
 }
-$('#cekResult').addEventListener('click', e => { const b = e.target.closest('[data-contact-inv]'); if (b) contactAdmin(`Halo admin, saya ingin menanyakan status pesanan ${b.dataset.contactInv}.`); });
+async function payAgain(o) {
+  await refreshPayments();
+  const pay = App.payments.find(p => p.name === o.payment_method);
+  let qr = '';
+  if (pay && pay.type === 'qris' && App.settings.qris_string) { try { qr = makeDynamicQris(App.settings.qris_string, o.price); } catch (e) {} }
+  const text = [`*INVOICE ${brandName().toUpperCase()}*`, '━━━━━━━━━━━━━━━', `No. Invoice : *${o.invoice}*`, `Game        : ${o.game_name}`, `Item        : ${o.product_name}`, `Harga       : *${rupiah(o.price)}*`, `Pembayaran  : ${o.payment_method}`, `Status      : PENDING`, '━━━━━━━━━━━━━━━', 'Halo admin, saya sudah/akan melakukan pembayaran. Bukti transfer saya lampirkan. Mohon segera diproses 🙏'].join('\n');
+  const box = !pay ? `<div class="mt-4 rounded-xl bg-rose-50 border border-rose-200 p-4 text-sm text-rose-700">Metode ${esc(o.payment_method)} sedang tidak tersedia. Hubungi admin untuk metode lain.</div>`
+    : qr ? `<div class="mt-4 rounded-xl bg-stone-50 border border-stone-200 p-4 text-center"><p class="text-stone-500 text-xs">Scan QRIS — nominal otomatis</p><div id="qrisBox" class="inline-block bg-white p-2 rounded-xl border border-stone-200 mt-2"></div><p class="text-2xl font-bold text-amber-700 mt-2">${rupiah(o.price)}</p><p class="text-xs text-stone-500">a.n. ${esc(pay.account_name)}</p></div>`
+    : `<div class="mt-4 rounded-xl bg-stone-50 border border-stone-200 p-4 text-left space-y-1"><p class="text-stone-500 text-xs">Transfer sebesar</p><p class="text-2xl font-bold text-amber-700">${rupiah(o.price)}</p><p class="text-stone-500 text-xs mt-2">ke ${esc(pay.name)}</p><div class="flex items-center justify-between gap-2"><b class="font-mono break-all">${esc(pay.account_number)}</b><button id="copyAcc" class="text-xs bg-stone-900 text-white rounded-lg px-2.5 py-1 font-bold shrink-0">Salin</button></div><p class="text-xs">a.n. ${esc(pay.account_name)}</p></div>`;
+  const r = await SW.fire({ title: 'Bayar Pesanan', html: `<div class="text-sm"><p class="text-stone-500">Nomor Invoice</p><p class="font-mono text-lg font-bold text-amber-600 mt-1">${esc(o.invoice)}</p>${box}<p class="text-xs text-stone-500 mt-3">Setelah bayar, kirim invoice + bukti bayar ke WhatsApp admin.</p></div>`,
+    showCancelButton: true, confirmButtonText: 'Kirim Invoice ke WhatsApp', cancelButtonText: 'Tutup', confirmButtonColor: '#10b981',
+    didOpen: () => {
+      $('#copyAcc')?.addEventListener('click', () => navigator.clipboard?.writeText(pay.account_number).then(() => Toast.fire({ icon: 'success', title: 'Disalin' })));
+      if (qr && window.QRCode) new QRCode($('#qrisBox'), { text: qr, width: 220, height: 220, correctLevel: QRCode.CorrectLevel.M });
+    } });
+  if (r.isConfirmed) openWA(adminWa(), text);
+}
+$('#hFilter').addEventListener('click', e => { const b = e.target.closest('[data-hf]'); if (b) { H.filter = b.dataset.hf; renderHistory(); } });
+$('#hList').addEventListener('click', e => {
+  const b = e.target.closest('[data-hpay],[data-hask],[data-hbuy]'); if (!b) return;
+  const inv = b.dataset.hpay || b.dataset.hask || b.dataset.hbuy, o = H.rows.find(x => x.invoice === inv); if (!o) return;
+  if (b.dataset.hpay) return payAgain(o);
+  if (b.dataset.hask) return contactAdmin(`Halo admin, saya ingin menanyakan pesanan ${o.invoice} (${o.product_name} ${o.game_name}).`);
+  const g = gameByName(o.game_name); if (!g) return;
+  if (!isActive(g.code)) return SW.fire({ icon: 'warning', title: `${g.name} sedang gangguan`, text: App.gameStatus[g.code]?.note || 'Silakan coba beberapa saat lagi.' });
+  openOrder(g);
+});
+$('#hRefresh').addEventListener('click', async () => {
+  const b = $('#hRefresh'), t = b.querySelector('span'); b.disabled = true; t.textContent = 'Memuat…';
+  await loadHistory(true); t.textContent = '✓ Diperbarui'; b.disabled = false; setTimeout(() => t.textContent = 'Refresh', 1500);
+});
+// perbarui otomatis tiap 10 detik selama bagian Riwayat terlihat di layar
+let hVisible = false;
+new IntersectionObserver(es => es.forEach(en => { hVisible = en.isIntersecting; if (hVisible) loadHistory(); })).observe($('#riwayat'));
+setInterval(() => { if (hVisible && !document.hidden && myInvoices().length) loadHistory(); }, 10000);
 
 /* =====================================================================
    HUBUNGI ADMIN
@@ -1652,12 +1707,14 @@ $('#dashContent').addEventListener('click', async e => {
 function renderBanners() {
   $('#bannerWrap').innerHTML = BANNERS.map(b => {
     const hasText = b.title || b.subtitle || b.badge;
-    const inner = `<div class="relative h-[170px] min-[380px]:h-[200px] sm:h-[300px] lg:h-[340px] p-5 sm:p-12 flex items-center bg-cover bg-center" style="${b.img ? `background-image:url('${esc(b.img)}')` : `background:${b.bg || 'linear-gradient(120deg,#1e1b4b,#4c1d95)'}`}">
-      ${b.img && hasText ? '<div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent"></div>' : ''}
-      ${hasText ? `<div class="slide-txt relative max-w-[78%] sm:max-w-xl ${b.img ? 'text-white [&_h2]:text-white' : ''}">
+    const dark = b.img && !b.light;   // gambar gelap: teks putih + lapisan hitam
+    const inner = `<div class="relative h-[170px] min-[380px]:h-[200px] sm:h-[300px] lg:h-[340px] p-5 sm:p-12 flex items-center bg-cover bg-center" style="${b.img ? `background-image:url('${esc(b.img)}');background-position:${b.light ? 'right center' : 'center'};${b.bg ? `background-color:#fbf1dc` : ''}` : `background:${b.bg || 'linear-gradient(120deg,#1e1b4b,#4c1d95)'}`}">
+      ${dark && hasText ? '<div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent"></div>' : ''}
+      ${b.img && b.light && hasText ? '<div class="absolute inset-0 sm:hidden bg-gradient-to-r from-[#fffdf8]/90 via-[#fffdf8]/55 to-transparent"></div>' : ''}
+      ${hasText ? `<div class="slide-txt relative max-w-[62%] sm:max-w-xl ${dark ? 'text-white [&_h2]:text-white' : ''}">
         ${b.badge ? `<span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-bold bg-white/90 text-amber-800 border border-amber-200 rounded-full px-2.5 sm:px-3 py-1 mb-2 sm:mb-3"><i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-600"></i> ${b.badge}</span>` : ''}
         ${b.title ? `<h2 class="font-display text-[1.35rem] min-[380px]:text-2xl sm:text-4xl lg:text-5xl font-bold leading-tight">${b.title}</h2>` : ''}
-        ${b.subtitle ? `<p class="mt-2 sm:mt-3 ${b.img ? 'text-white/90' : 'text-stone-600'} text-xs sm:text-base">${b.subtitle}</p>` : ''}
+        ${b.subtitle ? `<p class="mt-2 sm:mt-3 ${dark ? 'text-white/90' : 'text-stone-600'} text-xs sm:text-base">${b.subtitle}</p>` : ''}
       </div>` : ''}
       ${!b.img && b.icon ? `<i data-lucide="${b.icon}" class="absolute right-3 sm:right-16 bottom-4 sm:bottom-12 w-20 h-20 min-[380px]:w-28 min-[380px]:h-28 sm:w-52 sm:h-52 text-amber-500/25 float-icon"></i>` : ''}
     </div>`;
@@ -1840,7 +1897,7 @@ function initVanta() {
 async function init() {
   $('#yr').textContent = new Date().getFullYear();
   if (DEMO) $('#demoBar').classList.remove('hidden');
-  renderCats(); renderGames(false); renderMyInvoices(); icons();
+  renderCats(); renderGames(false); icons();
 
   renderBanners(); icons(); initVanta();
   const swiper = new Swiper('.heroSwiper', {
@@ -1859,9 +1916,9 @@ async function init() {
     .from('.feat', { y: 20, opacity: 0, stagger: .08, duration: .5 }, '-=.4');
   gsap.to('.float-icon', { y: -14, rotate: 6, duration: 2.4, repeat: -1, yoyo: true, ease: 'sine.inOut' });
   gsap.from('#gameGrid .game-card', { scrollTrigger: { trigger: '#games', start: 'top 80%' }, y: 30, opacity: 0, stagger: .03, duration: .55, ease: 'power3.out', clearProps: 'all' });
-  ['#cek', '#ketentuan'].forEach(s => gsap.from(`${s} > div`, { scrollTrigger: { trigger: s, start: 'top 85%' }, y: 40, opacity: 0, duration: .7, ease: 'power3.out' }));
+  ['#riwayat', '#ketentuan'].forEach(s => gsap.from(`${s} > div`, { scrollTrigger: { trigger: s, start: 'top 85%' }, y: 40, opacity: 0, duration: .7, ease: 'power3.out' }));
 const pills = $$('.nav-pill');
-const secIds = ['beranda', 'games', 'cek', 'ketentuan'];
+const secIds = ['beranda', 'games', 'riwayat', 'ketentuan'];
 const io = new IntersectionObserver(es => es.forEach(en => {
   if (!en.isIntersecting) return;
   pills.forEach(p => p.classList.toggle('active', p.getAttribute('href') === '#' + en.target.id));
@@ -1872,6 +1929,7 @@ secIds.forEach(id => { const s = document.getElementById(id); s && io.observe(s)
   renderGames(false);
   refreshTicker();
   autoPromo();
+  loadHistory(true);
   setInterval(refreshTicker, 30000);
   setInterval(async () => { try { App.gameStatus = await Store.getGames(); renderGames(false); } catch (e) {} refreshPayments(); }, 60000);
   if (location.hash === '#admin') openAdmin();
