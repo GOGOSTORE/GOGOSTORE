@@ -215,6 +215,40 @@ body::before {
   box-shadow: 0 -8px 24px -14px rgba(120,90,20,.3);
 }
 
+/* ===== LAYOUT BARU: sidebar, banner peek, game populer, transaksi ===== */
+.side-link { display:flex; align-items:center; gap:.7rem; padding:.55rem .7rem; border-radius:14px; color:#57534e; transition:background .2s,color .2s; }
+.side-link:hover { background:#fffbeb; color:#1c1917; }
+.side-ic { width:2rem; height:2rem; border-radius:10px; display:grid; place-items:center; background:#fff; border:1px solid #f1e8d2; color:#a87b16; flex-shrink:0; transition:all .2s; }
+.side-link.active { background:#fffbeb; color:#1c1917; }
+.side-link.active .side-ic { background:linear-gradient(180deg,#292524,#1c1917); border-color:transparent; color:#f2d47a; box-shadow:0 6px 14px -8px rgba(28,25,23,.6); }
+.heroSwiper { position:relative; }
+.hero-slide { position:relative; display:flex; align-items:center; width:100%; aspect-ratio:16/9; padding:clamp(14px,5vw,48px); background-size:cover; background-position:right center; }
+@media (min-width:480px){ .hero-slide{ aspect-ratio:2/1; } }
+@media (min-width:768px){ .hero-slide{ aspect-ratio:8/3; } }
+@media (min-width:1280px){ .hero-slide{ aspect-ratio:auto; height:400px; } }
+.hero-slide h2 { font-size:clamp(1.15rem,5.2vw,3rem); line-height:1.1; }
+.hero-slide p { font-size:clamp(.72rem,2.6vw,1rem); }
+.hero-nav { position:absolute; top:50%; z-index:10; display:none; transform:translateY(-50%); width:38px; height:38px; border-radius:999px; place-items:center; background:#facc15; color:#1c1917; box-shadow:0 6px 16px -6px rgba(0,0,0,.35); transition:transform .2s; }
+.hero-nav:hover { transform:translateY(-50%) scale(1.08); }
+@media (min-width:640px){ .hero-nav{ display:grid; } }
+/* Vanta tidak menutupi teks banner: efek gelombang hanya di sisi gambar & slide samping */
+.heroSwiper .vanta-layer { -webkit-mask-image:linear-gradient(90deg,transparent 0%,transparent 40%,#000 70%); mask-image:linear-gradient(90deg,transparent 0%,transparent 40%,#000 70%); }
+.heroSwiper .swiper-pagination { z-index:5; }
+.hero-prev { left:12px; } .hero-next { right:12px; }
+.hero-thumb { width:58px; height:24px; border-radius:7px; overflow:hidden; border:2px solid transparent; opacity:.5; transition:all .25s; background-size:cover; background-position:right center; }
+.hero-thumb.on { opacity:1; border-color:#c9a227; width:72px; }
+.flash-wrap { background:linear-gradient(135deg,rgba(255,251,235,.95),rgba(255,255,255,.75)); border:1px solid rgba(227,193,111,.6); box-shadow:0 12px 30px -20px rgba(168,123,22,.55); }
+.flash-card { position:relative; display:flex; flex-direction:column; text-align:left; padding:.7rem; min-width:0; border-radius:16px; background:#fff; border:1px solid #f1e8d2; transition:transform .25s, border-color .25s, box-shadow .25s; }
+.flash-card:hover { transform:translateY(-3px); border-color:#e3c16f; box-shadow:0 14px 26px -18px rgba(168,123,22,.6); }
+.flash-off { position:absolute; top:.6rem; right:.6rem; font-size:11px; font-weight:800; color:#fff; background:#e11d48; border-radius:7px; padding:.15rem .45rem; }
+.pop-card { display:flex; align-items:center; gap:.75rem; text-align:left; padding:.7rem; border-radius:16px; background:linear-gradient(145deg,rgba(255,255,255,.85),rgba(255,255,255,.55)); border:1px solid rgba(255,255,255,.9); box-shadow:0 8px 22px -16px rgba(120,90,20,.35); transition:transform .25s, border-color .25s; }
+.pop-card:hover { transform:translateY(-3px); border-color:#e3c16f; }
+.tx-pill { display:inline-flex; align-items:center; gap:.3rem; font-size:11px; font-weight:800; letter-spacing:.04em; padding:.25rem .6rem; border-radius:7px; border:1px solid; }
+.tx-pending { background:#fef9c3; color:#854d0e; border-color:#fde68a; }
+.tx-process { background:#e0f2fe; color:#075985; border-color:#bae6fd; }
+.tx-success { background:#d1fae5; color:#065f46; border-color:#a7f3d0; }
+@keyframes txIn { from { background:#fef3c7; } to { background:transparent; } }
+.tx-new { animation: txIn 2.2s ease-out; }
 /* header jadi lebih tinggi di HP (ada baris menu), jadi tambah jarak saat scroll ke section */
 @media (max-width: 767px) {
   main > section { scroll-margin-top: 150px !important; }
@@ -231,34 +265,38 @@ body::before {
 </div>
 
 <!-- NAVBAR -->
-<header id="nav" class="sticky top-0 z-40 glass border-x-0 border-t-0" style="padding-top:env(safe-area-inset-top)">
-  <div class="max-w-7xl mx-auto px-4 xs-tight h-14 sm:h-16 flex items-center justify-between gap-3">
-    <button id="logo" class="flex items-center gap-2.5 select-none" aria-label="ANCUASTORE">
+<header id="nav" class="sticky top-0 z-30 glass border-x-0 border-t-0" style="padding-top:env(safe-area-inset-top)">
+  <div class="max-w-6xl mx-auto px-4 xs-tight h-14 sm:h-16 flex items-center justify-between gap-3">
+    <button id="logo" class="flex items-center gap-2.5 select-none min-w-0" aria-label="ANCUASTORE">
       <span id="brandLogo" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl btn-neon grid place-items-center overflow-hidden shrink-0"><i data-lucide="gamepad-2" class="w-5 h-5 text-amber-300"></i></span>
-      <span class="font-display text-lg sm:text-xl font-bold tracking-wider" data-brand>ANCUA<span class="text-grad">STORE</span></span>
+      <span class="font-display text-base min-[360px]:text-lg sm:text-xl font-bold tracking-wider truncate" data-brand>ANCUA<span class="text-grad">STORE</span></span>
     </button>
-    <nav class="hidden md:flex items-center gap-2 text-sm font-semibold text-stone-600">
-  <a href="#beranda" class="nav-pill">Beranda</a>
-  <a href="#games" class="nav-pill">Daftar Game</a>
-  <a href="#riwayat" class="nav-pill">Riwayat</a>
-  <a href="#ketentuan" class="nav-pill">Ketentuan</a>
-</nav>
-    <button data-contact class="flex items-center gap-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 px-3.5 py-2 text-sm font-bold hover:bg-emerald-100">
+    <nav class="hidden lg:flex items-center gap-2 text-sm font-semibold text-stone-600">
+      <a href="#beranda" class="nav-pill">Beranda</a>
+      <a href="#flash" class="nav-pill flash-link">⚡ Flash Sale</a>
+      <a href="#games" class="nav-pill">Daftar Game</a>
+      <a href="#riwayat" class="nav-pill">Riwayat</a>
+      <a href="#transaksi" class="nav-pill">Transaksi</a>
+      <a href="#ketentuan" class="nav-pill">Ketentuan</a>
+    </nav>
+    <button data-contact class="flex items-center gap-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 px-3.5 py-2 text-sm font-bold hover:bg-emerald-100 shrink-0">
       <i data-lucide="message-circle" class="w-4 h-4"></i><span class="hidden sm:inline">Hubungi Admin</span>
     </button>
   </div>
-<!-- MENU HP -->
-<nav class="md:hidden">
-  <div class="flex gap-2 overflow-x-auto no-scrollbar px-4 pb-2.5 pt-0.5">
-    <a href="#beranda" class="nav-pill shrink-0 flex items-center gap-1.5"><i data-lucide="house" class="w-3.5 h-3.5"></i>Beranda</a>
-    <a href="#games" class="nav-pill shrink-0 flex items-center gap-1.5"><i data-lucide="gamepad-2" class="w-3.5 h-3.5"></i>Daftar Game</a>
-    <a href="#riwayat" class="nav-pill shrink-0 flex items-center gap-1.5"><i data-lucide="history" class="w-3.5 h-3.5"></i>Riwayat</a>
-    <a href="#ketentuan" class="nav-pill shrink-0 flex items-center gap-1.5"><i data-lucide="triangle-alert" class="w-3.5 h-3.5"></i>Ketentuan</a>
-  </div>
-</nav>
+  <!-- MENU HP & TABLET -->
+  <nav class="lg:hidden">
+    <div class="flex gap-2 overflow-x-auto no-scrollbar px-4 pb-2.5 pt-0.5">
+      <a href="#beranda" class="nav-pill shrink-0 flex items-center gap-1.5"><i data-lucide="house" class="w-3.5 h-3.5"></i>Beranda</a>
+      <a href="#flash" class="nav-pill flash-link shrink-0 flex items-center gap-1.5"><i data-lucide="zap" class="w-3.5 h-3.5"></i>Flash Sale</a>
+      <a href="#games" class="nav-pill shrink-0 flex items-center gap-1.5"><i data-lucide="gamepad-2" class="w-3.5 h-3.5"></i>Daftar Game</a>
+      <a href="#riwayat" class="nav-pill shrink-0 flex items-center gap-1.5"><i data-lucide="history" class="w-3.5 h-3.5"></i>Riwayat</a>
+      <a href="#transaksi" class="nav-pill shrink-0 flex items-center gap-1.5"><i data-lucide="activity" class="w-3.5 h-3.5"></i>Transaksi</a>
+      <a href="#ketentuan" class="nav-pill shrink-0 flex items-center gap-1.5"><i data-lucide="triangle-alert" class="w-3.5 h-3.5"></i>Ketentuan</a>
+    </div>
+  </nav>
   <!-- TICKER -->
-  <div class="border-t border-stone-100 bg-stone-50">
-    <div class="max-w-7xl mx-auto flex items-center gap-3 px-4 h-9 sm:h-10">
+  <div class="border-t border-stone-100 bg-stone-50/80">
+    <div class="max-w-6xl mx-auto flex items-center gap-3 px-4 h-9 sm:h-10">
       <span class="flex items-center gap-1.5 shrink-0 text-[11px] font-extrabold tracking-widest text-amber-700 bg-amber-50 border border-amber-200 rounded-md px-2 py-0.5">
         <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>LIVE
       </span>
@@ -271,23 +309,39 @@ body::before {
 
 <main>
   <!-- HERO / BANNER -->
-  <section id="beranda" class="max-w-7xl mx-auto px-4 xs-tight pt-4 sm:pt-6 scroll-mt-28">
+  <section id="beranda" class="max-w-6xl mx-auto pt-4 sm:pt-6 scroll-mt-28">
+    <div class="px-4 xs-tight">
     <div class="swiper heroSwiper rounded-2xl sm:rounded-3xl overflow-hidden border border-amber-200/70 shadow-[0_10px_30px_-18px_rgba(168,123,22,.5)]">
       <div class="swiper-wrapper" id="bannerWrap"></div>
       <div class="swiper-pagination"></div>
+      <button class="hero-nav hero-prev" aria-label="Banner sebelumnya"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+      <button class="hero-nav hero-next" aria-label="Banner berikutnya"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+    </div>
     </div>
 
-    <!-- Feature strip -->
+    <div class="px-4 xs-tight">
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3 mt-4 sm:mt-5" id="features">
-      <div class="feat glass rounded-2xl p-3 sm:p-4 flex items-center gap-2.5 sm:gap-3"><span class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-amber-50 grid place-items-center"><i data-lucide="zap" class="w-5 h-5 text-amber-600"></i></span><div class="min-w-0"><p class="font-bold text-xs sm:text-sm text-stone-900">Proses Cepat</p><p class="text-[11px] sm:text-xs text-stone-500 leading-tight">Terhubung Digiflazz</p></div></div>
-      <div class="feat glass rounded-2xl p-3 sm:p-4 flex items-center gap-2.5 sm:gap-3"><span class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-amber-50 grid place-items-center"><i data-lucide="badge-percent" class="w-5 h-5 text-amber-700"></i></span><div class="min-w-0"><p class="font-bold text-xs sm:text-sm text-stone-900">Harga Hemat</p><p class="text-[11px] sm:text-xs text-stone-500 leading-tight">Tanpa biaya tambahan</p></div></div>
-      <div class="feat glass rounded-2xl p-3 sm:p-4 flex items-center gap-2.5 sm:gap-3"><span class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-emerald-50 grid place-items-center"><i data-lucide="shield-check" class="w-5 h-5 text-emerald-700"></i></span><div class="min-w-0"><p class="font-bold text-xs sm:text-sm text-stone-900">Aman 100%</p><p class="text-[11px] sm:text-xs text-stone-500 leading-tight">Cukup ID, tanpa password</p></div></div>
-      <div class="feat glass rounded-2xl p-3 sm:p-4 flex items-center gap-2.5 sm:gap-3"><span class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-amber-50 grid place-items-center"><i data-lucide="headset" class="w-5 h-5 text-amber-600"></i></span><div class="min-w-0"><p class="font-bold text-xs sm:text-sm text-stone-900">CS Responsif</p><p class="text-[11px] sm:text-xs text-stone-500 leading-tight">Via WhatsApp</p></div></div>
+      <div class="feat glass rounded-2xl p-3 sm:p-4 flex items-center gap-2.5 sm:gap-3"><span class="hidden min-[360px]:grid w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-amber-50 place-items-center"><i data-lucide="zap" class="w-5 h-5 text-amber-600"></i></span><div class="min-w-0"><p class="font-bold text-xs sm:text-sm text-stone-900">Proses Cepat</p><p class="text-[11px] sm:text-xs text-stone-500 leading-tight">Terhubung Digiflazz</p></div></div>
+      <div class="feat glass rounded-2xl p-3 sm:p-4 flex items-center gap-2.5 sm:gap-3"><span class="hidden min-[360px]:grid w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-amber-50 place-items-center"><i data-lucide="badge-percent" class="w-5 h-5 text-amber-700"></i></span><div class="min-w-0"><p class="font-bold text-xs sm:text-sm text-stone-900">Harga Hemat</p><p class="text-[11px] sm:text-xs text-stone-500 leading-tight">Tanpa biaya tambahan</p></div></div>
+      <div class="feat glass rounded-2xl p-3 sm:p-4 flex items-center gap-2.5 sm:gap-3"><span class="hidden min-[360px]:grid w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-emerald-50 place-items-center"><i data-lucide="shield-check" class="w-5 h-5 text-emerald-700"></i></span><div class="min-w-0"><p class="font-bold text-xs sm:text-sm text-stone-900">Aman 100%</p><p class="text-[11px] sm:text-xs text-stone-500 leading-tight">Cukup ID, tanpa password</p></div></div>
+      <div class="feat glass rounded-2xl p-3 sm:p-4 flex items-center gap-2.5 sm:gap-3"><span class="hidden min-[360px]:grid w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-amber-50 place-items-center"><i data-lucide="headset" class="w-5 h-5 text-amber-600"></i></span><div class="min-w-0"><p class="font-bold text-xs sm:text-sm text-stone-900">CS Responsif</p><p class="text-[11px] sm:text-xs text-stone-500 leading-tight">Via WhatsApp</p></div></div>
+    </div>
+    </div>
+  </section>
+
+  <!-- FLASH SALE (diatur dari Dashboard Admin → Flash Sale) -->
+  <section id="flash" class="hidden max-w-6xl mx-auto px-4 xs-tight mt-10 sm:mt-12 scroll-mt-28">
+    <div class="flash-wrap rounded-2xl sm:rounded-3xl p-4 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 class="font-display text-xl sm:text-2xl font-bold flex items-center gap-2"><span class="w-9 h-9 rounded-xl btn-neon grid place-items-center"><i data-lucide="zap" class="w-5 h-5 text-amber-300"></i></span><span id="flashTitle">Flash Sale</span></h2>
+        <p class="text-xs sm:text-sm text-stone-500">Harga spesial, terbatas waktu.</p>
+      </div>
+      <div id="flashGrid" class="grid grid-cols-1 min-[360px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-3 mt-4"></div>
     </div>
   </section>
 
   <!-- GAMES -->
-  <section id="games" class="max-w-7xl mx-auto px-4 xs-tight mt-10 sm:mt-14 scroll-mt-28">
+  <section id="games" class="max-w-6xl mx-auto px-4 xs-tight mt-10 sm:mt-14 scroll-mt-28">
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
       <div>
         <p class="text-xs font-bold tracking-[.3em] text-amber-600">PILIH GAME</p>
@@ -304,7 +358,7 @@ body::before {
   </section>
 
   <!-- RIWAYAT PEMBELIAN -->
-  <section id="riwayat" class="max-w-3xl mx-auto px-4 xs-tight mt-12 sm:mt-16 scroll-mt-28">
+  <section id="riwayat" class="max-w-6xl mx-auto px-4 xs-tight mt-12 sm:mt-16 scroll-mt-28">
     <div class="glass rounded-2xl sm:rounded-3xl p-4 sm:p-8">
       <div class="flex items-center gap-3">
         <span class="w-11 h-11 shrink-0 rounded-xl bg-amber-50 grid place-items-center"><i data-lucide="history" class="w-5 h-5 text-amber-600"></i></span>
@@ -323,8 +377,29 @@ body::before {
     </div>
   </section>
 
+  <!-- TRANSAKSI TERBARU -->
+  <section id="transaksi" class="max-w-6xl mx-auto px-4 xs-tight mt-10 sm:mt-12 scroll-mt-28">
+    <div class="glass rounded-2xl sm:rounded-3xl p-4 sm:p-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="w-11 h-11 shrink-0 rounded-xl btn-neon grid place-items-center"><i data-lucide="activity" class="w-5 h-5 text-amber-300"></i></span>
+          <div><h2 class="font-display text-xl sm:text-2xl font-bold flex items-center gap-2">Transaksi Terbaru <span class="flex items-center gap-1 text-[10px] font-extrabold tracking-widest text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-md px-1.5 py-0.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>LIVE</span></h2>
+          <p class="text-xs sm:text-sm text-stone-500">Pesanan semua pembeli, diperbarui otomatis. Data disamarkan demi privasi.</p></div>
+        </div>
+        <div id="txCount" class="flex gap-2 flex-wrap"></div>
+      </div>
+      <div class="mt-4 overflow-hidden rounded-2xl border border-stone-200 bg-white">
+        <div class="hidden sm:grid grid-cols-[1.2fr_1.4fr_1.1fr_1fr_.8fr] gap-3 px-4 py-3 text-[11px] font-bold uppercase tracking-wider text-stone-500 bg-stone-50 border-b border-stone-200">
+          <span>Tanggal</span><span>Nomor Invoice</span><span>No. Handphone</span><span>Harga</span><span>Status</span>
+        </div>
+        <div id="txList"><p class="text-sm text-stone-500 text-center py-8">Memuat transaksi…</p></div>
+      </div>
+    </div>
+  </section>
+
   <!-- KETENTUAN -->
-  <section id="ketentuan" class="max-w-5xl mx-auto px-4 xs-tight mt-12 sm:mt-16 scroll-mt-28">
+
+  <section id="ketentuan" class="max-w-6xl mx-auto px-4 xs-tight mt-12 sm:mt-16 scroll-mt-28">
     <div class="rounded-2xl sm:rounded-3xl border border-rose-200 bg-gradient-to-br from-rose-50 to-amber-50/60 p-4 sm:p-8">
       <div class="flex items-center gap-3">
         <span class="w-11 h-11 shrink-0 rounded-xl bg-rose-100 grid place-items-center"><i data-lucide="triangle-alert" class="w-5 h-5 text-rose-600"></i></span>
@@ -554,9 +629,11 @@ function applyBrand() {
   $$('[data-brand-plain]').forEach(el => el.textContent = name);
   document.title = `${name} — Top Up Game Murah, Cepat & Aman`;
   $('#logo').setAttribute('aria-label', name);
-  const L = $('#brandLogo');
-  if (b.logo) { L.classList.remove('btn-neon'); L.innerHTML = `<img src="${esc(b.logo)}" alt="${esc(name)}" class="w-full h-full object-cover" onerror="this.remove()" />`; }
-  else { L.classList.add('btn-neon'); L.innerHTML = '<i data-lucide="gamepad-2" class="w-5 h-5 text-amber-300"></i>'; icons(); }
+  $$('#brandLogo,[data-brand-logo]').forEach(L => {
+    if (b.logo) { L.classList.remove('btn-neon'); L.innerHTML = `<img src="${esc(b.logo)}" alt="${esc(name)}" class="w-full h-full object-cover" onerror="this.remove()" />`; }
+    else { L.classList.add('btn-neon'); L.innerHTML = '<i data-lucide="gamepad-2" class="w-5 h-5 text-amber-300"></i>'; }
+  });
+  $('#logo2')?.setAttribute('aria-label', name); icons();
 }
 
 const REFUND_NOTE = 'Kesalahan input ID / data lainnya menjadi tanggung jawab pembeli. Jika item sudah berhasil diproses dan ID terdeteksi, DANA TIDAK DAPAT DIKEMBALIKAN. Berlaku untuk semua game.';
@@ -680,6 +757,13 @@ const LocalStore = (() => {
     async setSetting(pin, key, value) { guard(pin); db.settings[key] = value; save(); },
     async changePin(pin, np) { guard(pin); db.pin = np; save(); },
     async getProducts() { return []; },
+    async getRecent() {
+      const mask = (s, a, b) => { s = String(s || ''); return s.slice(0, a) + 'x'.repeat(Math.max(s.length - a - b, 3)) + s.slice(-b); };
+      return db.orders.filter(o => o.status !== 'failed').sort((a, b) => b.created_at.localeCompare(a.created_at)).slice(0, 15).map(o => ({
+        created_at: o.created_at, invoice_mask: mask(o.invoice, 5, 3), phone_mask: '*********' + String(o.whatsapp || '').slice(-3),
+        price_mask: String(Math.round(o.price)).slice(0, 2) + 'x'.repeat(Math.max(String(Math.round(o.price)).length - 2, 0)),
+        status: o.status === 'success' ? 'success' : (o.sn || o.note) ? 'process' : 'pending' }));
+    },
     async listProducts(pin) { guard(pin); return []; },
     async getAdminSettings(pin) { guard(pin); return { ...db.settings }; },
     async syncPrices() { throw new Error('Sinkron harga Digiflazz hanya tersedia di mode live (Supabase).'); },
@@ -724,6 +808,7 @@ const SupaStore = (() => {
       catch (e) { console.warn('products:', e.message); return []; }
     },
     async listProducts(pin) { try { return chk(await sb.rpc('admin_list_products', { p_pin: pin })) || []; } catch (e) { return []; } },
+    async getRecent() { return chk(await sb.rpc('get_recent_orders', { p_limit: 15 })) || []; },
     async getAdminSettings(pin) { try { return chk(await sb.rpc('admin_get_settings', { p_pin: pin })) || {}; } catch (e) { return {}; } },
     async syncPrices(pin) {
       const { data, error } = await sb.functions.invoke(CONFIG.PRICE_FUNCTION, { body: { pin } });
@@ -859,8 +944,9 @@ async function refreshPayments() {
   renderFooterPay();
   if ($('#oPays')) { $('#oPays').innerHTML = payOptionsHTML(); icons(); }
 }
-function openOrder(g) {
+function openOrder(g, flash) {
   Order.game = g; Order.products = productsOf(g); Order.product = null; Order.payment = null;
+  if (flash) Order.products = [{ name: flash.name, price: Number(flash.price), sku: flash.sku, live: true, flash: flash.id, normal: flashNormal(flash) }, ...Order.products.filter(p => p.sku !== flash.sku)];
   const zoneField = !g.zone ? '' : g.zoneOpts
     ? `<select id="oZone" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-amber-500">
          <option value="">Pilih ${g.zone}</option>${g.zoneOpts.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}
@@ -886,11 +972,11 @@ function openOrder(g) {
         <p class="font-bold flex items-center gap-2"><span class="w-6 h-6 rounded-lg btn-neon grid place-items-center text-xs text-amber-300">2</span>Pilih Nominal</p>
         <div id="oProducts" class="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-3 pt-1">
           ${Order.products.length ? Order.products.map((p, i) => `<button data-prod="${i}" class="pick relative text-left rounded-xl border border-stone-200 bg-stone-50 p-3 hover:border-amber-400 flex flex-col">
-            ${i === 4 ? '<span class="absolute -top-2 right-2 text-[9px] font-extrabold bg-gold text-white rounded px-1.5 py-0.5">POPULER</span>' : ''}
+            ${p.flash ? '<span class="absolute -top-2 right-2 text-[9px] font-extrabold bg-rose-600 text-white rounded px-1.5 py-0.5">⚡ FLASH SALE</span>' : i === 4 ? '<span class="absolute -top-2 right-2 text-[9px] font-extrabold bg-gold text-white rounded px-1.5 py-0.5">POPULER</span>' : ''}
             ${p.live
               ? `<p class="font-bold text-[13px] sm:text-sm leading-snug flex items-start gap-1.5"><i data-lucide="gem" class="w-3.5 h-3.5 text-cyan2 mt-0.5 shrink-0"></i><span>${esc(p.name)}</span></p>`
               : `<p class="font-bold text-sm flex items-center gap-1.5"><i data-lucide="gem" class="w-3.5 h-3.5 text-cyan2"></i>${p.amount.toLocaleString('id-ID')}</p><p class="text-[11px] text-stone-500">${g.cur}</p>`}
-            <p class="text-sm font-extrabold text-gold mt-auto pt-1">${rupiah(p.price)}</p>
+            <p class="text-sm font-extrabold text-gold mt-auto pt-1">${rupiah(p.price)}${p.flash && p.normal > p.price ? ` <s class="text-[11px] font-semibold text-stone-400">${rupiah(p.normal)}</s>` : ''}</p>
           </button>`).join('') : '<p class="col-span-full text-sm text-stone-500 rounded-xl border border-dashed border-stone-300 p-4 text-center">Produk untuk game ini belum tersedia. Silakan hubungi admin.</p>'}
         </div>
       </div>
@@ -919,6 +1005,7 @@ function openOrder(g) {
   gsap.fromTo('.om-panel', mobile ? { yPercent: 100 } : { opacity: 0, scale: .94, yPercent: -46 }, mobile ? { yPercent: 0, duration: .45, ease: 'power3.out' } : { opacity: 1, scale: 1, yPercent: -50, duration: .4, ease: 'back.out(1.4)' });
   gsap.from('.o-step', { y: 16, opacity: 0, duration: .4, stagger: .06, delay: .15, ease: 'power2.out' });
   refreshPayments();
+  if (flash) setTimeout(() => $('[data-prod="0"]')?.click(), 50);
 }
 function closeOrder() {
   const mobile = innerWidth < 640;
@@ -976,8 +1063,15 @@ async function submitOrder() {
   // cek ulang metode pembayaran (antisipasi baru dinonaktifkan admin)
   await refreshPayments();
   if (!Order.payment) return SW.fire({ icon: 'warning', title: 'Metode pembayaran tidak tersedia', text: 'Metode pembayaran yang kamu pilih baru saja dinonaktifkan admin. Silakan pilih metode lain.' });
+  // flash sale: cek ulang masih aktif & harganya belum diubah admin
+  if (Order.product.flash) {
+    try { App.settings = { ...App.settings, ...(await Store.getSettings()) }; } catch (e) {}
+    const it = flashActive().find(x => String(x.id) === String(Order.product.flash));
+    if (!it || it.sku !== Order.product.sku) { renderFlash(); return SW.fire({ icon: 'info', title: 'Flash sale sudah berakhir', text: 'Silakan pilih nominal lain dengan harga normal.' }); }
+    if (Number(it.price) !== Order.product.price) { Order.product.price = Number(it.price); $('#oTotal').textContent = rupiah(it.price); return SW.fire({ icon: 'info', title: 'Harga flash sale diperbarui', text: `Harga sekarang ${rupiah(it.price)}. Tekan Beli Sekarang lagi untuk melanjutkan.` }); }
+  }
   // cek ulang harga terbaru (antisipasi harga baru disinkron admin)
-  if (Order.product.live) {
+  if (Order.product.live && !Order.product.flash) {
     try { App.products = await Store.getProducts(); } catch (e) {}
     const fresh = App.products.find(p => p.sku === Order.product.sku);
     if (!fresh) return SW.fire({ icon: 'error', title: 'Produk tidak tersedia', text: 'Produk ini baru saja dinonaktifkan. Silakan pilih nominal lain.' });
@@ -1104,7 +1198,7 @@ function renderHistory() {
         ${gameTile(g, 'w-11 h-11')}
         <div class="flex-1 min-w-0">
           <div class="flex items-start justify-between gap-2"><p class="font-bold text-sm sm:text-base text-stone-900 leading-tight">${esc(o.product_name)}<span class="block text-xs font-semibold text-stone-500 mt-0.5">${esc(o.game_name)} · ID ${esc(o.masked_id)}</span></p>${statusBadge(o.status)}</div>
-          <p class="text-[11px] sm:text-xs text-stone-500 mt-1.5"><span class="font-mono text-amber-700">${esc(o.invoice)}</span> · ${fmtDate(o.created_at)} · ${esc(o.payment_method)}</p>
+          <p class="text-[11px] sm:text-xs text-stone-500 mt-1.5 flex flex-wrap items-center gap-x-1.5 gap-y-1"><span class="font-mono text-amber-700">${esc(o.invoice)}</span><button data-hcopy="${esc(o.invoice)}" class="inline-flex items-center gap-1 rounded-md border border-amber-200 bg-amber-50 px-2 py-0.5 text-[11px] font-bold text-amber-700"><i data-lucide="copy" class="w-3 h-3"></i><span>Salin</span></button><span>· ${fmtDate(o.created_at)} · ${esc(o.payment_method)}</span></p>
         </div>
       </div>
       <div class="flex items-center justify-between mt-3 rounded-xl bg-stone-50 px-3 py-2"><span class="text-xs text-stone-500">Total</span><b class="text-gold">${rupiah(o.price)}</b></div>
@@ -1132,7 +1226,16 @@ async function payAgain(o) {
   if (r.isConfirmed) openWA(adminWa(), text);
 }
 $('#hFilter').addEventListener('click', e => { const b = e.target.closest('[data-hf]'); if (b) { H.filter = b.dataset.hf; renderHistory(); } });
-$('#hList').addEventListener('click', e => {
+$('#hList').addEventListener('click', async e => {
+  const c = e.target.closest('[data-hcopy]');
+  if (c) {
+    const inv = c.dataset.hcopy, t = c.querySelector('span');
+    try { await navigator.clipboard.writeText(inv); }
+    catch (err) { const x = document.createElement('textarea'); x.value = inv; x.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(x); x.select(); document.execCommand('copy'); x.remove(); }
+    t.textContent = 'Tersalin'; c.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-700');
+    setTimeout(() => { t.textContent = 'Salin'; c.classList.remove('bg-emerald-50', 'border-emerald-200', 'text-emerald-700'); }, 1500);
+    return;
+  }
   const b = e.target.closest('[data-hpay],[data-hask],[data-hbuy]'); if (!b) return;
   const inv = b.dataset.hpay || b.dataset.hask || b.dataset.hbuy, o = H.rows.find(x => x.invoice === inv); if (!o) return;
   if (b.dataset.hpay) return payAgain(o);
@@ -1149,6 +1252,86 @@ $('#hRefresh').addEventListener('click', async () => {
 let hVisible = false;
 new IntersectionObserver(es => es.forEach(en => { hVisible = en.isIntersecting; if (hVisible) loadHistory(); })).observe($('#riwayat'));
 setInterval(() => { if (hVisible && !document.hidden && myInvoices().length) loadHistory(); }, 10000);
+
+/* =====================================================================
+   FLASH SALE — data di settings.flash_sale (JSON), diatur dari Dashboard Admin
+   { on: true, title: 'Flash Sale', items: [{ id, game, sku, name, price, normal, end }] }
+   ===================================================================== */
+const flashCfg = () => { try { const v = JSON.parse(App.settings.flash_sale || '{}'); return { on: !!v.on, title: v.title || 'Flash Sale', items: Array.isArray(v.items) ? v.items : [] }; } catch (e) { return { on: false, title: 'Flash Sale', items: [] }; } };
+const flashLive = it => (!it.end || new Date(it.end).getTime() > Date.now()) && gameBy(it.game) && isActive(it.game);
+const flashNormal = it => { const g = gameBy(it.game), p = g && productsOf(g).find(x => x.sku === it.sku); return p ? p.price : (Number(it.normal) || 0); };
+const flashActive = () => { const c = flashCfg(); return c.on ? c.items.filter(flashLive) : []; };
+const cdText = end => { if (!end) return ''; let s = Math.max(0, Math.floor((new Date(end).getTime() - Date.now()) / 1000)); const d = Math.floor(s / 86400); s %= 86400; const p = n => String(n).padStart(2, '0'); return (d ? d + 'h ' : '') + p(Math.floor(s / 3600)) + ':' + p(Math.floor(s % 3600 / 60)) + ':' + p(s % 60); };
+function renderFlash() {
+  const c = flashCfg(), list = flashActive(), sec = $('#flash');
+  sec.classList.toggle('hidden', !list.length); $$('.flash-link').forEach(a => a.classList.toggle('hidden', !list.length));
+  if (!list.length) return;
+  $('#flashTitle').textContent = c.title;
+  $('#flashGrid').innerHTML = list.map(it => {
+    const g = gameBy(it.game), normal = flashNormal(it), off = normal > it.price ? Math.round((1 - it.price / normal) * 100) : 0;
+    return `<button data-flash="${esc(it.id)}" class="flash-card">
+      ${off ? `<span class="flash-off">-${off}%</span>` : ''}
+      ${gameTile(g, 'w-10 h-10 sm:w-11 sm:h-11')}
+      <span class="block text-[11px] text-stone-500 truncate mt-2">${esc(g.name)}</span>
+      <span class="block font-bold text-[13px] sm:text-sm text-stone-900 leading-snug line-clamp-2 min-h-[2.4em]">${esc(it.name)}</span>
+      <b class="block text-[15px] sm:text-lg text-amber-700 mt-1.5 leading-tight">${rupiah(it.price)}</b>
+      <s class="block text-[11px] text-stone-400 h-4">${off ? rupiah(normal) : ''}</s>
+      <span class="mt-2 flex items-center justify-between gap-1 rounded-lg bg-amber-50 px-2 py-1.5 text-[11px] font-bold text-amber-800">
+        <span class="flex items-center gap-1 min-w-0"><i data-lucide="${it.end ? 'timer' : 'zap'}" class="w-3.5 h-3.5 shrink-0"></i><span class="truncate" ${it.end ? `data-cd="${esc(it.end)}"` : ''}>${it.end ? cdText(it.end) : 'Terbatas'}</span></span>
+        <i data-lucide="chevron-right" class="w-4 h-4 shrink-0 text-stone-900"></i>
+      </span>
+    </button>`;
+  }).join('');
+  icons();
+}
+setInterval(() => {
+  let ended = false;
+  $$('[data-cd]').forEach(e => { if (new Date(e.dataset.cd).getTime() <= Date.now()) ended = true; e.textContent = cdText(e.dataset.cd); });
+  if (ended) renderFlash();
+}, 1000);
+$('#flashGrid').addEventListener('click', e => {
+  const b = e.target.closest('[data-flash]'); if (!b) return;
+  const it = flashActive().find(x => String(x.id) === b.dataset.flash); if (!it) return renderFlash();
+  openOrder(gameBy(it.game), it);
+});
+
+/* =====================================================================
+   TRANSAKSI TERBARU (semua pembeli, data disamarkan di server, update otomatis)
+   ===================================================================== */
+const TX = { rows: [], seen: new Set(), first: true, visible: false, busy: false };
+const TXS = { pending: ['Pending', 'tx-pending', 'clock'], process: ['Proses', 'tx-process', 'loader'], success: ['Berhasil', 'tx-success', 'circle-check'] };
+const txDate = d => { const x = new Date(d), p = n => String(n).padStart(2, '0'); return `${p(x.getDate())}-${p(x.getMonth() + 1)}-${x.getFullYear()} ${p(x.getHours())}:${p(x.getMinutes())}:${p(x.getSeconds())}`; };
+const txPrice = s => 'Rp ' + String(s || '').replace(/\B(?=(.{3})+$)/g, '.');
+async function loadTx() {
+  if (TX.busy) return; TX.busy = true;
+  try {
+    const rows = await Store.getRecent();
+    const key = r => r.created_at + r.invoice_mask + r.status;
+    const fresh = TX.first ? new Set() : new Set(rows.filter(r => !TX.seen.has(key(r))).map(key));
+    TX.seen = new Set(rows.map(key)); TX.rows = rows; TX.first = false;
+    renderTx(fresh);
+  } catch (e) {
+    console.warn('Transaksi Terbaru belum aktif — jalankan SQL get_recent_orders di Supabase.', e.message);
+    $('#transaksi').classList.add('hidden'); $$('a[href="#transaksi"]').forEach(a => a.classList.add('hidden'));
+  } finally { TX.busy = false; }
+}
+function renderTx(fresh = new Set()) {
+  const c = k => TX.rows.filter(r => r.status === k).length;
+  $('#txCount').innerHTML = ['pending', 'process', 'success'].map(k => `<span class="tx-pill ${TXS[k][1]}"><i data-lucide="${TXS[k][2]}" class="w-3.5 h-3.5"></i>${TXS[k][0]} <b>${c(k)}</b></span>`).join('');
+  $('#txList').innerHTML = TX.rows.length ? TX.rows.map((r, i) => {
+    const st = TXS[r.status] || TXS.pending, k = r.created_at + r.invoice_mask + r.status;
+    return `<div class="${fresh.has(k) ? 'tx-new' : ''} ${i % 2 ? 'bg-stone-50/60' : ''} border-b border-stone-100 last:border-0 px-4 py-3 text-sm sm:grid sm:grid-cols-[1.2fr_1.4fr_1.1fr_1fr_.8fr] sm:gap-3 sm:items-center">
+      <div class="flex items-center justify-between sm:block"><span class="text-xs sm:text-sm text-stone-500 sm:text-stone-700">${esc(txDate(r.created_at))}</span><span class="sm:hidden"><span class="tx-pill ${st[1]}">${st[0]}</span></span></div>
+      <div class="font-mono text-[13px] text-stone-800 mt-1 sm:mt-0">${esc(r.invoice_mask)}</div>
+      <div class="flex justify-between sm:block mt-1 sm:mt-0 text-[13px]"><span class="font-mono text-stone-600">${esc(r.phone_mask)}</span><b class="sm:hidden text-gold">${esc(txPrice(r.price_mask))}</b></div>
+      <div class="hidden sm:block font-semibold text-gold">${esc(txPrice(r.price_mask))}</div>
+      <div class="hidden sm:block"><span class="tx-pill ${st[1]}">${st[0]}</span></div>
+    </div>`;
+  }).join('') : '<p class="text-sm text-stone-500 text-center py-8">Belum ada transaksi dalam 7 hari terakhir.</p>';
+  icons();
+}
+new IntersectionObserver(es => es.forEach(en => { TX.visible = en.isIntersecting; if (TX.visible) loadTx(); })).observe($('#transaksi'));
+setInterval(() => { if (TX.visible && !document.hidden) loadTx(); }, 8000);
 
 /* =====================================================================
    HUBUNGI ADMIN
@@ -1211,7 +1394,7 @@ document.addEventListener('keydown', e => {
 });
 $('#adminModal').addEventListener('click', e => { if (e.target.closest('[data-close-admin]')) closeAdmin(); });
 // Akses tersembunyi: klik logo 5x dalam 2 detik, atau buka URL #admin, atau Ctrl+Shift+A
-(() => { let n = 0, t; $('#logo').addEventListener('click', () => { n++; clearTimeout(t); t = setTimeout(() => n = 0, 2000); if (n >= 5) { n = 0; openAdmin(); } else scrollTo({ top: 0, behavior: 'smooth' }); }); })();
+(() => { let n = 0, t; $$('#logo, #logo2').forEach(el => el.addEventListener('click', () => { n++; clearTimeout(t); t = setTimeout(() => n = 0, 2000); if (n >= 5) { n = 0; openAdmin(); } else scrollTo({ top: 0, behavior: 'smooth' }); })); })();
 addEventListener('hashchange', () => location.hash === '#admin' && openAdmin());
 
 async function showDash() {
@@ -1249,7 +1432,7 @@ function renderStats() {
     <p class="font-display text-xl sm:text-2xl font-bold mt-2 truncate">${v}</p></div>`).join('');
   icons();
 }
-const TABS = [['orders', 'Pesanan', 'list-checks'], ['products', 'Produk & Harga', 'tags'], ['games', 'Platform Game', 'gamepad-2'], ['payments', 'Pembayaran', 'credit-card'], ['popup', 'Popup Promo', 'image'], ['settings', 'Pengaturan', 'settings']];
+const TABS = [['orders', 'Pesanan', 'list-checks'], ['products', 'Produk & Harga', 'tags'], ['games', 'Platform Game', 'gamepad-2'], ['payments', 'Pembayaran', 'credit-card'], ['flash', 'Flash Sale', 'zap'], ['popup', 'Popup Promo', 'image'], ['settings', 'Pengaturan', 'settings']];
 function renderTabs() {
   $('#dashTabs').innerHTML = TABS.map(([k, l, i]) => `<button data-tab="${k}" class="shrink-0 flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border ${Admin.tab === k ? 'btn-neon text-white border-transparent' : 'bg-white border-stone-200 text-stone-600'}"><i data-lucide="${i}" class="w-4 h-4"></i>${l}</button>`).join('');
   icons();
@@ -1263,7 +1446,7 @@ function brandPreview() {
   icons();
 }
 function renderTab(anim = false) {
-  ({ orders: renderOrdersTab, products: renderProductsTab, games: renderGamesTab, payments: renderPaymentsTab, settings: renderSettingsTab, popup: renderPopupTab })[Admin.tab]();
+  ({ orders: renderOrdersTab, products: renderProductsTab, games: renderGamesTab, payments: renderPaymentsTab, settings: renderSettingsTab, popup: renderPopupTab, flash: renderFlashTab })[Admin.tab]();
   brandPreview();
   icons();
   if (anim) gsap.from('#dashContent > *', { y: 14, opacity: 0, duration: .35, ease: 'power2.out' });
@@ -1705,21 +1888,22 @@ $('#dashContent').addEventListener('click', async e => {
    INIT + ANIMASI
    ===================================================================== */
 function renderBanners() {
-  $('#bannerWrap').innerHTML = BANNERS.map(b => {
+  const slides = BANNERS.map(b => {
     const hasText = b.title || b.subtitle || b.badge;
     const dark = b.img && !b.light;   // gambar gelap: teks putih + lapisan hitam
-    const inner = `<div class="relative h-[170px] min-[380px]:h-[200px] sm:h-[300px] lg:h-[340px] p-5 sm:p-12 flex items-center bg-cover bg-center" style="${b.img ? `background-image:url('${esc(b.img)}');background-position:${b.light ? 'right center' : 'center'};${b.bg ? `background-color:#fbf1dc` : ''}` : `background:${b.bg || 'linear-gradient(120deg,#1e1b4b,#4c1d95)'}`}">
+    const inner = `<div class="hero-slide" style="${b.img ? `background-image:url('${esc(b.img)}');background-position:${b.light ? 'right center' : 'center'};${b.bg ? `background-color:#fbf1dc` : ''}` : `background:${b.bg || 'linear-gradient(120deg,#1e1b4b,#4c1d95)'}`}">
       ${dark && hasText ? '<div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent"></div>' : ''}
       ${b.img && b.light && hasText ? '<div class="absolute inset-0 sm:hidden bg-gradient-to-r from-[#fffdf8]/90 via-[#fffdf8]/55 to-transparent"></div>' : ''}
-      ${hasText ? `<div class="slide-txt relative max-w-[62%] sm:max-w-xl ${dark ? 'text-white [&_h2]:text-white' : ''}">
-        ${b.badge ? `<span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-bold bg-white/90 text-amber-800 border border-amber-200 rounded-full px-2.5 sm:px-3 py-1 mb-2 sm:mb-3"><i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-600"></i> ${b.badge}</span>` : ''}
-        ${b.title ? `<h2 class="font-display text-[1.35rem] min-[380px]:text-2xl sm:text-4xl lg:text-5xl font-bold leading-tight">${b.title}</h2>` : ''}
-        ${b.subtitle ? `<p class="mt-2 sm:mt-3 ${dark ? 'text-white/90' : 'text-stone-600'} text-xs sm:text-base">${b.subtitle}</p>` : ''}
+      ${hasText ? `<div class="slide-txt relative z-[1] max-w-[60%] sm:max-w-[55%] ${dark ? 'text-white [&_h2]:text-white' : ''}">
+        ${b.badge ? `<span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-bold bg-white/90 text-amber-800 border border-amber-200 rounded-full px-2 sm:px-3 py-0.5 sm:py-1 mb-1.5 sm:mb-3 whitespace-nowrap"><i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-600"></i> ${b.badge}</span>` : ''}
+        ${b.title ? `<h2 class="font-display font-bold">${b.title}</h2>` : ''}
+        ${b.subtitle ? `<p class="mt-1.5 sm:mt-3 ${dark ? 'text-white/90' : 'text-stone-600'}">${b.subtitle}</p>` : ''}
       </div>` : ''}
-      ${!b.img && b.icon ? `<i data-lucide="${b.icon}" class="absolute right-3 sm:right-16 bottom-4 sm:bottom-12 w-20 h-20 min-[380px]:w-28 min-[380px]:h-28 sm:w-52 sm:h-52 text-amber-500/25 float-icon"></i>` : ''}
+      ${!b.img && b.icon ? `<i data-lucide="${b.icon}" class="absolute right-[6%] top-1/2 -translate-y-1/2 w-[28%] h-auto aspect-square text-amber-500/25 float-icon"></i>` : ''}
     </div>`;
     return `<div class="swiper-slide">${b.link ? `<a href="${esc(b.link)}" class="block">${inner}</a>` : inner}</div>`;
-  }).join('');
+  });
+  $('#bannerWrap').innerHTML = slides.join('');
 }
 
 /* =====================================================================
@@ -1797,6 +1981,94 @@ function autoPromo() {
   if (POPUP_ONCE_PER_SESSION) { try { if (sessionStorage.getItem('promo_seen')) return; sessionStorage.setItem('promo_seen', '1'); } catch (e) {} }
   setTimeout(() => openPromo(st.popup_image, st.popup_link), 600);
 }
+
+/* ---------- Tab admin: Flash Sale ---------- */
+Admin.fgame = '';
+const toLocalInput = d => { const x = new Date(d), p = n => String(n).padStart(2, '0'); return `${x.getFullYear()}-${p(x.getMonth() + 1)}-${p(x.getDate())}T${p(x.getHours())}:${p(x.getMinutes())}`; };
+function renderFlashTab() {
+  const c = flashCfg();
+  if (!Admin.fgame || !gameBy(Admin.fgame)) Admin.fgame = GAMES[0].code;
+  const prods = productsOf(gameBy(Admin.fgame));
+  $('#dashContent').innerHTML = `
+    <div class="grid lg:grid-cols-[1fr_1.2fr] gap-4">
+      <div class="glass rounded-2xl p-4 sm:p-5">
+        <p class="font-bold flex items-center gap-2"><i data-lucide="zap" class="w-4 h-4 text-amber-600"></i>Atur Flash Sale</p>
+        <label class="flex items-center justify-between gap-3 mt-4 text-sm font-semibold">Tampilkan Flash Sale di website<input id="fsOn" type="checkbox" class="switch" ${c.on ? 'checked' : ''} /></label>
+        <label class="sw-label">Judul bagian</label>
+        <input id="fsTitle" class="sw-field" value="${esc(c.title)}" maxlength="30" placeholder="Flash Sale" />
+        <div class="mt-5 rounded-xl border border-amber-200 bg-amber-50/60 p-3">
+          <p class="font-bold text-sm">Tambah produk</p>
+          <label class="sw-label">Game</label>
+          <select id="fsGame" class="sw-field">${GAMES.map(g => `<option value="${g.code}" ${g.code === Admin.fgame ? 'selected' : ''}>${esc(g.name)}</option>`).join('')}</select>
+          <label class="sw-label">Produk</label>
+          <select id="fsProd" class="sw-field">${prods.length ? prods.map((p, i) => `<option value="${i}">${esc(p.name)} — normal ${rupiah(p.price)}</option>`).join('') : '<option value="">Belum ada produk (sinkron harga dulu)</option>'}</select>
+          <div class="grid grid-cols-2 gap-2">
+            <div><label class="sw-label">Harga flash (Rp)</label><input id="fsPrice" type="number" min="1" step="100" class="sw-field" placeholder="mis: 15000" /></div>
+            <div><label class="sw-label">Berakhir (opsional)</label><input id="fsEnd" type="datetime-local" class="sw-field" /></div>
+          </div>
+          <p id="fsHint" class="text-[11px] text-stone-500 mt-2"></p>
+          <button id="fsAdd" class="btn-neon mt-3 w-full rounded-xl py-2.5 text-sm font-bold text-white flex items-center justify-center gap-2"><i data-lucide="plus" class="w-4 h-4 text-amber-300"></i>Tambah ke Flash Sale</button>
+        </div>
+        <button id="fsSave" class="mt-3 w-full rounded-xl py-2.5 text-sm font-bold glass">Simpan judul &amp; status</button>
+      </div>
+      <div class="glass rounded-2xl p-4 sm:p-5">
+        <p class="font-bold">Produk Flash Sale <span class="text-stone-500 font-semibold">(${c.items.length})</span></p>
+        <p class="text-xs text-stone-500 mt-1">Produk yang waktunya habis otomatis hilang dari website. Hapus di sini agar daftar tetap rapi.</p>
+        <div class="mt-3 space-y-2">${c.items.length ? c.items.map(it => { const g = gameBy(it.game) || { c: ['#475569', '#1e293b'], icon: 'gamepad-2', name: it.game }, live = flashLive(it), nrm = flashNormal(it); return `<div class="flex items-center gap-3 rounded-xl bg-white border border-stone-200 p-3 ${live ? '' : 'opacity-60'}">
+          ${gameTile(g, 'w-10 h-10')}
+          <div class="flex-1 min-w-0"><p class="text-xs text-stone-500 truncate">${esc(g.name)}</p><p class="font-bold text-sm truncate">${esc(it.name)}</p>
+            <p class="text-xs"><b class="text-amber-700">${rupiah(it.price)}</b> <s class="text-stone-400">${rupiah(nrm)}</s>${nrm && it.price >= nrm ? ' <span class="text-rose-600 font-bold">· tidak lebih murah!</span>' : ''}</p>
+            <p class="text-[11px] ${live ? 'text-emerald-700' : 'text-rose-600'} font-semibold">${live ? (it.end ? 'Aktif s/d ' + fmtDate(it.end) : 'Aktif tanpa batas waktu') : 'Berakhir / game nonaktif'}</p></div>
+          <button data-fsdel="${esc(it.id)}" class="rounded-lg px-3 py-2 text-xs font-bold bg-rose-50 border border-rose-200 text-rose-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+        </div>`; }).join('') : '<p class="text-sm text-stone-500 text-center py-8">Belum ada produk flash sale.</p>'}</div>
+      </div>
+    </div>`;
+  flashHint();
+}
+function flashHint() {
+  const g = gameBy($('#fsGame')?.value || ''), p = g && productsOf(g)[+$('#fsProd').value], v = +$('#fsPrice').value || 0, h = $('#fsHint'); if (!h) return;
+  const base = p && Admin.products.find(x => x.sku === p.sku)?.base_price;
+  h.innerHTML = !p ? '' : `Harga normal ${rupiah(p.price)}${base ? ` · modal Digiflazz <b>${rupiah(base)}</b>` : ''}${v ? ` · diskon ${Math.max(0, Math.round((1 - v / p.price) * 100))}%` : ''}${base && v && v < base ? ' · <b class="text-rose-600">di bawah modal (rugi)!</b>' : ''}`;
+}
+async function saveFlash(cfg, msg) {
+  const json = JSON.stringify(cfg);
+  await Store.setSetting(Admin.pin, 'flash_sale', json);
+  if (((await Store.getSettings()).flash_sale || '') !== json) throw new Error('Belum tersimpan di server. Jalankan SQL insert key flash_sale di Supabase (file flash-sale.sql).');
+  App.settings.flash_sale = json; renderFlash(); renderTab(); Toast.fire({ icon: 'success', title: msg });
+}
+$('#dashContent').addEventListener('change', e => {
+  if (e.target.id === 'fsGame') {
+    Admin.fgame = e.target.value; const prods = productsOf(gameBy(Admin.fgame));
+    $('#fsProd').innerHTML = prods.length ? prods.map((p, i) => `<option value="${i}">${esc(p.name)} — normal ${rupiah(p.price)}</option>`).join('') : '<option value="">Belum ada produk (sinkron harga dulu)</option>';
+    flashHint();
+  }
+  if (e.target.id === 'fsProd') flashHint();
+});
+$('#dashContent').addEventListener('input', e => { if (e.target.id === 'fsPrice') flashHint(); });
+$('#dashContent').addEventListener('click', async e => {
+  if (e.target.closest('#fsAdd')) {
+    const g = gameBy($('#fsGame').value), p = productsOf(g)[+$('#fsProd').value], price = Math.round(+$('#fsPrice').value || 0), endV = $('#fsEnd').value;
+    if (!p) return Toast.fire({ icon: 'warning', title: 'Pilih produk dulu' });
+    if (price < 1) return Toast.fire({ icon: 'warning', title: 'Isi harga flash sale' });
+    if (endV && new Date(endV).getTime() <= Date.now()) return Toast.fire({ icon: 'warning', title: 'Waktu berakhir harus di masa depan' });
+    const base = Admin.products.find(x => x.sku === p.sku)?.base_price;
+    if (base && price < base) { const r = await SW.fire({ icon: 'warning', title: 'Di bawah modal', html: `Harga flash ${rupiah(price)} lebih murah dari modal Digiflazz ${rupiah(base)}. Kamu akan rugi ${rupiah(base - price)} per transaksi. Tetap lanjut?`, showCancelButton: true, confirmButtonText: 'Tetap tambah' }); if (!r.isConfirmed) return; }
+    const c = flashCfg(); c.on = $('#fsOn').checked; c.title = $('#fsTitle').value.trim() || 'Flash Sale';
+    c.items = c.items.filter(x => x.sku !== p.sku);
+    c.items.push({ id: Date.now().toString(36), game: g.code, sku: p.sku, name: p.name, price, normal: p.price, end: endV ? new Date(endV).toISOString() : '' });
+    try { await saveFlash(c, 'Produk ditambahkan ke Flash Sale'); } catch (err) { SW.fire({ icon: 'error', title: 'Gagal', text: err.message }); }
+  }
+  const d = e.target.closest('[data-fsdel]');
+  if (d) {
+    const c = flashCfg(); c.items = c.items.filter(x => String(x.id) !== d.dataset.fsdel);
+    try { await saveFlash(c, 'Produk dihapus dari Flash Sale'); } catch (err) { SW.fire({ icon: 'error', title: 'Gagal', text: err.message }); }
+  }
+  if (e.target.closest('#fsSave')) {
+    const c = flashCfg(); c.on = $('#fsOn').checked; c.title = $('#fsTitle').value.trim() || 'Flash Sale';
+    if (c.on && !c.items.length) Toast.fire({ icon: 'info', title: 'Tambahkan produk agar Flash Sale tampil' });
+    try { await saveFlash(c, c.on ? 'Flash Sale diaktifkan' : 'Flash Sale disembunyikan'); } catch (err) { SW.fire({ icon: 'error', title: 'Gagal', text: err.message }); }
+  }
+});
 
 /* ---------- Tab admin: Popup Promo ---------- */
 function popPreviewPaint() {
@@ -1895,14 +2167,15 @@ function initVanta() {
 }
 
 async function init() {
-  $('#yr').textContent = new Date().getFullYear();
+  $('#yr').textContent = new Date().getFullYear(); $$('.yr2').forEach(e => e.textContent = new Date().getFullYear());
   if (DEMO) $('#demoBar').classList.remove('hidden');
   renderCats(); renderGames(false); icons();
 
   renderBanners(); icons(); initVanta();
   const swiper = new Swiper('.heroSwiper', {
-    loop: true, speed: 800, autoplay: { delay: 4500, disableOnInteraction: false },
+    loop: BANNERS.length > 1, speed: 700, autoplay: { delay: 4500, disableOnInteraction: false },
     pagination: { el: '.swiper-pagination', clickable: true },
+    navigation: { nextEl: '.hero-next', prevEl: '.hero-prev' },
     on: { slideChangeTransitionStart(s) {
       const t = s.slides[s.activeIndex]?.querySelector('.slide-txt');
       if (t) gsap.fromTo(t.children, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: .7, stagger: .1, ease: 'power3.out' });
@@ -1916,9 +2189,9 @@ async function init() {
     .from('.feat', { y: 20, opacity: 0, stagger: .08, duration: .5 }, '-=.4');
   gsap.to('.float-icon', { y: -14, rotate: 6, duration: 2.4, repeat: -1, yoyo: true, ease: 'sine.inOut' });
   gsap.from('#gameGrid .game-card', { scrollTrigger: { trigger: '#games', start: 'top 80%' }, y: 30, opacity: 0, stagger: .03, duration: .55, ease: 'power3.out', clearProps: 'all' });
-  ['#riwayat', '#ketentuan'].forEach(s => gsap.from(`${s} > div`, { scrollTrigger: { trigger: s, start: 'top 85%' }, y: 40, opacity: 0, duration: .7, ease: 'power3.out' }));
-const pills = $$('.nav-pill');
-const secIds = ['beranda', 'games', 'riwayat', 'ketentuan'];
+  ['#riwayat', '#transaksi', '#ketentuan'].forEach(s => gsap.from(`${s} > div`, { scrollTrigger: { trigger: s, start: 'top 85%' }, y: 40, opacity: 0, duration: .7, ease: 'power3.out' }));
+const pills = $$('.nav-pill, .side-link');
+const secIds = ['beranda', 'flash', 'games', 'riwayat', 'transaksi', 'ketentuan'];
 const io = new IntersectionObserver(es => es.forEach(en => {
   if (!en.isIntersecting) return;
   pills.forEach(p => p.classList.toggle('active', p.getAttribute('href') === '#' + en.target.id));
@@ -1929,9 +2202,9 @@ secIds.forEach(id => { const s = document.getElementById(id); s && io.observe(s)
   renderGames(false);
   refreshTicker();
   autoPromo();
-  loadHistory(true);
+  loadHistory(true); renderFlash(); loadTx();
   setInterval(refreshTicker, 30000);
-  setInterval(async () => { try { App.gameStatus = await Store.getGames(); renderGames(false); } catch (e) {} refreshPayments(); }, 60000);
+  setInterval(async () => { try { App.gameStatus = await Store.getGames(); renderGames(false); } catch (e) {} try { App.settings = { ...App.settings, ...(await Store.getSettings()) }; renderFlash(); } catch (e) {} refreshPayments(); }, 60000);
   if (location.hash === '#admin') openAdmin();
 }
 init();
