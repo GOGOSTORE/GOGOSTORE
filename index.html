@@ -239,26 +239,26 @@ body::before {
 .hero-thumb.on { opacity:1; border-color:#c9a227; width:72px; }
 .flash-wrap { background:linear-gradient(135deg,rgba(255,251,235,.95),rgba(255,255,255,.75)); border:1px solid rgba(227,193,111,.6); box-shadow:0 12px 30px -20px rgba(168,123,22,.55); }
 /* judul Flash Sale berbentuk badge + petir berkedip pelan */
-.fs-badge { display:inline-flex; align-items:center; gap:.55rem; padding:.4rem .95rem .4rem .45rem; border-radius:999px; background:linear-gradient(180deg,#292524,#1c1917); color:#fff; font-family:'Chakra Petch',sans-serif; font-weight:700; font-size:clamp(.95rem,3.6vw,1.2rem); letter-spacing:.08em; text-transform:uppercase; box-shadow:inset 0 0 0 1px rgba(212,175,55,.55), 0 10px 22px -12px rgba(28,25,23,.7); }
+.fs-badge { display:inline-flex; align-items:center; gap:.45rem; padding:.28rem .8rem .28rem .3rem; border-radius:999px; background:linear-gradient(180deg,#292524,#1c1917); color:#fff; font-family:'Chakra Petch',sans-serif; font-weight:700; font-size:clamp(.78rem,3vw,.95rem); letter-spacing:.1em; text-transform:uppercase; box-shadow:inset 0 0 0 1px rgba(212,175,55,.55), 0 10px 22px -12px rgba(28,25,23,.7); }
 .fs-badge #flashTitle { color:#fff; }
-.fs-bolt { width:2rem; height:2rem; border-radius:999px; display:grid; place-items:center; background:linear-gradient(180deg,#facc15,#d4a017); color:#1c1917; animation:boltBlink 1.8s ease-in-out infinite; }
+.fs-bolt { width:1.55rem; height:1.55rem; border-radius:999px; display:grid; place-items:center; background:linear-gradient(180deg,#facc15,#d4a017); color:#1c1917; animation:boltBlink 1.8s ease-in-out infinite; }
 @keyframes boltBlink { 0%,100% { opacity:1; box-shadow:0 0 0 0 rgba(250,204,21,.0), 0 0 14px rgba(250,204,21,.75); } 50% { opacity:.45; box-shadow:0 0 0 4px rgba(250,204,21,.18), 0 0 4px rgba(250,204,21,.2); } }
 /* produk flash sale bergeser kanan → kiri, berhenti saat disentuh / diarahkan kursor */
 .fs-view { overflow:hidden; -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent); mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent); }
-.fs-track { display:flex; gap:.75rem; width:max-content; padding:.25rem 0 .4rem; animation:fsMove var(--fs-dur,30s) linear infinite; will-change:transform; }
+.fs-track { display:flex; gap:.5rem; width:max-content; padding:.25rem 0 .4rem; animation:fsMove var(--fs-dur,30s) linear infinite; will-change:transform; }
 .fs-view:hover .fs-track, .fs-view.hold .fs-track { animation-play-state:paused; }
 @keyframes fsMove { from { transform:translate3d(0,0,0); } to { transform:translate3d(-50%,0,0); } }
-.fs-track .flash-card { width:168px; flex:none; }
-@media (min-width:640px){ .fs-track .flash-card { width:200px; } }
+.fs-track .flash-card { width:196px; flex:none; }
+@media (min-width:640px){ .fs-track .flash-card { width:220px; } }
 /* gerakan halus lain */
 .soft-blink { animation:softBlink 2s ease-in-out infinite; }
 @keyframes softBlink { 0%,100% { opacity:1; } 50% { opacity:.35; } }
 .beat { animation:beat 1.6s ease-in-out infinite; transform-origin:center; }
 @keyframes beat { 0%,100% { transform:scale(1); } 15% { transform:scale(1.18); } 30% { transform:scale(.96); } 45% { transform:scale(1.1); } 60% { transform:scale(1); } }
 @media (prefers-reduced-motion: reduce) { .fs-track, .fs-bolt, .soft-blink, .beat { animation:none !important; } .fs-view { overflow-x:auto; } }
-.flash-card { position:relative; display:flex; flex-direction:column; text-align:left; padding:.7rem; min-width:0; border-radius:16px; background:#fff; border:1px solid #f1e8d2; transition:transform .25s, border-color .25s, box-shadow .25s; }
+.flash-card { position:relative; display:flex; align-items:center; gap:.55rem; text-align:left; padding:.5rem .6rem; min-width:0; border-radius:16px; background:#fff; border:1px solid #f1e8d2; transition:transform .25s, border-color .25s, box-shadow .25s; }
 .flash-card:hover { transform:translateY(-3px); border-color:#e3c16f; box-shadow:0 14px 26px -18px rgba(168,123,22,.6); }
-.flash-off { position:absolute; top:.6rem; right:.6rem; font-size:11px; font-weight:800; color:#fff; background:#e11d48; border-radius:7px; padding:.15rem .45rem; }
+.flash-off { position:absolute; top:.4rem; right:.45rem; font-size:9.5px; font-weight:800; color:#fff; background:#e11d48; border-radius:5px; padding:.05rem .3rem; }
 .pop-card { display:flex; align-items:center; gap:.75rem; text-align:left; padding:.7rem; border-radius:16px; background:linear-gradient(145deg,rgba(255,255,255,.85),rgba(255,255,255,.55)); border:1px solid rgba(255,255,255,.9); box-shadow:0 8px 22px -16px rgba(120,90,20,.35); transition:transform .25s, border-color .25s; }
 .pop-card:hover { transform:translateY(-3px); border-color:#e3c16f; }
 .tx-pill { display:inline-flex; align-items:center; gap:.3rem; font-size:11px; font-weight:800; letter-spacing:.04em; padding:.25rem .6rem; border-radius:7px; border:1px solid; }
@@ -267,6 +267,19 @@ body::before {
 .tx-success { background:#d1fae5; color:#065f46; border-color:#a7f3d0; }
 @keyframes txIn { from { background:#fef3c7; } to { background:transparent; } }
 .tx-new { animation: txIn 2.2s ease-out; }
+/* ===== FORM ORDER: tinggi mengikuti layar yang benar-benar terlihat (di atas bilah browser HP) ===== */
+.om-panel { max-height: calc(var(--vh, 1vh) * 100 - 16px); }
+@supports (height: 100dvh) { .om-panel { max-height: calc(100dvh - 16px); } }
+@media (max-width: 639px) { .om-panel { max-height: calc(100dvh - 56px - env(safe-area-inset-top)); } }
+@media (min-width: 640px) { .om-panel { max-height: min(88dvh, 820px); } }
+#orderBody .o-step:first-child { scroll-margin-top: 8px; }
+/* ===== POPUP RINGKAS (mis. game sedang gangguan) ===== */
+.sw-compact.swal2-popup { width: min(320px, calc(100vw - 32px)) !important; padding: 1.1em 1em 1em !important; border-radius: 18px !important; }
+.sw-compact .swal2-icon { transform: scale(.55); margin: -.6em auto -.8em !important; }
+.sw-compact .swal2-title { font-size: 1.05rem !important; padding: .4em .6em 0 !important; line-height: 1.3; }
+.sw-compact .swal2-html-container { font-size: .85rem !important; margin: .35em .5em 0 !important; }
+.sw-compact .swal2-actions { margin-top: .8em !important; width: 100%; flex-wrap: nowrap !important; }
+.sw-compact .swal2-actions button { flex: 1 1 0; font-size: .85rem !important; padding: .55em .8em !important; margin: .2em !important; }
 /* ===== PERFORMA HP: efek blur (backdrop-filter) sangat berat di HP → diganti latar padat ===== */
 button, a, [data-game], [data-flash] { touch-action: manipulation; }
 body::before, .grid-bg { transform: translateZ(0); will-change: transform; }
@@ -366,13 +379,13 @@ body::before, .grid-bg { transform: translateZ(0); will-change: transform; }
   </section>
 
   <!-- FLASH SALE (diatur dari Dashboard Admin → Flash Sale) -->
-  <section id="flash" class="hidden max-w-6xl mx-auto px-4 xs-tight mt-10 sm:mt-12 scroll-mt-28">
-    <div class="flash-wrap rounded-2xl sm:rounded-3xl p-4 sm:p-6">
+  <section id="flash" class="hidden max-w-6xl mx-auto px-4 xs-tight mt-6 sm:mt-8 scroll-mt-28">
+    <div class="flash-wrap rounded-2xl p-3 sm:p-4">
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <h2 class="fs-badge"><span class="fs-bolt"><i data-lucide="zap" class="w-4 h-4 sm:w-5 sm:h-5"></i></span><span id="flashTitle">Flash Sale</span></h2>
-        <p class="text-xs sm:text-sm text-stone-500">Harga spesial, terbatas waktu.</p>
+        <h2 class="fs-badge"><span class="fs-bolt"><i data-lucide="zap" class="w-3.5 h-3.5"></i></span><span id="flashTitle">Flash Sale</span></h2>
+        <p class="text-[11px] sm:text-xs text-stone-500">Harga spesial, terbatas waktu.</p>
       </div>
-      <div id="flashView" class="fs-view mt-4"><div id="flashGrid" class="fs-track"></div></div>
+      <div id="flashView" class="fs-view mt-2.5"><div id="flashGrid" class="fs-track"></div></div>
     </div>
   </section>
 
@@ -488,7 +501,7 @@ body::before, .grid-bg { transform: translateZ(0); will-change: transform; }
 <!-- ORDER MODAL -->
 <div id="orderModal" class="fixed inset-0 z-50 hidden">
   <div class="om-overlay absolute inset-0 bg-stone-900/40 backdrop-blur-sm" data-close-order></div>
-  <div class="om-panel absolute inset-x-0 bottom-0 sm:inset-auto sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 w-full sm:w-[640px] max-h-[92vh] max-h-[92dvh] flex flex-col bg-panel border border-stone-200 rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl">
+  <div class="om-panel absolute inset-x-0 bottom-0 sm:inset-auto sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 w-full sm:w-[640px] flex flex-col bg-panel border border-stone-200 rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl">
     <div class="sm:hidden mx-auto mt-2 mb-1 w-10 h-1.5 rounded-full bg-stone-300"></div>
     <div id="orderBody" class="flex flex-col min-h-0 flex-1"></div>
   </div>
@@ -708,6 +721,7 @@ function makeDynamicQris(staticQris, amount) {
   return body + crc16(body);
 }
 const TOUCH = matchMedia('(hover: none)').matches;   // HP / tablet layar sentuh
+const setVh = () => document.documentElement.style.setProperty('--vh', (innerHeight * .01) + 'px'); setVh(); addEventListener('resize', setVh);
 const $  = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const rupiah = n => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
@@ -736,6 +750,7 @@ const gameTile = (g, size = 'w-12 h-12') => gameImg(g)
    </span>`;
 
 const SW = Swal.mixin({ background:'#ffffff', color:'#292524', confirmButtonColor:'#1c1917', cancelButtonColor:'#a8a29e', reverseButtons:true, iconColor:'#c9a227' });
+const SWc = SW.mixin({ customClass: { popup: 'sw-compact' } });
 const Toast = Swal.mixin({ toast:true, position:'top-end', showConfirmButton:false, timer:2600, timerProgressBar:true, background:'#ffffff', color:'#292524' });
 
 /* =====================================================================
@@ -951,7 +966,7 @@ $('#gameGrid').addEventListener('click', e => {
   const b = e.target.closest('[data-game]'); if (!b) return;
   const g = gameBy(b.dataset.game);
   if (!isActive(g.code)) {
-    SW.fire({ icon: 'warning', title: `${g.name} sedang gangguan`, text: App.gameStatus[g.code]?.note || 'Platform sedang dalam perbaikan. Silakan coba beberapa saat lagi.',
+    SWc.fire({ icon: 'warning', title: `${g.name} sedang gangguan`, text: App.gameStatus[g.code]?.note || 'Platform sedang dalam perbaikan. Silakan coba beberapa saat lagi.',
       showCancelButton: true, confirmButtonText: 'Hubungi Admin', cancelButtonText: 'Tutup' })
       .then(r => r.isConfirmed && contactAdmin(`Halo admin, apakah top up ${g.name} sudah bisa digunakan?`));
     return;
@@ -1097,7 +1112,7 @@ async function submitOrder() {
 
   // cek ulang status game (antisipasi baru dinonaktifkan admin)
   try { App.gameStatus = await Store.getGames(); } catch (e) {}
-  if (!isActive(g.code)) { renderGames(false); return SW.fire({ icon: 'error', title: 'Game sedang gangguan', text: 'Maaf, game ini baru saja dinonaktifkan sementara oleh admin.' }); }
+  if (!isActive(g.code)) { renderGames(false); return SWc.fire({ icon: 'error', title: 'Game sedang gangguan', text: 'Maaf, game ini baru saja dinonaktifkan sementara oleh admin.' }); }
   // cek ulang metode pembayaran (antisipasi baru dinonaktifkan admin)
   await refreshPayments();
   if (!Order.payment) return SW.fire({ icon: 'warning', title: 'Metode pembayaran tidak tersedia', text: 'Metode pembayaran yang kamu pilih baru saja dinonaktifkan admin. Silakan pilih metode lain.' });
@@ -1279,7 +1294,7 @@ $('#hList').addEventListener('click', async e => {
   if (b.dataset.hpay) return payAgain(o);
   if (b.dataset.hask) return contactAdmin(`Halo admin, saya ingin menanyakan pesanan ${o.invoice} (${o.product_name} ${o.game_name}).`);
   const g = gameByName(o.game_name); if (!g) return;
-  if (!isActive(g.code)) return SW.fire({ icon: 'warning', title: `${g.name} sedang gangguan`, text: App.gameStatus[g.code]?.note || 'Silakan coba beberapa saat lagi.' });
+  if (!isActive(g.code)) return SWc.fire({ icon: 'warning', title: `${g.name} sedang gangguan`, text: App.gameStatus[g.code]?.note || 'Silakan coba beberapa saat lagi.' });
   openOrder(g);
 });
 $('#hRefresh').addEventListener('click', async () => {
@@ -1309,19 +1324,17 @@ function renderFlash() {
     const g = gameBy(it.game), normal = flashNormal(it), off = normal > it.price ? Math.round((1 - it.price / normal) * 100) : 0;
     return `<button data-flash="${esc(it.id)}" class="flash-card">
       ${off ? `<span class="flash-off">-${off}%</span>` : ''}
-      ${gameTile(g, 'w-10 h-10 sm:w-11 sm:h-11')}
-      <span class="block text-[11px] text-stone-500 truncate mt-2">${esc(g.name)}</span>
-      <span class="block font-bold text-[13px] sm:text-sm text-stone-900 leading-snug line-clamp-2 min-h-[2.4em]">${esc(it.name)}</span>
-      <b class="block text-[15px] sm:text-lg text-amber-700 mt-1.5 leading-tight">${rupiah(it.price)}</b>
-      <s class="block text-[11px] text-stone-400 h-4">${off ? rupiah(normal) : ''}</s>
-      <span class="mt-2 flex items-center justify-between gap-1 rounded-lg bg-amber-50 px-2 py-1.5 text-[11px] font-bold text-amber-800">
-        <span class="flex items-center gap-1 min-w-0"><i data-lucide="${it.end ? 'timer' : 'zap'}" class="w-3.5 h-3.5 shrink-0"></i><span class="truncate" ${it.end ? `data-cd="${esc(it.end)}"` : ''}>${it.end ? cdText(it.end) : 'Terbatas'}</span></span>
-        <i data-lucide="chevron-right" class="w-4 h-4 shrink-0 text-stone-900"></i>
+      ${gameTile(g, 'w-9 h-9 sm:w-10 sm:h-10')}
+      <span class="flex-1 min-w-0 leading-tight">
+        <span class="block text-[10px] text-stone-500 truncate pr-7">${esc(g.name)}</span>
+        <span class="block font-bold text-[12px] sm:text-[13px] text-stone-900 truncate">${esc(it.name)}</span>
+        <span class="flex items-baseline gap-1.5 mt-0.5"><b class="text-[13px] sm:text-sm text-amber-700">${rupiah(it.price)}</b>${off ? `<s class="text-[10px] text-stone-400">${rupiah(normal)}</s>` : ''}</span>
+        <span class="flex items-center gap-1 mt-0.5 text-[10px] font-bold text-amber-800"><i data-lucide="${it.end ? 'timer' : 'zap'}" class="w-3 h-3 shrink-0"></i><span class="truncate" ${it.end ? `data-cd="${esc(it.end)}"` : ''}>${it.end ? cdText(it.end) : 'Terbatas'}</span></span>
       </span>
     </button>`;
   }).join('');
   // ulangi kartu sampai lebih lebar dari layar, lalu digandakan → gerakan mulus tanpa putus
-  const cardW = innerWidth >= 640 ? 212 : 180, view = $('#flashView').clientWidth || innerWidth;
+  const cardW = innerWidth >= 640 ? 228 : 204, view = $('#flashView').clientWidth || innerWidth;
   const rep = Math.max(1, Math.ceil(view / (cardW * list.length)));
   const set = Array(rep).fill(one).join('');
   $('#flashGrid').innerHTML = set + set;
