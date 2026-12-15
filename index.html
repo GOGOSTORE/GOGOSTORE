@@ -131,6 +131,8 @@
   .key { transition: transform .1s, background .2s; color:#1c1917; }
   .key:active { transform: scale(.92); }
   /* SweetAlert2 – tema putih */
+  body.swal2-shown, body.swal2-height-auto { padding-right:0 !important; overflow-x:hidden !important; }
+  html { overflow-x:hidden; }
   .swal2-popup { border:1px solid #ece7db !important; border-radius:20px !important; font-family:'Plus Jakarta Sans',sans-serif !important; }
   .swal2-title { font-family:'Chakra Petch',sans-serif !important; color:#1c1917 !important; }
   .swal2-input, .swal2-select, .swal2-textarea { background:#fafaf9 !important; color:#292524 !important; border:1px solid #e7e5e4 !important; border-radius:12px !important; }
@@ -749,9 +751,10 @@ const gameTile = (g, size = 'w-12 h-12') => gameImg(g)
      <i data-lucide="${g.icon}" class="w-1/2 h-1/2 text-white/90"></i>
    </span>`;
 
-const SW = Swal.mixin({ background:'#ffffff', color:'#292524', confirmButtonColor:'#1c1917', cancelButtonColor:'#a8a29e', reverseButtons:true, iconColor:'#c9a227' });
+// scrollbarPadding & heightAuto dimatikan: mencegah layar HP 'melebar' sesaat saat popup dibuka/ditutup
+const SW = Swal.mixin({ scrollbarPadding:false, heightAuto:false, background:'#ffffff', color:'#292524', confirmButtonColor:'#1c1917', cancelButtonColor:'#a8a29e', reverseButtons:true, iconColor:'#c9a227' });
 const SWc = SW.mixin({ customClass: { popup: 'sw-compact' } });
-const Toast = Swal.mixin({ toast:true, position:'top-end', showConfirmButton:false, timer:2600, timerProgressBar:true, background:'#ffffff', color:'#292524' });
+const Toast = Swal.mixin({ scrollbarPadding:false, heightAuto:false, toast:true, position:'top-end', showConfirmButton:false, timer:2600, timerProgressBar:true, background:'#ffffff', color:'#292524' });
 
 /* =====================================================================
    DATA LAYER — Demo (localStorage) & Supabase
