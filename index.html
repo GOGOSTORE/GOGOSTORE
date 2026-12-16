@@ -763,7 +763,7 @@ const normWa = s => { s = String(s || '').replace(/\D/g, ''); if (s.startsWith('
 const genInvoice = () => {
   const d = new Date(), p = n => String(n).padStart(2, '0');
   const rnd = Array.from(crypto.getRandomValues(new Uint8Array(5))).map(b => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b % 32]).join('');
-  return `ANCUA-${String(d.getFullYear()).slice(2)}${p(d.getMonth() + 1)}${p(d.getDate())}-${rnd}`;
+  return `KT-${String(d.getFullYear()).slice(2)}${p(d.getMonth() + 1)}${p(d.getDate())}-${rnd}`;
 };
 const icons = () => window.lucide && lucide.createIcons();
 const openWA = (number, text) => {
