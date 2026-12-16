@@ -692,6 +692,7 @@ const PAY_ICON = { ewallet:'wallet', bank:'landmark', qris:'qr-code', pulsa:'sma
 const STATUS = {
   pending: { label:'Pending',  cls:'bg-amber-50 text-amber-700 border-amber-200',     icon:'clock' },
   success: { label:'Berhasil', cls:'bg-emerald-50 text-emerald-700 border-emerald-200', icon:'circle-check' },
+  process: { label:'Diproses', cls:'bg-sky-50 text-sky-700 border-sky-200',          icon:'loader' },
   failed:  { label:'Gagal',    cls:'bg-rose-50 text-rose-600 border-rose-200',         icon:'circle-x' }
 };
 /* Nama & logo toko — bisa diubah dari Dashboard Admin → Pengaturan */
@@ -874,7 +875,11 @@ const SupaStore = (() => {
       return chk(await sb.from('payments').select('*').eq('active', true).order('sort')) || [];
     },
     async getSettings() { const rows = chk(await sb.from('settings').select('key,value')); return Object.fromEntries((rows || []).map(r => [r.key, r.value])); },
-    async createOrder(o) { chk(await sb.from('orders').insert(o)); },
+    async createOrder(o) {
+      const r = await sb.from('orders').insert(o);
+      if (r.error && /buyer_name/.test(r.error.message || '')) { const { buyer_name, ...tanpa } = o; return chk(await sb.from('orders').insert(tanpa)); } // SQL buyer_name belum dijalankan
+      chk(r);
+    },
     async checkOrder(inv) { const r = chk(await sb.rpc('check_order', { p_invoice: inv })); return (r && r[0]) || null; },
     async getTicker() { return chk(await sb.rpc('get_ticker')) || []; },
     async login(pin) { return chk(await sb.rpc('admin_login', { p_pin: pin })); },
@@ -1086,9 +1091,10 @@ function openOrder(g, flash) {
         <div id="oPays" class="grid grid-cols-1 min-[360px]:grid-cols-2 sm:grid-cols-3 gap-2 mt-3">${payOptionsHTML()}</div>
       </div>
       <div class="o-step">
-        <p class="font-bold flex items-center gap-2"><span class="w-6 h-6 rounded-lg btn-neon grid place-items-center text-xs text-amber-300">4</span>Nomor WhatsApp</p>
-        <input id="oWa" inputmode="tel" placeholder="08xxxxxxxxxx" class="mt-3 w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-amber-500" />
-        <p class="text-xs text-stone-500 mt-2">Untuk konfirmasi pesanan oleh admin.</p>
+        <p class="font-bold flex items-center gap-2"><span class="w-6 h-6 rounded-lg btn-neon grid place-items-center text-xs text-amber-300">4</span>Data Pembeli</p>
+        <input id="oName" maxlength="40" autocomplete="name" placeholder="Nama pengirim (sesuai akun e-wallet / bank)" class="mt-3 w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-amber-500" />
+        <input id="oWa" inputmode="tel" placeholder="Nomor WhatsApp, mis. 08xxxxxxxxxx" class="mt-2 w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-amber-500" />
+        <p class="text-xs text-stone-500 mt-2">Nama pengirim dipakai admin untuk mencocokkan pembayaran. WhatsApp untuk konfirmasi pesanan.</p>
       </div>
       <div class="o-step rounded-2xl border border-rose-200 bg-rose-50 p-4 text-xs text-rose-800 flex gap-3">
         <i data-lucide="triangle-alert" class="w-5 h-5 text-rose-600 shrink-0"></i>
@@ -1135,18 +1141,20 @@ async function submitOrder() {
   const uid = $('#oUid').value.trim();
   const zone = $('#oZone') ? $('#oZone').value.trim() : '';
   const wa = $('#oWa').value.trim();
+  const nama = $('#oName').value.replace(/[<>"'`\\]/g, '').replace(/\s+/g, ' ').trim().slice(0, 40);
   const err = msg => Toast.fire({ icon: 'warning', title: msg });
   if (!/^[0-9A-Za-z._\-]{3,40}$/.test(uid)) return err('User ID belum valid');
   if (g.zone && !zone) return err(`${g.zone} wajib diisi`);
   if (!Order.product) return err('Pilih nominal terlebih dahulu');
   if (!Order.payment) return err('Pilih metode pembayaran');
+  if (nama.length < 2) return err('Isi nama pengirim');
   if (!/^\d{9,15}$/.test(wa.replace(/\D/g, ''))) return err('Nomor WhatsApp belum valid');
 
   const zoneLabel = g.zoneOpts ? (g.zoneOpts.find(z => z[0] === zone) || [, zone])[1] : zone;
   const confirm = await SW.fire({
     title: 'Konfirmasi Pesanan',
     html: `<div class="text-left text-sm space-y-2">
-      ${[['Game', g.name], ['User ID', uid + (zone ? ` (${zoneLabel})` : '')], ['Item', Order.product.name], ['Pembayaran', Order.payment.name], ['WhatsApp', wa]]
+      ${[['Game', g.name], ['User ID', uid + (zone ? ` (${zoneLabel})` : '')], ['Item', Order.product.name], ['Pembayaran', Order.payment.name], ['Nama Pengirim', nama], ['WhatsApp', wa]]
         .map(([k, v]) => `<div class="flex justify-between gap-4 border-b border-stone-100 pb-2"><span class="text-stone-500">${k}</span><b class="text-right break-all">${esc(v)}</b></div>`).join('')}
       <div class="flex justify-between pt-1"><span class="text-stone-500">Total</span><b class="text-lg text-amber-700">${rupiah(Order.product.price)}</b></div>
       <div class="mt-3 rounded-xl border border-rose-300 bg-rose-50 p-3 text-xs text-rose-800">⚠️ ${REFUND_NOTE}</div>
@@ -1186,7 +1194,7 @@ async function submitOrder() {
   const order = {
     invoice: genInvoice(), game_code: g.code, game_name: g.name, user_id: uid, zone_id: zone || null,
     product_name: Order.product.name, sku: Order.product.sku, price: Order.product.price,
-    payment_method: Order.payment.name, whatsapp: normWa(wa)
+    payment_method: Order.payment.name, whatsapp: normWa(wa), buyer_name: nama
   };
   SW.fire({ title: 'Membuat pesanan…', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
   try { await Store.createOrder(order); }
@@ -1298,22 +1306,18 @@ async function showFintarPay(invoice, info = {}) {
 }
 
 function buildInvoiceText(o, pay, zoneLabel) {
+  const bayar = pay.type === 'qris' ? pay.name.replace(/\s*\(.*\)\s*$/, '') || 'QRIS' : `${pay.name} ${pay.account_number}`;
   return [
-    `*INVOICE ${brandName().toUpperCase()}*`,
-    '━━━━━━━━━━━━━━━',
-    `No. Invoice : *${o.invoice}*`,
-    `Tanggal     : ${fmtDate(new Date())}`,
-    `Game        : ${o.game_name}`,
-    `User ID     : ${o.user_id}${o.zone_id ? ` (${zoneLabel || o.zone_id})` : ''}`,
-    `Item        : ${o.product_name}`,
-    `Harga       : *${rupiah(o.price)}*`,
-    `Pembayaran  : ${pay.name} - ${pay.account_number} a.n ${pay.account_name}`,
-    `No. WA      : ${o.whatsapp}`,
-    `Status      : PENDING`,
-    '━━━━━━━━━━━━━━━',
-    'Halo admin, saya sudah/akan melakukan pembayaran. Bukti transfer saya lampirkan. Mohon segera diproses 🙏',
+    `🧾 *INVOICE ${brandName().toUpperCase()}*`,
+    `*${o.invoice}*`,
     '',
-    `_Catatan: ${REFUND_NOTE}_`
+    `🎮 ${o.game_name} · ${o.product_name}`,
+    `👤 ID ${o.user_id}${o.zone_id ? ` (${zoneLabel || o.zone_id})` : ''}`,
+    ...(o.buyer_name ? [`🙍 Pengirim: ${o.buyer_name}`] : []),
+    `💰 *${rupiah(o.price)}* · ${bayar}`,
+    `📅 ${fmtDate(new Date())}`,
+    '',
+    'Sudah bayar, bukti terlampir. Mohon diproses ya kak 🙏'
   ].join('\n');
 }
 
@@ -1359,7 +1363,7 @@ function renderHistory() {
       <div class="flex items-start gap-3">
         ${gameTile(g, 'w-11 h-11')}
         <div class="flex-1 min-w-0">
-          <div class="flex items-start justify-between gap-2"><p class="font-bold text-sm sm:text-base text-stone-900 leading-tight">${esc(o.product_name)}<span class="block text-xs font-semibold text-stone-500 mt-0.5">${esc(o.game_name)} · ID ${esc(o.masked_id)}</span></p>${statusBadge(o.status)}</div>
+          <div class="flex items-start justify-between gap-2"><p class="font-bold text-sm sm:text-base text-stone-900 leading-tight">${esc(o.product_name)}<span class="block text-xs font-semibold text-stone-500 mt-0.5">${esc(o.game_name)} · ID ${esc(o.masked_id)}</span></p>${(o.status === 'pending' && o.paid ? statusBadge('process') : statusBadge(o.status))}</div>
           <p class="text-[11px] sm:text-xs text-stone-500 mt-1.5 flex flex-wrap items-center gap-x-1.5 gap-y-1"><span class="font-mono text-amber-700">${esc(o.invoice)}</span><button data-hcopy="${esc(o.invoice)}" class="inline-flex items-center gap-1 rounded-md border border-amber-200 bg-amber-50 px-2 py-0.5 text-[11px] font-bold text-amber-700"><i data-lucide="copy" class="w-3 h-3"></i><span>Salin</span></button><span>· ${fmtDate(o.created_at)} · ${esc(o.payment_method)}</span></p>
         </div>
       </div>
@@ -1376,7 +1380,7 @@ async function payAgain(o) {
   if (pay && pay.type === 'qris' && autoPay(gameByName(o.game_name)?.code) && await showFintarPay(o.invoice, { item: `${o.product_name} · ${o.game_name}` })) return;
   let qr = '';
   if (pay && pay.type === 'qris' && App.settings.qris_string) { try { qr = makeDynamicQris(App.settings.qris_string, o.price); } catch (e) {} }
-  const text = [`*INVOICE ${brandName().toUpperCase()}*`, '━━━━━━━━━━━━━━━', `No. Invoice : *${o.invoice}*`, `Game        : ${o.game_name}`, `Item        : ${o.product_name}`, `Harga       : *${rupiah(o.price)}*`, `Pembayaran  : ${o.payment_method}`, `Status      : PENDING`, '━━━━━━━━━━━━━━━', 'Halo admin, saya sudah/akan melakukan pembayaran. Bukti transfer saya lampirkan. Mohon segera diproses 🙏'].join('\n');
+  const text = buildInvoiceText({ ...o, user_id: o.masked_id || '-', zone_id: null }, pay || { type: 'qris', name: o.payment_method });
   const box = !pay ? `<div class="mt-4 rounded-xl bg-rose-50 border border-rose-200 p-4 text-sm text-rose-700">Metode ${esc(o.payment_method)} sedang tidak tersedia. Hubungi admin untuk metode lain.</div>`
     : qr ? `<div class="mt-4 rounded-xl bg-stone-50 border border-stone-200 p-4 text-center"><p class="text-stone-500 text-xs">Scan QRIS — nominal otomatis</p><div id="qrisBox" class="inline-block bg-white p-2 rounded-xl border border-stone-200 mt-2"></div><p class="text-2xl font-bold text-amber-700 mt-2">${rupiah(o.price)}</p><p class="text-xs text-stone-500">a.n. ${esc(pay.account_name)}</p></div>`
     : `<div class="mt-4 rounded-xl bg-stone-50 border border-stone-200 p-4 text-left space-y-1"><p class="text-stone-500 text-xs">Transfer sebesar</p><p class="text-2xl font-bold text-amber-700">${rupiah(o.price)}</p><p class="text-stone-500 text-xs mt-2">ke ${esc(pay.name)}</p><div class="flex items-center justify-between gap-2"><b class="font-mono break-all">${esc(pay.account_number)}</b><button id="copyAcc" class="text-xs bg-stone-900 text-white rounded-lg px-2.5 py-1 font-bold shrink-0">Salin</button></div><p class="text-xs">a.n. ${esc(pay.account_name)}</p></div>`;
@@ -1704,7 +1708,7 @@ function renderTab(anim = false) {
 function renderOrdersTab() {
   const q = Admin.q.toLowerCase();
   const list = Admin.orders.filter(o => (Admin.filter === 'all' || o.status === Admin.filter) &&
-    (!q || [o.invoice, o.user_id, o.whatsapp, o.game_name, o.product_name].join(' ').toLowerCase().includes(q)));
+    (!q || [o.invoice, o.user_id, o.whatsapp, o.buyer_name, o.game_name, o.product_name].join(' ').toLowerCase().includes(q)));
   const chips = [['all', 'Semua'], ['pending', 'Pending'], ['success', 'Berhasil'], ['failed', 'Gagal']];
   $('#dashContent').innerHTML = `
     <div class="flex flex-col sm:flex-row gap-3 sm:items-center justify-between">
@@ -1732,6 +1736,7 @@ function orderCard(o) {
       <div><p class="text-[11px] text-stone-400">Item</p><p class="font-semibold">${esc(o.product_name)}</p></div>
       <div><p class="text-[11px] text-stone-400">Harga</p><p class="font-semibold text-gold">${rupiah(o.price)}</p></div>
       <div><p class="text-[11px] text-stone-400">Pembayaran</p><p class="font-semibold">${esc(o.payment_method)}</p></div>
+      <div><p class="text-[11px] text-stone-400">Nama Pengirim</p><p class="font-semibold">${esc(o.buyer_name || '-')}</p></div>
       <div><p class="text-[11px] text-stone-400">WhatsApp</p><p class="font-semibold font-mono">${esc(o.whatsapp)}</p></div>
     </div>
     ${o.paid_at ? `<div class="mt-3 rounded-lg ${o.pay_status === 'kurang' ? 'bg-rose-50 text-rose-700' : 'bg-emerald-50 text-emerald-700'} px-3 py-2 text-xs font-bold">💳 ${o.pay_status === 'kurang' ? 'Bayar KURANG' : 'LUNAS otomatis (Fintar)'}${o.paid_amount != null ? ' · ' + rupiah(o.paid_amount) : ''} · ${fmtDate(o.paid_at)}</div>` : ''}
