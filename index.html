@@ -1194,7 +1194,7 @@ async function submitOrder() {
   rememberInvoice(order.invoice);
   closeOrder();
   const pay = Order.payment;
-  if (pay.type === 'qris' && fintarOn() && await showFintarPay(order.invoice, { item: `${order.product_name} · ${order.game_name}` })) return;
+  if (pay.type === 'qris' && autoPay(g.code) && await showFintarPay(order.invoice, { item: `${order.product_name} · ${order.game_name}` })) return;
   const invoiceText = buildInvoiceText(order, pay, zoneLabel);
     let qrisDyn = '';
   if (pay.type === 'qris' && App.settings.qris_string) {
@@ -1245,6 +1245,8 @@ async function submitOrder() {
    Aktif kalau Dashboard Admin → Pengaturan → "QRIS otomatis (Fintar)" dinyalakan.
    ===================================================================== */
 const fintarOn = () => ['1', 'true', true].includes(App.settings.fintar_qris);
+// game yang tidak ada di Digiflazz (MANUAL_GAMES) selalu bayar manual: QRIS statis + kirim bukti ke WhatsApp
+const autoPay = gameCode => fintarOn() && !MANUAL_GAMES.includes(gameCode);
 // true = popup pembayaran otomatis tampil / pesanan sudah lunas; false = pakai cara bayar manual
 async function showFintarPay(invoice, info = {}) {
   SW.fire({ title: 'Menyiapkan QRIS…', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
@@ -1347,7 +1349,7 @@ function renderHistory() {
     const ask = btn('data-hask', 'Hubungi Admin', 'message-circle', 'bg-emerald-50 border-emerald-200 text-emerald-700');
     const again = gameBy(g.code) ? btn('data-hbuy', 'Beli Lagi', 'repeat', 'bg-white border-stone-200 text-stone-700') : '';
     const note = o.status === 'pending' && o.paid ? '✅ Pembayaran diterima. Pesanan sedang diproses otomatis.'
-      : o.status === 'pending' && fintarOn() ? 'Belum dibayar. Tekan Bayar Sekarang untuk menampilkan QRIS.'
+      : o.status === 'pending' && autoPay(g.code) ? 'Belum dibayar. Tekan Bayar Sekarang untuk menampilkan QRIS.'
       : o.status === 'pending' ? 'Kirim bukti bayar ke admin. Pesanan diproses setelah pembayaran diverifikasi.'
       : o.status === 'success' ? `${esc(o.product_name)} sudah dikirim ke ID ${esc(o.masked_id)}.`
       : 'Pesanan gagal. Hubungi admin bila kamu sudah membayar.';
@@ -1370,7 +1372,7 @@ function renderHistory() {
 async function payAgain(o) {
   await refreshPayments();
   const pay = App.payments.find(p => p.name === o.payment_method);
-  if (pay && pay.type === 'qris' && fintarOn() && await showFintarPay(o.invoice, { item: `${o.product_name} · ${o.game_name}` })) return;
+  if (pay && pay.type === 'qris' && autoPay(gameByName(o.game_name)?.code) && await showFintarPay(o.invoice, { item: `${o.product_name} · ${o.game_name}` })) return;
   let qr = '';
   if (pay && pay.type === 'qris' && App.settings.qris_string) { try { qr = makeDynamicQris(App.settings.qris_string, o.price); } catch (e) {} }
   const text = [`*INVOICE ${brandName().toUpperCase()}*`, '━━━━━━━━━━━━━━━', `No. Invoice : *${o.invoice}*`, `Game        : ${o.game_name}`, `Item        : ${o.product_name}`, `Harga       : *${rupiah(o.price)}*`, `Pembayaran  : ${o.payment_method}`, `Status      : PENDING`, '━━━━━━━━━━━━━━━', 'Halo admin, saya sudah/akan melakukan pembayaran. Bukti transfer saya lampirkan. Mohon segera diproses 🙏'].join('\n');
