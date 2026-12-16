@@ -1092,9 +1092,9 @@ function openOrder(g, flash) {
       </div>
       <div class="o-step">
         <p class="font-bold flex items-center gap-2"><span class="w-6 h-6 rounded-lg btn-neon grid place-items-center text-xs text-amber-300">4</span>Data Pembeli</p>
-        <input id="oName" maxlength="40" autocomplete="name" placeholder="Nama pengirim (sesuai akun e-wallet / bank)" class="mt-3 w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-amber-500" />
+        ${!autoPay(Order.game.code) ? `<input id="oName" maxlength="40" autocomplete="name" placeholder="Nama pengirim (sesuai akun e-wallet / bank)" class="mt-3 w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-amber-500" />` : ''}
         <input id="oWa" inputmode="tel" placeholder="Nomor WhatsApp, mis. 08xxxxxxxxxx" class="mt-2 w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-amber-500" />
-        <p class="text-xs text-stone-500 mt-2">Nama pengirim dipakai admin untuk mencocokkan pembayaran. WhatsApp untuk konfirmasi pesanan.</p>
+        <p class="text-xs text-stone-500 mt-2">${!autoPay(Order.game.code) ? 'Nama pengirim dipakai admin untuk mencocokkan pembayaran. ' : ''}WhatsApp untuk konfirmasi pesanan.</p>
       </div>
       <div class="o-step rounded-2xl border border-rose-200 bg-rose-50 p-4 text-xs text-rose-800 flex gap-3">
         <i data-lucide="triangle-alert" class="w-5 h-5 text-rose-600 shrink-0"></i>
@@ -1141,20 +1141,20 @@ async function submitOrder() {
   const uid = $('#oUid').value.trim();
   const zone = $('#oZone') ? $('#oZone').value.trim() : '';
   const wa = $('#oWa').value.trim();
-  const nama = $('#oName').value.replace(/[<>"'`\\]/g, '').replace(/\s+/g, ' ').trim().slice(0, 40);
+  const nama = ($('#oName') ? $('#oName').value : '').replace(/[<>"'`\\]/g, '').replace(/\s+/g, ' ').trim().slice(0, 40);
   const err = msg => Toast.fire({ icon: 'warning', title: msg });
   if (!/^[0-9A-Za-z._\-]{3,40}$/.test(uid)) return err('User ID belum valid');
   if (g.zone && !zone) return err(`${g.zone} wajib diisi`);
   if (!Order.product) return err('Pilih nominal terlebih dahulu');
   if (!Order.payment) return err('Pilih metode pembayaran');
-  if (nama.length < 2) return err('Isi nama pengirim');
+  if ($('#oName') && nama.length < 2) return err('Isi nama pengirim');
   if (!/^\d{9,15}$/.test(wa.replace(/\D/g, ''))) return err('Nomor WhatsApp belum valid');
 
   const zoneLabel = g.zoneOpts ? (g.zoneOpts.find(z => z[0] === zone) || [, zone])[1] : zone;
   const confirm = await SW.fire({
     title: 'Konfirmasi Pesanan',
     html: `<div class="text-left text-sm space-y-2">
-      ${[['Game', g.name], ['User ID', uid + (zone ? ` (${zoneLabel})` : '')], ['Item', Order.product.name], ['Pembayaran', Order.payment.name], ['Nama Pengirim', nama], ['WhatsApp', wa]]
+      ${[['Game', g.name], ['User ID', uid + (zone ? ` (${zoneLabel})` : '')], ['Item', Order.product.name], ['Pembayaran', Order.payment.name], ...(nama ? [['Nama Pengirim', nama]] : []), ['WhatsApp', wa]]
         .map(([k, v]) => `<div class="flex justify-between gap-4 border-b border-stone-100 pb-2"><span class="text-stone-500">${k}</span><b class="text-right break-all">${esc(v)}</b></div>`).join('')}
       <div class="flex justify-between pt-1"><span class="text-stone-500">Total</span><b class="text-lg text-amber-700">${rupiah(Order.product.price)}</b></div>
       <div class="mt-3 rounded-xl border border-rose-300 bg-rose-50 p-3 text-xs text-rose-800">⚠️ ${REFUND_NOTE}</div>
@@ -1194,7 +1194,7 @@ async function submitOrder() {
   const order = {
     invoice: genInvoice(), game_code: g.code, game_name: g.name, user_id: uid, zone_id: zone || null,
     product_name: Order.product.name, sku: Order.product.sku, price: Order.product.price,
-    payment_method: Order.payment.name, whatsapp: normWa(wa), buyer_name: nama
+    payment_method: Order.payment.name, whatsapp: normWa(wa), ...(nama ? { buyer_name: nama } : {})
   };
   SW.fire({ title: 'Membuat pesanan…', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
   try { await Store.createOrder(order); }
