@@ -914,13 +914,12 @@ const isActive = code => App.gameStatus[code]?.active !== false;
 const adminWa = () => App.settings.admin_wa || CONFIG.ADMIN_WA_DEFAULT;
 
 async function loadPublic() {
-  try {
-    const [gs, pays, set, prods] = await Promise.all([Store.getGames(), Store.getPayments(), Store.getSettings(), Store.getProducts()]);
-    App.gameStatus = gs || {}; App.payments = pays || []; App.products = prods || []; App.settings = { admin_wa: CONFIG.ADMIN_WA_DEFAULT, ...(set || {}) };
-  } catch (e) {
-    console.error(e);
-    Toast.fire({ icon: 'error', title: 'Gagal memuat data toko' });
-  }
+  const [gs, pays, set, prods] = await Promise.allSettled([Store.getGames(), Store.getPayments(), Store.getSettings(), Store.getProducts()]);
+  if (gs.status === 'fulfilled') { App.gameStatus = gs.value || {}; App.gameLoaded = true; } else console.error('games:', gs.reason);
+  if (pays.status === 'fulfilled') App.payments = pays.value || []; else console.error('payments:', pays.reason);
+  if (set.status === 'fulfilled') App.settings = { admin_wa: CONFIG.ADMIN_WA_DEFAULT, ...(set.value || {}) }; else console.error('settings:', set.reason);
+  if (prods.status === 'fulfilled') App.products = prods.value || [];
+  if ([gs, pays, set].some(r => r.status === 'rejected')) Toast.fire({ icon: 'error', title: 'Sebagian data toko gagal dimuat. Coba refresh halaman.' });
   renderFooterPay(); applyBrand(); renderFooterInfo();
 }
 
@@ -990,9 +989,16 @@ $('#gameGrid').addEventListener('mousemove', e => {
   const r = c.getBoundingClientRect();
   c.style.setProperty('--mx', `${e.clientX - r.left}px`); c.style.setProperty('--my', `${e.clientY - r.top}px`);
 });
-$('#gameGrid').addEventListener('click', e => {
+// ambil status game terbaru dari server; false = gagal (jangan anggap semua game aktif)
+async function syncGameStatus() {
+  try { App.gameStatus = (await Store.getGames()) || {}; App.gameLoaded = true; return true; }
+  catch (e) { console.error(e); return false; }
+}
+$('#gameGrid').addEventListener('click', async e => {
   const b = e.target.closest('[data-game]'); if (!b) return;
   const g = gameBy(b.dataset.game);
+  if (!(await syncGameStatus()) && !App.gameLoaded) return SWc.fire({ icon: 'error', title: 'Gagal memuat status game', text: 'Periksa koneksi internet lalu coba lagi.' });
+  renderGames(false);
   if (!isActive(g.code)) {
     SWc.fire({ icon: 'warning', title: `${g.name} sedang gangguan`, text: App.gameStatus[g.code]?.note || 'Platform sedang dalam perbaikan. Silakan coba beberapa saat lagi.',
       showCancelButton: true, confirmButtonText: 'Hubungi Admin', cancelButtonText: 'Tutup' })
@@ -1139,7 +1145,7 @@ async function submitOrder() {
   if (!confirm.isConfirmed) return;
 
   // cek ulang status game (antisipasi baru dinonaktifkan admin)
-  try { App.gameStatus = await Store.getGames(); } catch (e) {}
+  if (!(await syncGameStatus())) return SWc.fire({ icon: 'error', title: 'Gagal memeriksa status game', text: 'Periksa koneksi internet lalu tekan Beli Sekarang lagi.' });
   if (!isActive(g.code)) { renderGames(false); return SWc.fire({ icon: 'error', title: 'Game sedang gangguan', text: 'Maaf, game ini baru saja dinonaktifkan sementara oleh admin.' }); }
   // cek ulang metode pembayaran (antisipasi baru dinonaktifkan admin)
   await refreshPayments();
@@ -1322,6 +1328,7 @@ $('#hList').addEventListener('click', async e => {
   if (b.dataset.hpay) return payAgain(o);
   if (b.dataset.hask) return contactAdmin(`Halo admin, saya ingin menanyakan pesanan ${o.invoice} (${o.product_name} ${o.game_name}).`);
   const g = gameByName(o.game_name); if (!g) return;
+  await syncGameStatus(); renderGames(false);
   if (!isActive(g.code)) return SWc.fire({ icon: 'warning', title: `${g.name} sedang gangguan`, text: App.gameStatus[g.code]?.note || 'Silakan coba beberapa saat lagi.' });
   openOrder(g);
 });
@@ -1380,7 +1387,9 @@ let fsRT; addEventListener('resize', () => { clearTimeout(fsRT); fsRT = setTimeo
 $('#flashGrid').addEventListener('click', e => {
   const b = e.target.closest('[data-flash]'); if (!b) return;
   const it = flashActive().find(x => String(x.id) === b.dataset.flash); if (!it) return renderFlash();
-  openOrder(gameBy(it.game), it);
+  syncGameStatus().then(() => { renderGames(false); renderFlash();
+    if (!isActive(it.game)) return SWc.fire({ icon: 'warning', title: `${gameBy(it.game).name} sedang gangguan`, text: App.gameStatus[it.game]?.note || 'Silakan coba beberapa saat lagi.' });
+    openOrder(gameBy(it.game), it); });
 });
 
 /* =====================================================================
