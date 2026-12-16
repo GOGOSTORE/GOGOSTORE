@@ -330,9 +330,9 @@ body::before, .grid-bg { transform: translateZ(0); will-change: transform; }
 <!-- NAVBAR -->
 <header id="nav" class="sticky top-0 z-30 glass border-x-0 border-t-0" style="padding-top:env(safe-area-inset-top)">
   <div class="max-w-6xl mx-auto px-4 xs-tight h-14 sm:h-16 flex items-center justify-between gap-3">
-    <button id="logo" class="flex items-center gap-2.5 select-none min-w-0" aria-label="ANCUASTORE">
+    <button id="logo" class="flex items-center gap-2.5 select-none min-w-0" aria-label="KOELTOPUP">
       <span id="brandLogo" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl btn-neon grid place-items-center overflow-hidden shrink-0"><i data-lucide="gamepad-2" class="w-5 h-5 text-amber-300"></i></span>
-      <span class="font-display text-base min-[360px]:text-lg sm:text-xl font-bold tracking-wider truncate" data-brand>ANCUA<span class="text-grad">STORE</span></span>
+      <span class="font-display text-base min-[360px]:text-lg sm:text-xl font-bold tracking-wider truncate" data-brand>KOEL<span class="text-grad">TOPUP</span></span>
     </button>
     <nav class="hidden lg:flex items-center gap-2 text-sm font-semibold text-stone-600">
       <a href="#beranda" class="nav-pill">Beranda</a>
@@ -482,7 +482,7 @@ body::before, .grid-bg { transform: translateZ(0); will-change: transform; }
   <div class="gold-line"></div>
   <div class="max-w-6xl mx-auto px-4 xs-tight py-8 sm:py-10 grid sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1.1fr_1.2fr] gap-7 sm:gap-8 text-sm">
     <div>
-      <p class="font-display text-xl font-bold tracking-wider" data-brand>ANCUA<span class="text-grad">STORE</span></p>
+      <p class="font-display text-xl font-bold tracking-wider" data-brand>KOEL<span class="text-grad">TOPUP</span></p>
       <p class="text-stone-500 mt-2">Platform top up game cepat, murah, dan terpercaya.</p>
       <div id="footSocial" class="flex flex-wrap gap-2 mt-4"></div>
     </div>
@@ -508,7 +508,7 @@ body::before, .grid-bg { transform: translateZ(0); will-change: transform; }
   </div>
   <div class="border-t border-stone-100">
     <div class="max-w-6xl mx-auto px-4 xs-tight py-5 pb-6 text-center text-xs text-stone-400 leading-relaxed">
-      <p>© <span id="yr"></span> <span data-brand-plain>ANCUASTORE</span>. Hak cipta dilindungi. Nama dan logo game adalah milik pemiliknya masing-masing.</p>
+      <p>© <span id="yr"></span> <span data-brand-plain>KOELTOPUP</span>. Hak cipta dilindungi. Nama dan logo game adalah milik pemiliknya masing-masing.</p>
     </div>
   </div>
 </footer>
@@ -681,12 +681,12 @@ const productsOf = g => {
 
 
 const DEFAULT_PAYMENTS = [
-  { name:'DANA',      type:'ewallet', account_number:'081234567890', account_name:'ANCUASTORE', active:true, sort:1 },
-  { name:'OVO',       type:'ewallet', account_number:'081234567890', account_name:'ANCUASTORE', active:true, sort:2 },
-  { name:'GoPay',     type:'ewallet', account_number:'081234567890', account_name:'ANCUASTORE', active:true, sort:3 },
-  { name:'ShopeePay', type:'ewallet', account_number:'081234567890', account_name:'ANCUASTORE', active:true, sort:4 },
-  { name:'QRIS',      type:'qris',    account_number:'Minta QRIS via WhatsApp', account_name:'ANCUASTORE', active:true, sort:5 },
-  { name:'BCA',       type:'bank',    account_number:'1234567890', account_name:'ANCUASTORE', active:true, sort:6 }
+  { name:'DANA',      type:'ewallet', account_number:'081234567890', account_name:'KOELTOPUP', active:true, sort:1 },
+  { name:'OVO',       type:'ewallet', account_number:'081234567890', account_name:'KOELTOPUP', active:true, sort:2 },
+  { name:'GoPay',     type:'ewallet', account_number:'081234567890', account_name:'KOELTOPUP', active:true, sort:3 },
+  { name:'ShopeePay', type:'ewallet', account_number:'081234567890', account_name:'KOELTOPUP', active:true, sort:4 },
+  { name:'QRIS',      type:'qris',    account_number:'Minta QRIS via WhatsApp', account_name:'KOELTOPUP', active:true, sort:5 },
+  { name:'BCA',       type:'bank',    account_number:'1234567890', account_name:'KOELTOPUP', active:true, sort:6 }
 ];
 const PAY_ICON = { ewallet:'wallet', bank:'landmark', qris:'qr-code', pulsa:'smartphone', other:'credit-card' };
 const STATUS = {
@@ -695,7 +695,7 @@ const STATUS = {
   failed:  { label:'Gagal',    cls:'bg-rose-50 text-rose-600 border-rose-200',         icon:'circle-x' }
 };
 /* Nama & logo toko — bisa diubah dari Dashboard Admin → Pengaturan */
-const BRAND_DEFAULT = { main: 'ANCUA', accent: 'STORE', logo: '' };
+const BRAND_DEFAULT = { main: 'KOEL', accent: 'TOPUP', logo: '' };
 const brand = () => ({
   main: (App.settings.brand_main ?? BRAND_DEFAULT.main),
   accent: (App.settings.brand_accent ?? BRAND_DEFAULT.accent),
@@ -704,6 +704,7 @@ const brand = () => ({
 const brandName = () => { const b = brand(); return ((b.main || '') + (b.accent || '')).trim() || 'TOKO'; };
 function applyBrand() {
   const b = brand(), name = brandName();
+  try { localStorage.setItem('kt_brand', JSON.stringify(b)); } catch (e) {}
   $$('[data-brand]').forEach(el => el.innerHTML = `${esc(b.main)}<span class="text-grad">${esc(b.accent)}</span>`);
   $$('[data-brand-plain]').forEach(el => el.textContent = name);
   document.title = `${name} — Top Up Game Murah, Cepat & Aman`;
@@ -2064,10 +2065,10 @@ function renderSettingsTab() {
       </div>
       <div class="glass rounded-2xl p-5 lg:col-span-2">
         <p class="font-bold flex items-center gap-2"><i data-lucide="store" class="w-4 h-4 text-amber-600"></i>Nama &amp; Logo Toko</p>
-        <p class="text-xs text-stone-500 mt-1">Bagian kedua tampil berwarna gold. Contoh: <b>ANCUA</b> + <b class="text-gold">STORE</b>. Kosongkan link logo untuk memakai ikon bawaan.</p>
+        <p class="text-xs text-stone-500 mt-1">Bagian kedua tampil berwarna gold. Contoh: <b>KOEL</b> + <b class="text-gold">TOPUP</b>. Kosongkan link logo untuk memakai ikon bawaan.</p>
         <div class="grid sm:grid-cols-2 gap-2 mt-3">
-          <input id="brMain" value="${esc(brand().main)}" placeholder="Nama depan (mis: ANCUA)" maxlength="20" class="bg-stone-50 border border-stone-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-amber-500" />
-          <input id="brAccent" value="${esc(brand().accent)}" placeholder="Nama gold (mis: STORE)" maxlength="20" class="bg-stone-50 border border-stone-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-amber-500" />
+          <input id="brMain" value="${esc(brand().main)}" placeholder="Nama depan (mis: KOEL)" maxlength="20" class="bg-stone-50 border border-stone-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-amber-500" />
+          <input id="brAccent" value="${esc(brand().accent)}" placeholder="Nama gold (mis: TOPUP)" maxlength="20" class="bg-stone-50 border border-stone-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-amber-500" />
           <input id="brLogo" value="${esc(brand().logo)}" placeholder="Link gambar logo persegi (opsional), mis: https://i.ibb.co/xxx/logo.png" class="sm:col-span-2 bg-stone-50 border border-stone-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-amber-500" />
         </div>
         <div class="flex items-center justify-between gap-3 mt-3 flex-wrap">
@@ -2467,6 +2468,8 @@ function initVanta() {
 }
 
 async function init() {
+  // nama & logo toko terakhir (disimpan browser) dipakai dulu supaya tidak berkedip saat refresh
+  try { const c = JSON.parse(localStorage.getItem('kt_brand') || 'null'); if (c) { Object.assign(App.settings, { brand_main: c.main, brand_accent: c.accent, brand_logo: c.logo }); applyBrand(); } } catch (e) {}
   $('#yr').textContent = new Date().getFullYear(); $$('.yr2').forEach(e => e.textContent = new Date().getFullYear());
   if (DEMO) $('#demoBar').classList.remove('hidden');
   renderCats(); renderGames(false); icons();
