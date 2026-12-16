@@ -660,7 +660,7 @@ const TIERS = {
   callofdutymobile:[[31,5000],[63,10000],[128,20000],[321,50000],[645,100000],[1373,200000]],
   genshinimpact:   [[60,16000],[330,79000],[1090,249000],[2240,479000],[3880,799000],[8080,1599000]],
   honorofkings:    [[16,3500],[80,16000],[240,48000],[400,79000],[560,110000],[830,160000]],
-  higgsdomino: [[10,10000],[30,29000],[60,57000],[150,140000],[300,275000]],
+  higgsdomino: [[100,8000,'100M'],[200,16000,'200M'],[300,24000,'300M'],[500,31000,'500M'],[600,39000,'600M'],[700,45000,'700M'],[800,53000,'800M'],[900,56000,'900M'],[1000,60000,'1B'],[2000,120000,'2B'],[5000,300000,'5B']],
 };
 const DEFAULT_TIERS = [[50,8000],[100,15500],[250,38000],[500,75000],[1000,149000],[2500,370000]];
 // Jika sudah sinkron dengan Digiflazz (tabel products berisi), harga diambil dari sana.
@@ -669,8 +669,8 @@ const DEFAULT_TIERS = [[50,8000],[100,15500],[250,38000],[500,75000],[1000,14900
 const MANUAL_GAMES = ['higgsdomino'];
 
 const productsOf = g => {
-  const manual = () => (TIERS[g.code] || DEFAULT_TIERS).map(([amount, price]) =>
-    ({ amount, price, name: `${amount} ${g.cur}`, sku: `${g.code}${amount}`, live: false }));
+  const manual = () => (TIERS[g.code] || DEFAULT_TIERS).map(([amount, price, label]) =>
+    ({ amount, price, label, name: `${label || amount} ${g.cur}`, sku: `${g.code}${amount}`, live: false }));
 
   if (MANUAL_GAMES.includes(g.code)) return manual();
 
@@ -1081,7 +1081,7 @@ function openOrder(g, flash) {
             ${p.flash ? '<span class="absolute -top-2 right-2 text-[9px] font-extrabold bg-rose-600 text-white rounded px-1.5 py-0.5">⚡ FLASH SALE</span>' : i === 4 ? '<span class="absolute -top-2 right-2 text-[9px] font-extrabold bg-gold text-white rounded px-1.5 py-0.5">POPULER</span>' : ''}
             ${p.live
               ? `<p class="font-bold text-[13px] sm:text-sm leading-snug flex items-start gap-1.5"><i data-lucide="gem" class="w-3.5 h-3.5 text-cyan2 mt-0.5 shrink-0"></i><span>${esc(p.name)}</span></p>`
-              : `<p class="font-bold text-sm flex items-center gap-1.5"><i data-lucide="gem" class="w-3.5 h-3.5 text-cyan2"></i>${p.amount.toLocaleString('id-ID')}</p><p class="text-[11px] text-stone-500">${g.cur}</p>`}
+              : `<p class="font-bold text-sm flex items-center gap-1.5"><i data-lucide="gem" class="w-3.5 h-3.5 text-cyan2"></i>${p.label ? esc(p.label) : p.amount.toLocaleString('id-ID')}</p><p class="text-[11px] text-stone-500">${g.cur}</p>`}
             <p class="text-sm font-extrabold text-gold mt-auto pt-1">${rupiah(p.price)}${p.flash && p.normal > p.price ? ` <s class="text-[11px] font-semibold text-stone-400">${rupiah(p.normal)}</s>` : ''}</p>
           </button>`).join('') : '<p class="col-span-full text-sm text-stone-500 rounded-xl border border-dashed border-stone-300 p-4 text-center">Produk untuk game ini belum tersedia. Silakan hubungi admin.</p>'}
         </div>
