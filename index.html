@@ -845,6 +845,8 @@ const LocalStore = (() => {
         status: o.status === 'success' ? 'success' : (o.sn || o.note) ? 'process' : 'pending' }));
     },
     async listProducts(pin) { guard(pin); return []; },
+    async createPayment() { throw Object.assign(new Error('Pembayaran otomatis hanya tersedia di mode live.'), { manual: true }); },
+    async checkPayment() { return null; },
     async getAdminSettings(pin) { guard(pin); return { ...db.settings }; },
     async syncPrices() { throw new Error('Sinkron harga Digiflazz hanya tersedia di mode live (Supabase).'); },
     async processDigiflazz(pin, id) {
@@ -889,6 +891,14 @@ const SupaStore = (() => {
     },
     async listProducts(pin) { try { return chk(await sb.rpc('admin_list_products', { p_pin: pin })) || []; } catch (e) { return []; } },
     async getRecent() { return chk(await sb.rpc('get_recent_orders', { p_limit: 15 })) || []; },
+    // Pembayaran otomatis Fintar: buat / ambil lagi tagihan QRIS untuk satu invoice (harga dihitung di server)
+    async createPayment(invoice) {
+      const { data, error } = await sb.functions.invoke('fintar-create', { body: { invoice } });
+      if (error) { let b = {}; try { b = await error.context.json(); } catch (e) {} throw Object.assign(new Error(b.error || error.message), { manual: !!b.manual || !b.error }); }
+      if (data?.error) throw Object.assign(new Error(data.error), { manual: !!data.manual });
+      return data;
+    },
+    async checkPayment(invoice) { try { const r = chk(await sb.rpc('check_payment', { p_invoice: invoice })); return (r && r[0]) || null; } catch (e) { return null; } },
     async getAdminSettings(pin) { try { return chk(await sb.rpc('admin_get_settings', { p_pin: pin })) || {}; } catch (e) { return {}; } },
     async syncPrices(pin) {
       const { data, error } = await sb.functions.invoke(CONFIG.PRICE_FUNCTION, { body: { pin } });
@@ -1181,6 +1191,7 @@ async function submitOrder() {
   rememberInvoice(order.invoice);
   closeOrder();
   const pay = Order.payment;
+  if (pay.type === 'qris' && fintarOn() && await showFintarPay(order.invoice, { item: `${order.product_name} · ${order.game_name}` })) return;
   const invoiceText = buildInvoiceText(order, pay, zoneLabel);
     let qrisDyn = '';
   if (pay.type === 'qris' && App.settings.qris_string) {
@@ -1226,6 +1237,60 @@ async function submitOrder() {
   if (r.isConfirmed) openWA(adminWa(), invoiceText);
 }
 
+/* =====================================================================
+   PEMBAYARAN OTOMATIS (Fintar) — QRIS per pesanan, status lunas terbaca sendiri
+   Aktif kalau Dashboard Admin → Pengaturan → "QRIS otomatis (Fintar)" dinyalakan.
+   ===================================================================== */
+const fintarOn = () => ['1', 'true', true].includes(App.settings.fintar_qris);
+// true = popup pembayaran otomatis tampil / pesanan sudah lunas; false = pakai cara bayar manual
+async function showFintarPay(invoice, info = {}) {
+  SW.fire({ title: 'Menyiapkan QRIS…', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+  let p;
+  try { p = await Store.createPayment(invoice); }
+  catch (e) {
+    if (e.manual) { Swal.close(); Toast.fire({ icon: 'info', title: 'Pembayaran otomatis belum tersedia, silakan bayar manual.' }); return false; }
+    await SW.fire({ icon: 'warning', title: 'Belum bisa membuat QRIS', text: e.message }); return true;
+  }
+  if (p.paid) { await SW.fire({ icon: 'success', title: 'Sudah dibayar', text: 'Pesanan ini sudah lunas dan sedang/sudah diproses.' }); loadHistory(true); return true; }
+  if (!p.qr && !p.url) { Swal.close(); return false; }
+  let timer = null, done = false;
+  const sisa = () => { const s = Math.max(0, Math.floor((new Date(p.expires_at).getTime() - Date.now()) / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+  const r = await SW.fire({
+    title: 'Scan QRIS untuk Bayar',
+    html: `<div class="text-sm">
+      <p class="text-stone-500">Nomor Invoice</p>
+      <p class="font-mono text-base font-bold text-amber-600">${esc(invoice)}</p>
+      ${info.item ? `<p class="text-xs text-stone-500 mt-1">${esc(info.item)}</p>` : ''}
+      ${p.qr ? `<div id="fqBox" class="inline-block bg-white p-2 rounded-xl border border-stone-200 mt-3"></div>` : ''}
+      <p class="text-2xl font-bold text-amber-700 mt-2">${rupiah(p.amount)}</p>
+      <p class="text-xs text-stone-500">Bayar pakai DANA, OVO, GoPay, ShopeePay, atau m-banking. Nominal sudah otomatis.</p>
+      ${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 mt-3 text-xs font-bold text-amber-700 underline">${p.qr ? 'Atau buka halaman pembayaran' : 'Buka halaman pembayaran'}</a>` : ''}
+      <div id="fqStat" class="mt-4 rounded-xl bg-amber-50 border border-amber-200 px-3 py-2.5 text-xs text-amber-800 flex items-center justify-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span><span>Menunggu pembayaran · berlaku <b id="fqSisa">${sisa()}</b></span></div>
+      <p class="text-[11px] text-stone-400 mt-2">Status berubah otomatis setelah kamu bayar. Tidak perlu kirim bukti transfer.</p>
+    </div>`,
+    showConfirmButton: !!p.qr, confirmButtonText: 'Simpan QR', showCancelButton: true, cancelButtonText: 'Tutup',
+    allowOutsideClick: false,
+    preConfirm: () => { const c = $('#fqBox canvas'), im = $('#fqBox img'); const a = document.createElement('a'); a.href = c ? c.toDataURL('image/png') : (im && im.src) || ''; a.download = `QRIS-${invoice}.png`; if (a.href) a.click(); return false; },
+    didOpen: () => {
+      Swal.hideLoading(); // sisa loading dari popup "Menyiapkan QRIS…"
+      if (p.qr && window.QRCode) new QRCode($('#fqBox'), { text: p.qr, width: 220, height: 220, correctLevel: QRCode.CorrectLevel.M });
+      timer = setInterval(async () => {
+        const t = $('#fqSisa'); if (t) t.textContent = sisa();
+        if (done || !$('#fqStat')) return;
+        const c = await Store.checkPayment(invoice);
+        if (c && c.paid && !done) { done = true; Swal.close({ isConfirmed: false, paid: true }); }
+      }, 4000);
+    },
+    willClose: () => clearInterval(timer)
+  });
+  if (done || r.paid) {
+    await SW.fire({ icon: 'success', title: 'Pembayaran diterima!', html: `Pesanan <b class="font-mono">${esc(invoice)}</b> sedang diproses otomatis.<br><span class="text-xs text-stone-500">Pantau statusnya di menu Riwayat.</span>`, confirmButtonText: 'Lihat Riwayat' });
+    loadHistory(true); location.hash = '#riwayat';
+  } else loadHistory(true);
+  return true;
+}
+
 function buildInvoiceText(o, pay, zoneLabel) {
   return [
     `*INVOICE ${brandName().toUpperCase()}*`,
@@ -1260,7 +1325,9 @@ async function loadHistory(force = false) {
   try {
     const res = await Promise.all(l.map(inv => Store.checkOrder(inv).catch(() => null)));
     const rows = res.filter(Boolean);
-    const sig = JSON.stringify(rows.map(o => [o.invoice, o.status]));
+    // pesanan pending: cek apakah sudah dibayar lewat QRIS otomatis
+    await Promise.all(rows.filter(o => o.status === 'pending').map(async o => { const c = await Store.checkPayment(o.invoice); o.paid = !!(c && c.paid); }));
+    const sig = JSON.stringify(rows.map(o => [o.invoice, o.status, o.paid]));
     if (force || sig !== H.sig || !H.rows.length) { H.sig = sig; H.rows = rows; renderHistory(); }
   } finally { H.busy = false; }
 }
@@ -1276,10 +1343,12 @@ function renderHistory() {
     const pay = btn('data-hpay', 'Bayar Sekarang', 'qr-code', 'btn-neon text-white border-transparent');
     const ask = btn('data-hask', 'Hubungi Admin', 'message-circle', 'bg-emerald-50 border-emerald-200 text-emerald-700');
     const again = gameBy(g.code) ? btn('data-hbuy', 'Beli Lagi', 'repeat', 'bg-white border-stone-200 text-stone-700') : '';
-    const note = o.status === 'pending' ? 'Kirim bukti bayar ke admin. Pesanan diproses setelah pembayaran diverifikasi.'
+    const note = o.status === 'pending' && o.paid ? '✅ Pembayaran diterima. Pesanan sedang diproses otomatis.'
+      : o.status === 'pending' && fintarOn() ? 'Belum dibayar. Tekan Bayar Sekarang untuk menampilkan QRIS.'
+      : o.status === 'pending' ? 'Kirim bukti bayar ke admin. Pesanan diproses setelah pembayaran diverifikasi.'
       : o.status === 'success' ? `${esc(o.product_name)} sudah dikirim ke ID ${esc(o.masked_id)}.`
       : 'Pesanan gagal. Hubungi admin bila kamu sudah membayar.';
-    const acts = o.status === 'pending' ? pay + ask : o.status === 'success' ? again + ask : ask + again;
+    const acts = o.status === 'pending' && o.paid ? ask : o.status === 'pending' ? pay + ask : o.status === 'success' ? again + ask : ask + again;
     return `<div class="rounded-2xl border border-stone-200 bg-white p-4">
       <div class="flex items-start gap-3">
         ${gameTile(g, 'w-11 h-11')}
@@ -1298,6 +1367,7 @@ function renderHistory() {
 async function payAgain(o) {
   await refreshPayments();
   const pay = App.payments.find(p => p.name === o.payment_method);
+  if (pay && pay.type === 'qris' && fintarOn() && await showFintarPay(o.invoice, { item: `${o.product_name} · ${o.game_name}` })) return;
   let qr = '';
   if (pay && pay.type === 'qris' && App.settings.qris_string) { try { qr = makeDynamicQris(App.settings.qris_string, o.price); } catch (e) {} }
   const text = [`*INVOICE ${brandName().toUpperCase()}*`, '━━━━━━━━━━━━━━━', `No. Invoice : *${o.invoice}*`, `Game        : ${o.game_name}`, `Item        : ${o.product_name}`, `Harga       : *${rupiah(o.price)}*`, `Pembayaran  : ${o.payment_method}`, `Status      : PENDING`, '━━━━━━━━━━━━━━━', 'Halo admin, saya sudah/akan melakukan pembayaran. Bukti transfer saya lampirkan. Mohon segera diproses 🙏'].join('\n');
@@ -1658,6 +1728,7 @@ function orderCard(o) {
       <div><p class="text-[11px] text-stone-400">Pembayaran</p><p class="font-semibold">${esc(o.payment_method)}</p></div>
       <div><p class="text-[11px] text-stone-400">WhatsApp</p><p class="font-semibold font-mono">${esc(o.whatsapp)}</p></div>
     </div>
+    ${o.paid_at ? `<div class="mt-3 rounded-lg ${o.pay_status === 'kurang' ? 'bg-rose-50 text-rose-700' : 'bg-emerald-50 text-emerald-700'} px-3 py-2 text-xs font-bold">💳 ${o.pay_status === 'kurang' ? 'Bayar KURANG' : 'LUNAS otomatis (Fintar)'}${o.paid_amount != null ? ' · ' + rupiah(o.paid_amount) : ''} · ${fmtDate(o.paid_at)}</div>` : ''}
     ${o.sn || o.note ? `<div class="mt-3 rounded-lg bg-stone-50 px-3 py-2 text-xs text-stone-600">${o.sn ? `SN: <b class="font-mono">${esc(o.sn)}</b>` : ''}${o.sn && o.note ? ' · ' : ''}${o.note ? esc(o.note) : ''}</div>` : ''}
     <div class="flex flex-wrap gap-2 mt-3">
       ${btn('success', 'Konfirmasi', 'check', 'bg-emerald-50 border-emerald-200 text-emerald-700', o.status === 'success')}
@@ -2019,6 +2090,14 @@ function renderSettingsTab() {
         <p class="text-[11px] text-stone-400 mt-2">Isi jam buka dan tutup yang sama (mis. 00:00–00:00) untuk CS 24 jam.</p>`; })()}
         <button id="fiSave" class="btn-neon mt-3 rounded-xl px-5 py-2.5 text-sm font-bold text-white">Simpan</button>
       </div>
+      <div class="glass rounded-2xl p-5 lg:col-span-2">
+        <div class="flex items-center justify-between gap-3">
+          <p class="font-bold flex items-center gap-2"><i data-lucide="zap" class="w-4 h-4 text-amber-600"></i>QRIS Otomatis (Fintar)</p>
+          <input id="fqOn" type="checkbox" class="switch" ${fintarOn() ? 'checked' : ''} />
+        </div>
+        <p class="text-xs text-stone-500 mt-1">Kalau aktif, pembeli yang memilih metode bertipe <b>qris</b> mendapat QRIS dari Fintar. Setelah bayar, pesanan <b>otomatis dikirim ke Digiflazz</b> tanpa perlu dikonfirmasi. Game manual (tidak ada di Produk &amp; Harga) tetap memakai cara manual.</p>
+        <button id="fqSave" class="btn-neon mt-3 rounded-xl px-5 py-2.5 text-sm font-bold text-white">Simpan</button>
+      </div>
       <div class="glass rounded-2xl p-5">
         <p class="font-bold flex items-center gap-2"><i data-lucide="key-round" class="w-4 h-4 text-amber-600"></i>Ganti PIN Admin</p>
         <p class="text-xs text-stone-500 mt-1">PIN harus 6 digit angka.</p>
@@ -2064,6 +2143,15 @@ $('#dashContent').addEventListener('click', async e => {
       if ((await Store.getSettings()).qris_string !== v) throw new Error('Belum tersimpan di server. Jalankan SQL insert key qris_string di Supabase.');
       App.settings.qris_string = v;
       Toast.fire({ icon: 'success', title: 'QRIS disimpan' });
+    } catch (err) { SW.fire({ icon: 'error', title: 'Gagal', text: err.message }); }
+  }
+  if (e.target.closest('#fqSave')) {
+    const v = $('#fqOn').checked ? '1' : '0';
+    try {
+      await Store.setSetting(Admin.pin, 'fintar_qris', v);
+      if (String((await Store.getSettings()).fintar_qris ?? '') !== v) throw new Error('Belum tersimpan di server. Jalankan file fintar.sql di Supabase.');
+      App.settings.fintar_qris = v;
+      Toast.fire({ icon: 'success', title: v === '1' ? 'QRIS otomatis AKTIF' : 'QRIS otomatis dimatikan' });
     } catch (err) { SW.fire({ icon: 'error', title: 'Gagal', text: err.message }); }
   }
   if (e.target.closest('#fiSave')) {
