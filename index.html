@@ -425,17 +425,16 @@ body::before, .grid-bg { transform: translateZ(0); will-change: transform; }
   <section id="riwayat" class="max-w-6xl mx-auto px-4 xs-tight mt-12 sm:mt-16 scroll-mt-28">
     <div class="glass rounded-2xl sm:rounded-3xl p-4 sm:p-8">
       <div class="flex items-center gap-3">
-        <span class="w-11 h-11 shrink-0 rounded-xl bg-amber-50 grid place-items-center"><i data-lucide="history" class="w-5 h-5 text-amber-600"></i></span>
-        <div class="min-w-0"><h2 class="font-display text-2xl font-bold">Riwayat Pembelian</h2><p class="text-sm text-stone-500">Pesanan dari perangkat ini, diperbarui otomatis.</p></div>
+        <span class="w-9 h-9 sm:w-11 sm:h-11 shrink-0 rounded-xl bg-amber-50 grid place-items-center"><i data-lucide="history" class="w-4 h-4 sm:w-5 sm:h-5 text-amber-600"></i></span>
+        <div class="min-w-0"><h2 class="font-display text-lg sm:text-2xl font-bold leading-tight">Riwayat Pembelian</h2><p class="text-xs sm:text-sm text-stone-500">Pesanan dari perangkat ini, diperbarui otomatis.</p></div>
       </div>
-      <div id="hFilter" class="flex gap-2 overflow-x-auto no-scrollbar mt-5"></div>
-      <div id="hList" class="mt-4 space-y-3"></div>
-      <div class="mt-5 rounded-2xl bg-stone-50 border border-stone-200 p-4">
-        <p class="font-bold text-sm text-stone-900">Pesanan tidak muncul?</p>
-        <p class="text-xs text-stone-500 mt-1">Riwayat hanya menampilkan pesanan dari perangkat dan browser ini. Tekan Refresh atau hubungi admin.</p>
-        <div class="flex flex-wrap gap-2 mt-3">
-          <button id="hRefresh" class="rounded-xl px-4 py-2.5 text-sm font-bold bg-white border border-stone-200 flex items-center gap-2"><i data-lucide="refresh-cw" class="w-4 h-4"></i><span>Refresh</span></button>
-          <button data-contact class="rounded-xl px-4 py-2.5 text-sm font-bold bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center gap-2"><i data-lucide="message-circle" class="w-4 h-4"></i>Hubungi Admin</button>
+      <div id="hFilter" class="flex gap-2 overflow-x-auto no-scrollbar mt-4 sm:mt-5"></div>
+      <div id="hList" class="mt-3 sm:mt-4 space-y-3"></div>
+      <div class="mt-3 sm:mt-5 rounded-xl sm:rounded-2xl bg-stone-50 border border-stone-200 px-3 py-2.5 sm:p-4 flex flex-wrap items-center justify-between gap-2">
+        <p class="text-xs text-stone-500 min-w-0 flex-1"><b class="text-stone-900">Pesanan tidak muncul?</b> <span class="hidden sm:inline">Riwayat hanya menampilkan pesanan dari perangkat dan browser ini.</span></p>
+        <div class="flex gap-2 shrink-0">
+          <button id="hRefresh" class="rounded-lg sm:rounded-xl px-3 py-1.5 sm:px-4 sm:py-2.5 text-xs sm:text-sm font-bold bg-white border border-stone-200 flex items-center gap-1.5"><i data-lucide="refresh-cw" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i><span>Refresh</span></button>
+          <button data-contact class="rounded-lg sm:rounded-xl px-3 py-1.5 sm:px-4 sm:py-2.5 text-xs sm:text-sm font-bold bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center gap-1.5"><i data-lucide="message-circle" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>Admin</button>
         </div>
       </div>
     </div>
@@ -446,13 +445,13 @@ body::before, .grid-bg { transform: translateZ(0); will-change: transform; }
     <div class="glass rounded-2xl sm:rounded-3xl p-4 sm:p-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div class="flex items-center gap-3">
-          <span class="w-11 h-11 shrink-0 rounded-xl btn-neon grid place-items-center"><span class="beat grid place-items-center"><i data-lucide="activity" class="w-5 h-5 text-amber-300"></i></span></span>
-          <div><h2 class="font-display text-xl sm:text-2xl font-bold flex items-center gap-2">Transaksi Terbaru <span class="soft-blink flex items-center gap-1 text-[10px] font-extrabold tracking-widest text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-md px-1.5 py-0.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>LIVE</span></h2>
-          <p class="text-xs sm:text-sm text-stone-500">Pesanan semua pembeli, diperbarui otomatis. Data disamarkan demi privasi.</p></div>
+          <span class="w-9 h-9 sm:w-11 sm:h-11 shrink-0 rounded-xl btn-neon grid place-items-center"><span class="beat grid place-items-center"><i data-lucide="activity" class="w-4 h-4 sm:w-5 sm:h-5 text-amber-300"></i></span></span>
+          <div><h2 class="font-display text-lg sm:text-2xl font-bold flex items-center gap-2 leading-tight">Transaksi Terbaru <span class="soft-blink flex items-center gap-1 text-[10px] font-extrabold tracking-widest text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-md px-1.5 py-0.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>LIVE</span></h2>
+          <p class="text-xs sm:text-sm text-stone-500">Pesanan semua pembeli<span class="hidden sm:inline">, diperbarui otomatis. Data disamarkan demi privasi</span>.</p></div>
         </div>
         <div id="txCount" class="flex gap-2 flex-wrap"></div>
       </div>
-      <div class="mt-4 overflow-hidden rounded-2xl border border-stone-200 bg-white">
+      <div class="mt-3 sm:mt-4 overflow-hidden rounded-xl sm:rounded-2xl border border-stone-200 bg-white">
         <div class="hidden sm:grid grid-cols-[1.1fr_1.2fr_1.1fr_1.4fr_.8fr] gap-3 px-4 py-3 text-[11px] font-bold uppercase tracking-wider text-stone-500 bg-stone-50 border-b border-stone-200">
           <span>Tanggal</span><span>ID / Username</span><span>No. Handphone</span><span>Item Dibeli</span><span>Status</span>
         </div>
@@ -1343,7 +1342,7 @@ function renderHistory() {
   $('#hFilter').innerHTML = H.rows.length ? chips.map(([k, l]) => `<button data-hf="${k}" class="cat-chip shrink-0 px-4 py-2 rounded-xl text-sm font-semibold ${H.filter === k ? 'active' : ''}">${l}${k !== 'all' ? ` (${H.rows.filter(o => o.status === k).length})` : ''}</button>`).join('') : '';
   const list = H.rows.filter(o => H.filter === 'all' || o.status === H.filter);
   const box = $('#hList');
-  if (!H.rows.length) { box.innerHTML = `<div class="rounded-2xl border border-dashed border-stone-300 p-6 text-center text-sm text-stone-500"><i data-lucide="shopping-bag" class="w-6 h-6 mx-auto text-stone-400 mb-2"></i>Belum ada pembelian di perangkat ini.<br><a href="#games" class="inline-block mt-3 btn-neon rounded-xl px-4 py-2 text-sm font-bold text-white">Mulai Top Up</a></div>`; icons(); return; }
+  if (!H.rows.length) { box.innerHTML = `<div class="rounded-xl sm:rounded-2xl border border-dashed border-stone-300 px-3 py-3 sm:p-5 flex items-center justify-between gap-3 text-xs sm:text-sm text-stone-500"><span class="flex items-center gap-2 min-w-0"><i data-lucide="shopping-bag" class="w-4 h-4 sm:w-5 sm:h-5 text-stone-400 shrink-0"></i>Belum ada pembelian di perangkat ini.</span><a href="#games" class="shrink-0 btn-neon rounded-lg sm:rounded-xl px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-bold text-white">Mulai Top Up</a></div>`; icons(); return; }
   const shown = H.all ? list : list.slice(0, H.limit);
   box.innerHTML = shown.map(o => {
     const g = gameByName(o.game_name) || { c: ['#475569', '#1e293b'], icon: 'gamepad-2', name: o.game_name };
@@ -1483,7 +1482,7 @@ const txPrice = s => 'Rp ' + String(s || '').replace(/\B(?=(.{3})+$)/g, '.');
 const txItem = r => { const g = gameBy(r.game_code); return `${esc(r.product_name || '—')}${g ? ` <span class="text-[10px] font-bold text-stone-500 bg-stone-100 rounded px-1.5 py-0.5 align-middle">${esc(g.short)}</span>` : ''}`; };
 // Tampil maksimal TXV.max baris. Kalau datanya lebih banyak, baris berganti otomatis:
 // baris berikutnya turun halus dari atas, baris paling bawah memudar lalu hilang (berhenti saat disentuh / diarahkan kursor).
-const TXV = { max: 5, idx: 0, hold: false, every: 3500 };
+const TXV = { max: 5, start: 0, hold: false, every: 3500 };
 const TX_KEY = r => r.created_at + r.invoice_mask + r.status;
 async function loadTx() {
   if (TX.busy) return; TX.busy = true;
@@ -1505,41 +1504,48 @@ function renderTxCount() {
 }
 function txRowHTML(r) {
   const st = TXS[r.status] || TXS.pending;
-
-      return `<div class="tx-row border-b border-stone-100 last:border-0 px-4 py-3 text-sm sm:grid sm:grid-cols-[1.1fr_1.2fr_1.1fr_1.4fr_.8fr] sm:gap-3 sm:items-center">
-
-      <div class="flex items-center justify-between sm:block"><span class="text-xs sm:text-sm text-stone-500 sm:text-stone-700">${esc(txDate(r.created_at))}</span><span class="sm:hidden"><span class="tx-pill ${st[1]}">${st[0]}</span></span></div>
-
-      <div class="font-mono text-[13px] text-stone-800 mt-1 sm:mt-0"><span class="sm:hidden font-sans text-stone-400">ID </span>${esc(r.id_mask || '—')}</div>
-
-      <div class="flex justify-between sm:block mt-1 sm:mt-0 text-[13px]"><span class="font-mono text-stone-600">${esc(r.phone_mask)}</span><b class="sm:hidden text-gold text-right">${txItem(r)}</b></div>
-
+  const x = new Date(r.created_at), p = n => String(n).padStart(2, '0'), short = `${p(x.getDate())}/${p(x.getMonth() + 1)} ${p(x.getHours())}:${p(x.getMinutes())}`;
+  return `<div class="tx-row border-b border-stone-100 last:border-0 px-3 py-2 sm:px-4 sm:py-3 text-sm sm:grid sm:grid-cols-[1.1fr_1.2fr_1.1fr_1.4fr_.8fr] sm:gap-3 sm:items-center">
+      <div class="sm:hidden flex items-center justify-between gap-2">
+        <div class="min-w-0"><p class="text-[13px] font-semibold text-gold truncate">${txItem(r)}</p><p class="text-[11px] text-stone-500 font-mono truncate">${esc(r.id_mask || '—')} · ${esc(short)}</p></div>
+        <span class="tx-pill ${st[1]} shrink-0">${st[0]}</span>
+      </div>
+      <div class="hidden sm:block text-stone-700">${esc(txDate(r.created_at))}</div>
+      <div class="hidden sm:block font-mono text-[13px] text-stone-800">${esc(r.id_mask || '—')}</div>
+      <div class="hidden sm:block font-mono text-[13px] text-stone-600">${esc(r.phone_mask)}</div>
       <div class="hidden sm:block font-semibold text-gold">${txItem(r)}</div>
-
       <div class="hidden sm:block"><span class="tx-pill ${st[1]}">${st[0]}</span></div>
-
     </div>`;
 }
 function renderTx(fresh = new Set()) {
   renderTxCount();
   const first = TX.rows.slice(0, TXV.max);
   $('#txList').innerHTML = first.length ? first.map(r => txRowHTML(r).replace('tx-row ', `tx-row ${fresh.has(TX_KEY(r)) ? 'tx-new ' : ''}`)).join('') : '<p class="text-sm text-stone-500 text-center py-8">Belum ada transaksi dalam 7 hari terakhir.</p>';
-  TXV.idx = first.length;
+  TXV.start = 0;
   icons();
 }
 function txTick() {
   const list = $('#txList');
-  // yang diputar bergantian hanya pesanan BERHASIL (kalau belum cukup banyak, pakai semua pesanan)
+  // yang diputar hanya pesanan BERHASIL (kalau belum cukup banyak, pakai semua), urut terbaru → terlama
   const ok = TX.rows.filter(x => x.status === 'success'), pool = ok.length > TXV.max ? ok : TX.rows;
   if (TXV.hold || !TX.visible || document.hidden || pool.length <= TXV.max || !list || !window.gsap) return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const r = pool[TXV.idx % pool.length]; TXV.idx++;
-  const tmp = document.createElement('div'); tmp.innerHTML = txRowHTML(r).trim();
+  // jendela 5 baris bergeser naik: baris yang masuk dari atas selalu lebih baru dari baris di bawahnya,
+  // jadi urutan waktu tetap rapi. Setelah sampai yang terbaru, jendela kembali ke transaksi lama (pudar halus).
+  if (TXV.start <= 0) {
+    TXV.start = pool.length - TXV.max;
+    gsap.to(list, { opacity: 0, duration: .35, onComplete: () => {
+      list.innerHTML = pool.slice(TXV.start, TXV.start + TXV.max).map(txRowHTML).join(''); icons();
+      gsap.to(list, { opacity: 1, duration: .45 });
+    } });
+    return;
+  }
+  TXV.start--;
+  const tmp = document.createElement('div'); tmp.innerHTML = txRowHTML(pool[TXV.start]).trim();
   const row = tmp.firstElementChild; row.style.overflow = 'hidden';
   list.prepend(row); icons();
   gsap.from(row, { height: 0, paddingTop: 0, paddingBottom: 0, opacity: 0, y: -14, duration: .7, ease: 'power2.out', clearProps: 'all' });
-  const rows = list.querySelectorAll('.tx-row');
-  [...rows].slice(TXV.max).forEach(old => {
+  [...list.querySelectorAll('.tx-row')].slice(TXV.max).forEach(old => {
     old.style.overflow = 'hidden';
     gsap.to(old, { opacity: 0, height: 0, paddingTop: 0, paddingBottom: 0, duration: .6, ease: 'power2.in', onComplete: () => old.remove() });
   });
