@@ -272,6 +272,7 @@ body::before {
 .tx-success { background:#d1fae5; color:#065f46; border-color:#a7f3d0; }
 @keyframes txIn { from { background:#fef3c7; } to { background:transparent; } }
 .tx-new { animation: txIn 2.2s ease-out; }
+#txList .tx-row:nth-child(even) { background: rgba(250,250,249,.6); }
 /* ===== FORM ORDER: tinggi mengikuti layar yang benar-benar terlihat (di atas bilah browser HP) ===== */
 .om-panel { max-height: calc(var(--vh, 1vh) * 100 - 16px); }
 @supports (height: 100dvh) { .om-panel { max-height: calc(100dvh - 16px); } }
@@ -469,7 +470,7 @@ body::before, .grid-bg { transform: translateZ(0); will-change: transform; }
         <h2 class="font-display text-lg sm:text-2xl font-bold leading-tight">Catatan Penting Sebelum Membeli</h2>
       </div>
       <ul class="mt-5 space-y-3 text-sm text-stone-600">
-        <li class="flex gap-3"><i data-lucide="circle-alert" class="w-4 h-4 text-rose-600 mt-0.5 shrink-0"></i><span>Pastikan <b>User ID / GrowID / Username, Zone ID / Server</b> sudah <b>benar</b> sebelum menekan tombol beli.</span></li>
+        <li class="flex gap-3"><i data-lucide="circle-alert" class="w-4 h-4 text-rose-600 mt-0.5 shrink-0"></i><span>Pastikan <b>User ID / GrowID dan Zone ID</b> sudah <b>benar</b> sebelum menekan tombol beli.</span></li>
         <li class="flex gap-3"><i data-lucide="ban" class="w-4 h-4 text-rose-600 mt-0.5 shrink-0"></i><span>Salah input ID dan item <b>sudah terkirim</b> ke ID tersebut? <b class="text-rose-600">DANA TIDAK DAPAT DIKEMBALIKAN</b>.</span></li>
         <li class="flex gap-3"><i data-lucide="receipt" class="w-4 h-4 text-amber-700 mt-0.5 shrink-0"></i><span>Bayar pakai <b>QRIS</b>, pesanan <b>diproses otomatis</b> tanpa kirim bukti transfer. Simpan nomor invoice dan pantau statusnya di menu <b>Riwayat</b>. Khusus Higgs Domino: kirim bukti bayar ke WhatsApp admin.</span></li>
       </ul>
@@ -625,16 +626,11 @@ const GAMES = [
   { code:'pubgmobile',      name:'PUBG Mobile',        short:'PUBGM',   cur:'UC',              cat:'Battle Royale', icon:'crosshair',      c:['#eab308','#a16207'] },
   { code:'freefire',        name:'Free Fire',          short:'FF',      cur:'Diamond',         cat:'Battle Royale', icon:'flame',          c:['#f97316','#dc2626'] },
   { code:'freefiremax',     name:'Free Fire MAX',      short:'FF MAX',  cur:'Diamond',         cat:'Battle Royale', icon:'flame-kindling', c:['#ef4444','#7c2d12'] },
-  { code:'callofdutymobile',name:'Call of Duty Mobile',short:'CODM',    cur:'CP',              cat:'FPS',           icon:'target',         c:['#64748b','#0f172a'] },
-  { code:'sausageman',      name:'Sausage Man',        short:'SM',      cur:'Candy',           cat:'Battle Royale', icon:'party-popper',   c:['#f472b6','#f59e0b'] },
   { code:'honorofkings',    name:'Honor of Kings',     short:'HOK',     cur:'Token',           cat:'MOBA',          icon:'crown',          c:['#f59e0b','#7c3aed'] },
   { code:'bloodstrike',     name:'Blood Strike',       short:'BS',      cur:'Gold',            cat:'FPS',           icon:'droplet',        c:['#dc2626','#450a0a'] },
-  { code:'smashlegend',     name:'Smash Legends',      short:'SL',      cur:'Gem',             cat:'Casual',        icon:'hammer',         c:['#8b5cf6','#ec4899'] },
-  { code:'growtopia',       name:'Growtopia',          short:'GT',      cur:'World Lock',      cat:'Casual',        icon:'sprout',         c:['#22c55e','#1d4ed8'] },
-  { code:'deltaforce',      name:'Delta Force',        short:'DF',      cur:'Delta Coin',      cat:'FPS',           icon:'triangle',       c:['#4d7c0f','#1c1917'] },
   { code:'fcmobile',        name:'EA SPORTS FC Mobile',short:'FCM',     cur:'FC Points',       cat:'Sports',        icon:'goal',           c:['#10b981','#111827'] },
   { code:'higgsdomino',     name:'Higgs Domino',       short:'HIGGS',   cur:'Chip',            cat:'Casual',        icon:'gamepad-2',      c:['#dc2626','#f59e0b'] },
-  { code:'stumbleguys',     name:'Stumble Guys',       short:'SG',      cur:'Gems',            cat:'Casual',        icon:'footprints',     c:['#facc15','#2563eb'] },
+  { code:'growtopia',       name:'Growtopia',          short:'GT',      cur:'World Lock',      cat:'Casual',        icon:'sprout',         c:['#22c55e','#1d4ed8'] },
 ];
 /* =====================================================================
    DATA AKUN PER GAME — label, contoh isi & petunjuk kolom ID di form order.
@@ -649,7 +645,8 @@ const ID_FIELD = {
   genshinimpact:{ label: 'UID',     ph: 'UID, mis. 812345678',       hint: 'UID ada di pojok kanan bawah layar game.' },
 };
 const idField = g => ({ label: 'User ID', ph: 'User ID', hint: 'Cek ID di profil akun game kamu.', ...(ID_FIELD[g?.code] || {}) });
-const CATS = ['Semua','MOBA','Battle Royale','FPS','Sports','Casual'];
+// kategori otomatis mengikuti game yang ada di daftar (kategori tanpa game tidak ditampilkan)
+const CATS = ['Semua', ...new Set(GAMES.map(g => g.cat))];
 
 // [jumlah, harga]
 const TIERS = {
@@ -1327,7 +1324,7 @@ function buildInvoiceText(o, pay, zoneLabel) {
 const MY_KEY = 'gogostore_my_invoices';
 const myInvoices = () => { try { return JSON.parse(localStorage.getItem(MY_KEY)) || []; } catch (e) { return []; } };
 function rememberInvoice(inv) { const l = [inv, ...myInvoices().filter(x => x !== inv)].slice(0, 30); try { localStorage.setItem(MY_KEY, JSON.stringify(l)); } catch (e) {} loadHistory(); }
-const H = { rows: [], filter: 'all', sig: '', busy: false };
+const H = { rows: [], filter: 'all', sig: '', busy: false, all: false, limit: 3 };   // limit: jumlah pesanan yang tampil sebelum tombol "Lihat semua"
 const gameByName = n => GAMES.find(g => g.name === n);
 async function loadHistory(force = false) {
   if (H.busy) return; H.busy = true;
@@ -1347,7 +1344,8 @@ function renderHistory() {
   const list = H.rows.filter(o => H.filter === 'all' || o.status === H.filter);
   const box = $('#hList');
   if (!H.rows.length) { box.innerHTML = `<div class="rounded-2xl border border-dashed border-stone-300 p-6 text-center text-sm text-stone-500"><i data-lucide="shopping-bag" class="w-6 h-6 mx-auto text-stone-400 mb-2"></i>Belum ada pembelian di perangkat ini.<br><a href="#games" class="inline-block mt-3 btn-neon rounded-xl px-4 py-2 text-sm font-bold text-white">Mulai Top Up</a></div>`; icons(); return; }
-  box.innerHTML = list.map(o => {
+  const shown = H.all ? list : list.slice(0, H.limit);
+  box.innerHTML = shown.map(o => {
     const g = gameByName(o.game_name) || { c: ['#475569', '#1e293b'], icon: 'gamepad-2', name: o.game_name };
     const btn = (attr, label, icon, cls) => `<button ${attr}="${esc(o.invoice)}" class="flex items-center gap-1.5 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-bold border ${cls}"><i data-lucide="${icon}" class="w-4 h-4"></i>${label}</button>`;
     const pay = btn('data-hpay', 'Bayar Sekarang', 'qr-code', 'btn-neon text-white border-transparent');
@@ -1372,6 +1370,7 @@ function renderHistory() {
       <div class="flex flex-wrap gap-2 mt-3">${acts}</div>
     </div>`;
   }).join('') || '<p class="text-sm text-stone-500 text-center py-6">Tidak ada pesanan untuk filter ini.</p>';
+  if (list.length > H.limit) box.innerHTML += `<button data-hmore class="w-full rounded-xl border border-stone-200 bg-white py-2.5 text-sm font-bold text-stone-700 flex items-center justify-center gap-2"><i data-lucide="${H.all ? 'chevron-up' : 'chevron-down'}" class="w-4 h-4"></i>${H.all ? 'Tampilkan lebih sedikit' : `Lihat semua (${list.length} pesanan)`}</button>`;
   icons();
 }
 async function payAgain(o) {
@@ -1392,8 +1391,9 @@ async function payAgain(o) {
     } });
   if (r.isConfirmed) openWA(adminWa(), text);
 }
-$('#hFilter').addEventListener('click', e => { const b = e.target.closest('[data-hf]'); if (b) { H.filter = b.dataset.hf; renderHistory(); } });
+$('#hFilter').addEventListener('click', e => { const b = e.target.closest('[data-hf]'); if (b) { H.filter = b.dataset.hf; H.all = false; renderHistory(); } });
 $('#hList').addEventListener('click', async e => {
+  if (e.target.closest('[data-hmore]')) { H.all = !H.all; renderHistory(); if (!H.all) $('#riwayat').scrollIntoView({ behavior: 'smooth' }); return; }
   const c = e.target.closest('[data-hcopy]');
   if (c) {
     const inv = c.dataset.hcopy, t = c.querySelector('span');
@@ -1481,34 +1481,72 @@ const txDate = d => { const x = new Date(d), p = n => String(n).padStart(2, '0')
 const txPrice = s => 'Rp ' + String(s || '').replace(/\B(?=(.{3})+$)/g, '.');
 // Item dibeli (mis. "86 Diamond") + singkatan game (mis. MLBB)
 const txItem = r => { const g = gameBy(r.game_code); return `${esc(r.product_name || '—')}${g ? ` <span class="text-[10px] font-bold text-stone-500 bg-stone-100 rounded px-1.5 py-0.5 align-middle">${esc(g.short)}</span>` : ''}`; };
+// Tampil maksimal TXV.max baris. Kalau datanya lebih banyak, baris berganti otomatis:
+// baris berikutnya turun halus dari atas, baris paling bawah memudar lalu hilang (berhenti saat disentuh / diarahkan kursor).
+const TXV = { max: 5, idx: 0, hold: false, every: 3500 };
+const TX_KEY = r => r.created_at + r.invoice_mask + r.status;
 async function loadTx() {
   if (TX.busy) return; TX.busy = true;
   try {
     const rows = await Store.getRecent();
-    const key = r => r.created_at + r.invoice_mask + r.status;
-    const fresh = TX.first ? new Set() : new Set(rows.filter(r => !TX.seen.has(key(r))).map(key));
-    TX.seen = new Set(rows.map(key)); TX.rows = rows; TX.first = false;
-    renderTx(fresh);
+    const fresh = TX.first ? new Set() : new Set(rows.filter(r => !TX.seen.has(TX_KEY(r))).map(TX_KEY));
+    const changed = TX.first || fresh.size || rows.length !== TX.rows.length;
+    TX.seen = new Set(rows.map(TX_KEY)); TX.rows = rows; TX.first = false;
+    if (changed) renderTx(fresh); else renderTxCount();   // data sama: jangan ganggu animasi yang sedang berjalan
   } catch (e) {
     console.warn('Transaksi Terbaru belum aktif — jalankan SQL get_recent_orders di Supabase.', e.message);
     $('#transaksi').classList.add('hidden'); $$('a[href="#transaksi"]').forEach(a => a.classList.add('hidden'));
   } finally { TX.busy = false; }
 }
-function renderTx(fresh = new Set()) {
+function renderTxCount() {
   const c = k => TX.rows.filter(r => r.status === k).length;
   $('#txCount').innerHTML = ['pending', 'process', 'success'].map(k => `<span class="tx-pill ${TXS[k][1]}"><i data-lucide="${TXS[k][2]}" class="w-3.5 h-3.5"></i>${TXS[k][0]} <b>${c(k)}</b></span>`).join('');
-  $('#txList').innerHTML = TX.rows.length ? TX.rows.map((r, i) => {
-    const st = TXS[r.status] || TXS.pending, k = r.created_at + r.invoice_mask + r.status;
-    return `<div class="${fresh.has(k) ? 'tx-new' : ''} ${i % 2 ? 'bg-stone-50/60' : ''} border-b border-stone-100 last:border-0 px-4 py-3 text-sm sm:grid sm:grid-cols-[1.1fr_1.2fr_1.1fr_1.4fr_.8fr] sm:gap-3 sm:items-center">
-      <div class="flex items-center justify-between sm:block"><span class="text-xs sm:text-sm text-stone-500 sm:text-stone-700">${esc(txDate(r.created_at))}</span><span class="sm:hidden"><span class="tx-pill ${st[1]}">${st[0]}</span></span></div>
-      <div class="font-mono text-[13px] text-stone-800 mt-1 sm:mt-0"><span class="sm:hidden font-sans text-stone-400">ID </span>${esc(r.id_mask || '—')}</div>
-      <div class="flex justify-between sm:block mt-1 sm:mt-0 text-[13px]"><span class="font-mono text-stone-600">${esc(r.phone_mask)}</span><b class="sm:hidden text-gold text-right">${txItem(r)}</b></div>
-      <div class="hidden sm:block font-semibold text-gold">${txItem(r)}</div>
-      <div class="hidden sm:block"><span class="tx-pill ${st[1]}">${st[0]}</span></div>
-    </div>`;
-  }).join('') : '<p class="text-sm text-stone-500 text-center py-8">Belum ada transaksi dalam 7 hari terakhir.</p>';
   icons();
 }
+function txRowHTML(r) {
+  const st = TXS[r.status] || TXS.pending;
+
+      return `<div class="tx-row border-b border-stone-100 last:border-0 px-4 py-3 text-sm sm:grid sm:grid-cols-[1.1fr_1.2fr_1.1fr_1.4fr_.8fr] sm:gap-3 sm:items-center">
+
+      <div class="flex items-center justify-between sm:block"><span class="text-xs sm:text-sm text-stone-500 sm:text-stone-700">${esc(txDate(r.created_at))}</span><span class="sm:hidden"><span class="tx-pill ${st[1]}">${st[0]}</span></span></div>
+
+      <div class="font-mono text-[13px] text-stone-800 mt-1 sm:mt-0"><span class="sm:hidden font-sans text-stone-400">ID </span>${esc(r.id_mask || '—')}</div>
+
+      <div class="flex justify-between sm:block mt-1 sm:mt-0 text-[13px]"><span class="font-mono text-stone-600">${esc(r.phone_mask)}</span><b class="sm:hidden text-gold text-right">${txItem(r)}</b></div>
+
+      <div class="hidden sm:block font-semibold text-gold">${txItem(r)}</div>
+
+      <div class="hidden sm:block"><span class="tx-pill ${st[1]}">${st[0]}</span></div>
+
+    </div>`;
+}
+function renderTx(fresh = new Set()) {
+  renderTxCount();
+  const first = TX.rows.slice(0, TXV.max);
+  $('#txList').innerHTML = first.length ? first.map(r => txRowHTML(r).replace('tx-row ', `tx-row ${fresh.has(TX_KEY(r)) ? 'tx-new ' : ''}`)).join('') : '<p class="text-sm text-stone-500 text-center py-8">Belum ada transaksi dalam 7 hari terakhir.</p>';
+  TXV.idx = first.length;
+  icons();
+}
+function txTick() {
+  const list = $('#txList');
+  // yang diputar bergantian hanya pesanan BERHASIL (kalau belum cukup banyak, pakai semua pesanan)
+  const ok = TX.rows.filter(x => x.status === 'success'), pool = ok.length > TXV.max ? ok : TX.rows;
+  if (TXV.hold || !TX.visible || document.hidden || pool.length <= TXV.max || !list || !window.gsap) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const r = pool[TXV.idx % pool.length]; TXV.idx++;
+  const tmp = document.createElement('div'); tmp.innerHTML = txRowHTML(r).trim();
+  const row = tmp.firstElementChild; row.style.overflow = 'hidden';
+  list.prepend(row); icons();
+  gsap.from(row, { height: 0, paddingTop: 0, paddingBottom: 0, opacity: 0, y: -14, duration: .7, ease: 'power2.out', clearProps: 'all' });
+  const rows = list.querySelectorAll('.tx-row');
+  [...rows].slice(TXV.max).forEach(old => {
+    old.style.overflow = 'hidden';
+    gsap.to(old, { opacity: 0, height: 0, paddingTop: 0, paddingBottom: 0, duration: .6, ease: 'power2.in', onComplete: () => old.remove() });
+  });
+}
+setInterval(txTick, TXV.every);
+['mouseenter', 'touchstart'].forEach(ev => $('#txList').addEventListener(ev, () => { TXV.hold = true; clearTimeout(TXV.t); if (ev === 'touchstart') TXV.t = setTimeout(() => TXV.hold = false, 4000); }, { passive: true }));
+$('#txList').addEventListener('mouseleave', () => { TXV.hold = false; });
 new IntersectionObserver(es => es.forEach(en => { TX.visible = en.isIntersecting; if (TX.visible) loadTx(); })).observe($('#transaksi'));
 setInterval(() => { if (TX.visible && !document.hidden) loadTx(); }, 8000);
 
