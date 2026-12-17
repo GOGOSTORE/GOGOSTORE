@@ -469,7 +469,7 @@ body::before, .grid-bg { transform: translateZ(0); will-change: transform; }
         <h2 class="font-display text-lg sm:text-2xl font-bold leading-tight">Catatan Penting Sebelum Membeli</h2>
       </div>
       <ul class="mt-5 space-y-3 text-sm text-stone-600">
-        <li class="flex gap-3"><i data-lucide="circle-alert" class="w-4 h-4 text-rose-600 mt-0.5 shrink-0"></i><span>Pastikan <b>User ID, Zone ID / Server</b> sudah <b>benar</b> sebelum menekan tombol beli.</span></li>
+        <li class="flex gap-3"><i data-lucide="circle-alert" class="w-4 h-4 text-rose-600 mt-0.5 shrink-0"></i><span>Pastikan <b>User ID / GrowID / Username, Zone ID / Server</b> sudah <b>benar</b> sebelum menekan tombol beli.</span></li>
         <li class="flex gap-3"><i data-lucide="ban" class="w-4 h-4 text-rose-600 mt-0.5 shrink-0"></i><span>Salah input ID dan item <b>sudah terkirim</b> ke ID tersebut? <b class="text-rose-600">DANA TIDAK DAPAT DIKEMBALIKAN</b>.</span></li>
         <li class="flex gap-3"><i data-lucide="receipt" class="w-4 h-4 text-amber-700 mt-0.5 shrink-0"></i><span>Bayar pakai <b>QRIS</b>, pesanan <b>diproses otomatis</b> tanpa kirim bukti transfer. Simpan nomor invoice dan pantau statusnya di menu <b>Riwayat</b>. Khusus Higgs Domino: kirim bukti bayar ke WhatsApp admin.</span></li>
       </ul>
@@ -607,7 +607,7 @@ const BANNERS = [
    ===================================================================== */
 const GAME_IMAGES = {
   freefire: 'https://i.ibb.co.com/FkqCCKJB/bb3af648-e5e0-4f17-adaf-ee27d2026d62.jpg', mobilelegend: 'https://i.ibb.co.com/1GgTrPsf/817cab76-3ced-4ca7-ab85-010b526855a9.jpg', pubgmobile: 'https://i.ibb.co.com/5xcNtmt8/image.png', callofdutymobile: 'https://i.ibb.co.com/pjQqCqrZ/4f3e1c4e-2ef0-459a-9c64-73a48e899e85.jpg', sausageman: 'https://i.ibb.co.com/twmYqSSQ/5f4cae40-953f-427d-8bfc-71a73e02c22b.jpg',
-  freefiremax: 'https://i.ibb.co.com/zWF4VdZz/1fd77afc-a03b-4434-91e0-44a7b7490ad4.jpg', honorofkings: 'https://i.ibb.co.com/2YFm2TCz/5b091692-6fe2-4678-b613-df08a68689d2.jpg', growtopia: 'https://imgsharehub.com/i/a1b2c3.webp', racingmaster: 'https://i.ibb.co.com/YBpHhVQX/bbcbcbb5-cfb1-48fe-a3e4-cf404267ef39.jpg', crossfire: 'https://i.ibb.co.com/gb8xWwyL/fecc1f50-f525-4d5a-aaa5-7d5634e0501a.jpg',
+  freefiremax: 'https://i.ibb.co.com/zWF4VdZz/1fd77afc-a03b-4434-91e0-44a7b7490ad4.jpg', honorofkings: 'https://i.ibb.co.com/2YFm2TCz/5b091692-6fe2-4678-b613-df08a68689d2.jpg', growtopia: '', racingmaster: 'https://i.ibb.co.com/YBpHhVQX/bbcbcbb5-cfb1-48fe-a3e4-cf404267ef39.jpg', crossfire: 'https://i.ibb.co.com/gb8xWwyL/fecc1f50-f525-4d5a-aaa5-7d5634e0501a.jpg',
   footballmaster2: 'https://i.ibb.co.com/N2mNGMM5/0e8b89de-c790-4750-8d86-48ace55a6f08.jpg', amongus: 'https://i.ibb.co.com/4gdMH5vD/bbec2898-272a-4f29-b876-8e8b8ed5f1c9.jpg', bloodstrike: 'https://i.ibb.co.com/99ypLGtN/1d131db3-10e7-4c0e-a1c6-7ecb60ee5d62.jpg', heartopia: 'https://i.ibb.co.com/8nKM06G4/e09b8f98-8780-4226-9007-0f2a40d3f537.jpg', stumbleguys: 'https://i.ibb.co.com/p6BDJ2P2/cc9ad68b-550b-4192-b903-81af550eb2aa.jpg',
   smashlegend: 'https://i.ibb.co.com/Kpzcbpd8/3ca8756e-fa87-41a0-b727-d22bebee8a66.jpg', lastwarsurvival: 'https://i.ibb.co.com/1fLZvcTj/9661d5cc-d577-4b51-a916-509222bd5a30.jpg', kingshot: 'https://i.ibb.co.com/wF6pQ27g/7f589396-3a73-4924-9cd3-189c2c58aae7.jpg', dragoncity: 'https://i.ibb.co.com/mr96DVk8/0464821c-725e-4deb-ab15-f1b9e774276a.jpg', fcmobile: 'https://i.ibb.co.com/DgkNYcjN/ed22f2e9-40c8-4a9d-b77c-369800f240fc.jpg',
   deltaforce: 'https://i.ibb.co.com/dwQzjTRF/3b7487e5-d452-4ef0-9b5c-a875da7be346.jpg', zepeto: 'https://i.ibb.co.com/9H8vVZNX/3fa173c4-72c6-4f91-b4eb-ac7e203dc4b6.jpg', genshinimpact: 'https://i.ibb.co.com/SDbN0NRN/f50f6743-fe74-46ce-9e5f-74396fcf7cfe.jpg', arenabreakout: 'https://i.ibb.co.com/prBL1mYR/f222a487-0305-4a7c-bbc1-ba78ac681fd5.jpg', oncehuman: 'https://i.ibb.co.com/4Z3fNC3y/175dd5cb-bd47-40de-8568-05f2808083cb.jpg', wherewindsmeet: 'https://i.ibb.co.com/2TMfkcS/e0e9b46f-c644-4b93-a6d7-785efca4fa2f.jpg', higgsdomino: 'https://i.ibb.co.com/LXKgktqN/image.png'
@@ -649,6 +649,19 @@ const GAMES = [
   { code:'wherewindsmeet',  name:'Where Winds Meet',   short:'WWM',     cur:'Coin',            cat:'RPG',           icon:'wind',           c:['#e2e8f0','#475569'] },
   { code:'higgsdomino',     name:'Higgs Domino',       short:'HIGGS',   cur:'Chip',            cat:'Casual',        icon:'gamepad-2',      c:['#dc2626','#f59e0b'] },
 ];
+/* =====================================================================
+   DATA AKUN PER GAME — label, contoh isi & petunjuk kolom ID di form order.
+   Game yang tidak ada di sini memakai label "User ID".
+   ===================================================================== */
+const ID_FIELD = {
+  growtopia:   { label: 'GrowID',   ph: 'GrowID, mis. ChisatoSouda', hint: 'Isi GrowID (nama akun Growtopia), bukan nama World. Huruf besar/kecil harus sama persis.' },
+  stumbleguys: { label: 'Username', ph: 'Username Stumble Guys',     hint: 'Isi username akun Stumble Guys persis seperti di profil game (huruf besar/kecil harus sama).' },
+  mobilelegend:{ label: 'User ID',  ph: 'User ID, mis. 123456789',   hint: 'Ketuk foto profil di game: User ID dan Zone ID ada di bawah nama, mis. 123456789 (1234).' },
+  freefire:    { label: 'Player ID',ph: 'Player ID, mis. 123456789', hint: 'Ketuk foto profil di game: Player ID ada di bawah nama.' },
+  freefiremax: { label: 'Player ID',ph: 'Player ID, mis. 123456789', hint: 'Ketuk foto profil di game: Player ID ada di bawah nama.' },
+  genshinimpact:{ label: 'UID',     ph: 'UID, mis. 812345678',       hint: 'UID ada di pojok kanan bawah layar game.' },
+};
+const idField = g => ({ label: 'User ID', ph: 'User ID', hint: 'Cek ID di profil akun game kamu.', ...(ID_FIELD[g?.code] || {}) });
 const CATS = ['Semua','MOBA','Battle Royale','FPS','RPG','Strategy','Sports','Casual'];
 
 // [jumlah, harga]
@@ -1069,10 +1082,10 @@ function openOrder(g, flash) {
       <div class="o-step">
         <p class="font-bold flex items-center gap-2"><span class="w-6 h-6 rounded-lg btn-neon grid place-items-center text-xs text-amber-300">1</span>Masukkan Data Akun</p>
         <div class="grid ${g.zone ? (g.zoneOpts ? 'grid-cols-1 min-[400px]:grid-cols-2' : 'grid-cols-[1fr_96px] sm:grid-cols-2') : 'grid-cols-1'} gap-2 mt-3">
-          <input id="oUid" placeholder="User ID" autocomplete="off" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-amber-500" />
+          <input id="oUid" placeholder="${esc(idField(g).ph)}" autocomplete="off" autocapitalize="off" spellcheck="false" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-amber-500" />
           ${zoneField}
         </div>
-        <p class="text-xs text-stone-500 mt-2 flex items-center gap-1.5"><i data-lucide="info" class="w-3.5 h-3.5"></i>Cek ID di profil akun game kamu.</p>
+        <p class="text-xs text-stone-500 mt-2 flex items-center gap-1.5"><i data-lucide="info" class="w-3.5 h-3.5 shrink-0"></i>${esc(idField(g).hint)}</p>
       </div>
       <div class="o-step">
         <p class="font-bold flex items-center gap-2"><span class="w-6 h-6 rounded-lg btn-neon grid place-items-center text-xs text-amber-300">2</span>Pilih Nominal</p>
@@ -1143,7 +1156,7 @@ async function submitOrder() {
   const wa = $('#oWa').value.trim();
   const nama = ($('#oName') ? $('#oName').value : '').replace(/[<>"'`\\]/g, '').replace(/\s+/g, ' ').trim().slice(0, 40);
   const err = msg => Toast.fire({ icon: 'warning', title: msg });
-  if (!/^[0-9A-Za-z._\-]{3,40}$/.test(uid)) return err('User ID belum valid');
+  if (!/^[0-9A-Za-z._\-]{3,40}$/.test(uid)) return err(`${idField(g).label} belum valid`);
   if (g.zone && !zone) return err(`${g.zone} wajib diisi`);
   if (!Order.product) return err('Pilih nominal terlebih dahulu');
   if (!Order.payment) return err('Pilih metode pembayaran');
@@ -1154,7 +1167,7 @@ async function submitOrder() {
   const confirm = await SW.fire({
     title: 'Konfirmasi Pesanan',
     html: `<div class="text-left text-sm space-y-2">
-      ${[['Game', g.name], ['User ID', uid + (zone ? ` (${zoneLabel})` : '')], ['Item', Order.product.name], ['Pembayaran', Order.payment.name], ...(nama ? [['Nama Pengirim', nama]] : []), ['WhatsApp', wa]]
+      ${[['Game', g.name], [idField(g).label, uid + (zone ? ` (${zoneLabel})` : '')], ['Item', Order.product.name], ['Pembayaran', Order.payment.name], ...(nama ? [['Nama Pengirim', nama]] : []), ['WhatsApp', wa]]
         .map(([k, v]) => `<div class="flex justify-between gap-4 border-b border-stone-100 pb-2"><span class="text-stone-500">${k}</span><b class="text-right break-all">${esc(v)}</b></div>`).join('')}
       <div class="flex justify-between pt-1"><span class="text-stone-500">Total</span><b class="text-lg text-amber-700">${rupiah(Order.product.price)}</b></div>
       <div class="mt-3 rounded-xl border border-rose-300 bg-rose-50 p-3 text-xs text-rose-800">⚠️ ${REFUND_NOTE}</div>
@@ -1312,7 +1325,7 @@ function buildInvoiceText(o, pay, zoneLabel) {
     `*${o.invoice}*`,
     '',
     `🎮 ${o.game_name} · ${o.product_name}`,
-    `👤 ID ${o.user_id}${o.zone_id ? ` (${zoneLabel || o.zone_id})` : ''}`,
+    `👤 ${idField(gameBy(o.game_code)).label} ${o.user_id}${o.zone_id ? ` (${zoneLabel || o.zone_id})` : ''}`,
     ...(o.buyer_name ? [`🙍 Pengirim: ${o.buyer_name}`] : []),
     `💰 *${rupiah(o.price)}* · ${bayar}`,
     `📅 ${fmtDate(new Date())}`,
@@ -1732,7 +1745,7 @@ function orderCard(o) {
     </div>
     <div class="grid grid-cols-2 sm:grid-cols-3 gap-x-3 sm:gap-x-4 gap-y-2 mt-3 text-[13px] sm:text-sm">
       <div><p class="text-[11px] text-stone-400">Game</p><p class="font-semibold truncate">${esc(o.game_name)}</p></div>
-      <div><p class="text-[11px] text-stone-400">User ID</p><p class="font-semibold font-mono break-all">${esc(o.user_id)}${o.zone_id ? ` <span class="text-stone-500">(${esc(o.zone_id)})</span>` : ''}</p></div>
+      <div><p class="text-[11px] text-stone-400">${esc(idField(gameBy(o.game_code)).label)}</p><p class="font-semibold font-mono break-all">${esc(o.user_id)}${o.zone_id ? ` <span class="text-stone-500">(${esc(o.zone_id)})</span>` : ''}</p></div>
       <div><p class="text-[11px] text-stone-400">Item</p><p class="font-semibold">${esc(o.product_name)}</p></div>
       <div><p class="text-[11px] text-stone-400">Harga</p><p class="font-semibold text-gold">${rupiah(o.price)}</p></div>
       <div><p class="text-[11px] text-stone-400">Pembayaran</p><p class="font-semibold">${esc(o.payment_method)}</p></div>
