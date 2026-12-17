@@ -794,7 +794,7 @@ const LocalStore = (() => {
   const ago = m => new Date(Date.now() - m * 60000).toISOString();
   const sample = (user_id, game_code, product_name, price, m) => {
     const g = gameBy(game_code);
-    return { id: Math.floor(Math.random() * 1e9), invoice: genInvoice(), game_code, game_name: g.name, user_id, zone_id: game_code === 'mobilelegend' ? '2231' : null,
+    return { id: Math.floor(Math.random() * 1e9), invoice: genInvoice(), game_code, game_name: g ? g.name : game_code, user_id, zone_id: game_code === 'mobilelegend' ? '2231' : null,
       product_name, sku: '', price, payment_method: 'DANA', whatsapp: '6281200000000', status: 'success', sn: 'DEMO', note: null, created_at: ago(m + 3), updated_at: ago(m) };
   };
   const seed = () => ({
@@ -802,7 +802,7 @@ const LocalStore = (() => {
       sample('456641290', 'mobilelegend', '172 Diamond', 40000, 4),
       sample('128839912', 'freefire', '140 Diamond', 19500, 9),
       sample('5123987734', 'pubgmobile', '325 UC', 72000, 15),
-      sample('812773001', 'genshinimpact', '330 Genesis Crystal', 79000, 22),
+      sample('812773001', 'honorofkings', '80 Token', 16000, 22),
       sample('677412305', 'callofdutymobile', '321 CP', 50000, 31)
     ],
     games: {}, payments: DEFAULT_PAYMENTS.map((p, i) => ({ id: i + 1, ...p })),
