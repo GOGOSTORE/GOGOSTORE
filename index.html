@@ -1324,7 +1324,7 @@ function buildInvoiceText(o, pay, zoneLabel) {
 const MY_KEY = 'gogostore_my_invoices';
 const myInvoices = () => { try { return JSON.parse(localStorage.getItem(MY_KEY)) || []; } catch (e) { return []; } };
 function rememberInvoice(inv) { const l = [inv, ...myInvoices().filter(x => x !== inv)].slice(0, 30); try { localStorage.setItem(MY_KEY, JSON.stringify(l)); } catch (e) {} loadHistory(); }
-const H = { rows: [], filter: 'all', sig: '', busy: false, all: false, limit: 3 };   // limit: jumlah pesanan yang tampil sebelum tombol "Lihat semua"
+const H = { rows: [], filter: 'all', sig: '', busy: false, all: false, limit: 1 };   // limit: jumlah pesanan yang tampil sebelum tombol "Lihat semua"
 const gameByName = n => GAMES.find(g => g.name === n);
 async function loadHistory(force = false) {
   if (H.busy) return; H.busy = true;
