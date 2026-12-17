@@ -471,7 +471,7 @@ body::before, .grid-bg { transform: translateZ(0); will-change: transform; }
       <ul class="mt-5 space-y-3 text-sm text-stone-600">
         <li class="flex gap-3"><i data-lucide="circle-alert" class="w-4 h-4 text-rose-600 mt-0.5 shrink-0"></i><span>Pastikan <b>User ID, Zone ID / Server</b> sudah <b>benar</b> sebelum menekan tombol beli.</span></li>
         <li class="flex gap-3"><i data-lucide="ban" class="w-4 h-4 text-rose-600 mt-0.5 shrink-0"></i><span>Salah input ID dan item <b>sudah terkirim</b> ke ID tersebut? <b class="text-rose-600">DANA TIDAK DAPAT DIKEMBALIKAN</b>.</span></li>
-        <li class="flex gap-3"><i data-lucide="receipt" class="w-4 h-4 text-amber-700 mt-0.5 shrink-0"></i><span>Simpan nomor invoice dan kirim bukti bayar ke WhatsApp admin agar pesanan segera diproses.</span></li>
+        <li class="flex gap-3"><i data-lucide="receipt" class="w-4 h-4 text-amber-700 mt-0.5 shrink-0"></i><span>Bayar pakai <b>QRIS</b>, pesanan <b>diproses otomatis</b> tanpa kirim bukti transfer. Simpan nomor invoice dan pantau statusnya di menu <b>Riwayat</b>. Khusus Higgs Domino: kirim bukti bayar ke WhatsApp admin.</span></li>
       </ul>
       <a href="#syarat-ketentuan" class="inline-flex items-center gap-1.5 mt-5 text-sm font-bold text-rose-700 hover:text-rose-800">Baca Syarat &amp; Ketentuan lengkap <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
     </div>
@@ -597,7 +597,7 @@ const CONFIG = {
 const BANNERS = [
   { img: 'banner1.webp', light: true, badge: 'Proses 1–5 Menit', title: 'Top Up Kilat,<br/><span class="text-grad">Harga Bersahabat</span>', subtitle: '26+ game favorit siap kamu isi sekarang juga.', icon: 'gem', bg: 'radial-gradient(circle at 85% 25%,rgba(227,193,111,.45),transparent 45%),linear-gradient(120deg,#ffffff,#fdf8ec 55%,#f6e7c4)', link: '#games' },
   { img: 'banner2.webp', light: true, badge: 'Paling Laris', title: 'Diamond MLBB &amp;<br/><span class="text-gold">Free Fire</span> Termurah', subtitle: 'Push rank tanpa nunggu lama.', icon: 'swords', bg: 'radial-gradient(circle at 85% 40%,rgba(212,175,55,.40),transparent 45%),linear-gradient(120deg,#fffdf7,#fbf1dc 60%,#f1dca9)', link: '#games' },
-  { img: 'banner3.webp', light: true, badge: 'Aman &amp; Terpercaya', title: 'Invoice Langsung<br/><span class="text-cyan2">ke WhatsApp</span>', subtitle: 'Setiap pesanan tercatat dan bisa kamu lacak kapan saja.', icon: 'receipt-text', bg: 'radial-gradient(circle at 85% 30%,rgba(227,193,111,.40),transparent 45%),linear-gradient(120deg,#ffffff,#f9f6ef 55%,#efe4cc)', link: '#riwayat' }
+  { img: 'banner3.webp', light: true, badge: 'Aman &amp; Terpercaya', title: 'Bayar QRIS,<br/><span class="text-cyan2">Proses Otomatis</span>', subtitle: 'Tanpa kirim bukti transfer. Pantau pesanan di menu Riwayat.', icon: 'receipt-text', bg: 'radial-gradient(circle at 85% 30%,rgba(227,193,111,.40),transparent 45%),linear-gradient(120deg,#ffffff,#f9f6ef 55%,#efe4cc)', link: '#riwayat' }
 ];
 
 /* =====================================================================
@@ -1562,7 +1562,7 @@ function legalHTML(kind) {
     <p>Dengan melakukan pembelian di ${n}, kamu dianggap telah membaca dan menyetujui ketentuan berikut.</p>
     <h4>1. Layanan</h4><p>${n} menyediakan layanan top up item/mata uang game (diamond, UC, dan sejenisnya). ${n} bukan bagian dari dan tidak berafiliasi dengan developer game mana pun.</p>
     <h4>2. Pemesanan</h4><ol><li>Pembeli wajib mengisi User ID, Zone ID/Server, dan nomor WhatsApp dengan benar.</li><li>Pesanan tercatat dengan nomor invoice dan dapat dipantau di menu Riwayat.</li><li>Harga yang berlaku adalah harga saat pesanan dibuat. Harga dapat berubah sewaktu-waktu mengikuti harga dari penyedia.</li></ol>
-    <h4>3. Pembayaran</h4><ol><li>Pembayaran dilakukan sesuai nominal dan metode yang dipilih pada invoice.</li><li>Kirim bukti pembayaran beserta nomor invoice ke WhatsApp admin agar pesanan segera diverifikasi.</li><li>Pesanan diproses setelah pembayaran terverifikasi, pada jam operasional CS (${esc(f.days || 'Setiap hari')}${toMin(f.open) !== null && toMin(f.close) !== null && f.open !== f.close ? `, ${esc(f.open)}–${esc(f.close)} WIB` : ', 24 jam'}).</li></ol>
+    <h4>3. Pembayaran</h4><ol><li>Pembayaran dilakukan sesuai nominal dan metode yang dipilih pada invoice.</li><li>Pembayaran QRIS terverifikasi otomatis dan pesanan langsung diproses 24 jam, tanpa perlu mengirim bukti transfer. Status pesanan dapat dipantau di menu Riwayat.</li><li>Untuk game yang diproses manual (mis. Higgs Domino), kirim bukti pembayaran beserta nomor invoice ke WhatsApp admin. Pesanan manual diproses pada jam operasional CS (${esc(f.days || 'Setiap hari')}${toMin(f.open) !== null && toMin(f.close) !== null && f.open !== f.close ? `, ${esc(f.open)}–${esc(f.close)} WIB` : ', 24 jam'}).</li></ol>
     <h4>4. Kesalahan Data</h4><p>${esc(REFUND_NOTE)}</p>
     <h4>5. Pesanan Gagal &amp; Pengembalian Dana</h4><ol><li>Jika pesanan gagal diproses dari sisi ${n} dan item <b>tidak</b> masuk ke akun, dana dikembalikan setelah dikonfirmasi oleh admin.</li><li>Pengembalian dana dilakukan ke rekening/e-wallet atas nama pembeli melalui koordinasi dengan admin.</li><li>Pesanan yang sudah berhasil diproses tidak dapat dibatalkan.</li></ol>
     <h4>6. Penyalahgunaan</h4><p>${n} berhak menolak atau membatalkan pesanan yang terindikasi penipuan, penggunaan dana ilegal, atau pelanggaran aturan game.</p>
@@ -1570,7 +1570,7 @@ function legalHTML(kind) {
     <h4>8. Kontak</h4><p>Pertanyaan dan keluhan: WhatsApp <b>+${wa}</b>.</p></div>`;
   return `<div class="legal-box">
     <p>${n} menghargai privasi kamu. Kebijakan ini menjelaskan data apa yang kami kumpulkan dan bagaimana kami menggunakannya.</p>
-    <h4>1. Data yang Kami Kumpulkan</h4><ul><li>User ID, Zone ID/Server game, dan item yang dibeli.</li><li>Nomor WhatsApp untuk konfirmasi pesanan.</li><li>Metode pembayaran yang dipilih dan bukti pembayaran yang kamu kirim lewat WhatsApp.</li></ul><p>Kami <b>tidak pernah</b> meminta password akun game, email game, atau kode OTP.</p>
+    <h4>1. Data yang Kami Kumpulkan</h4><ul><li>User ID, Zone ID/Server game, dan item yang dibeli.</li><li>Nomor WhatsApp untuk konfirmasi pesanan.</li><li>Metode pembayaran yang dipilih, serta bukti pembayaran yang kamu kirim lewat WhatsApp (khusus pesanan manual).</li></ul><p>Kami <b>tidak pernah</b> meminta password akun game, email game, atau kode OTP.</p>
     <h4>2. Penggunaan Data</h4><ul><li>Memproses dan mengirim pesanan ke akun game kamu.</li><li>Menghubungi kamu terkait status pesanan.</li><li>Menangani keluhan dan pengembalian dana.</li></ul>
     <h4>3. Pihak Ketiga</h4><p>User ID dan Zone ID diteruskan ke penyedia layanan top up hanya untuk memproses pesanan. Data pesanan disimpan di layanan database pihak ketiga yang kami gunakan. Kami tidak menjual data kamu.</p>
     <h4>4. Data yang Ditampilkan Publik</h4><p>Bagian "Transaksi Terbaru" dan ticker menampilkan sebagian User ID, sebagian nomor WhatsApp, dan item yang dibeli dalam bentuk <b>disamarkan</b> (contoh: 45664xxxx).</p>
