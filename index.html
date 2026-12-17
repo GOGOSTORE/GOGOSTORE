@@ -385,6 +385,13 @@ body .hero-slide p.text-stone-600 { color: #44403c !important; }
 body .om-panel .bg-gradient-to-r { background: var(--card2) !important; }
 body .om-panel .text-stone-600 { color: var(--cream3) !important; }
 body [data-close-order] { color: var(--cream) !important; }
+.btn-wa{background:#25D366!important;color:#06280f!important;box-shadow:0 6px 20px -6px rgba(37,211,102,.55)}
+.btn-wa:hover{filter:brightness(1.07)}
+.wa-info{background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.35);color:var(--cream,#F2F0DE)}
+.wa-info i,.wa-info svg{color:#25D366}
+/* QR wajib berlatar putih + pinggiran putih (quiet zone) agar bisa di-scan */
+body #qrisBox, body #fqBox { background: #fff !important; padding: 16px !important; border: 0 !important; border-radius: 14px !important; box-shadow: none !important; }
+body #qrisBox img, body #fqBox img, body #qrisBox canvas, body #fqBox canvas { display: block; margin: 0 auto; }
 </style>
 </head>
 
@@ -539,7 +546,7 @@ body [data-close-order] { color: var(--cream) !important; }
       <ul class="mt-5 space-y-3 text-sm text-stone-600">
         <li class="flex gap-3"><i data-lucide="circle-alert" class="w-4 h-4 text-rose-600 mt-0.5 shrink-0"></i><span>Pastikan <b>User ID / GrowID dan Zone ID</b> sudah <b>benar</b> sebelum menekan tombol beli.</span></li>
         <li class="flex gap-3"><i data-lucide="ban" class="w-4 h-4 text-rose-600 mt-0.5 shrink-0"></i><span>Salah input ID dan item <b>sudah terkirim</b> ke ID tersebut? <b class="text-rose-600">DANA TIDAK DAPAT DIKEMBALIKAN</b>.</span></li>
-        <li class="flex gap-3"><i data-lucide="receipt" class="w-4 h-4 text-amber-700 mt-0.5 shrink-0"></i><span>Bayar pakai <b>QRIS</b>, pesanan <b>diproses otomatis</b> tanpa kirim bukti transfer. Simpan nomor invoice dan pantau statusnya di menu <b>Riwayat</b>. Khusus Higgs Domino: kirim bukti bayar ke WhatsApp admin.</span></li>
+        <li class="flex gap-3"><i data-lucide="receipt" class="w-4 h-4 text-amber-700 mt-0.5 shrink-0"></i><span>Bayar pakai <b>QRIS</b>, pesanan <b>diproses otomatis</b> tanpa kirim bukti transfer. Simpan nomor invoice dan pantau statusnya di menu <b>Riwayat</b>. Khusus Higgs Domino: pesan lewat WhatsApp, admin akan mengirim QRIS pembayaran.</span></li>
       </ul>
       <a href="#syarat-ketentuan" class="inline-flex items-center gap-1.5 mt-5 text-sm font-bold text-rose-700 hover:text-rose-800">Baca Syarat &amp; Ketentuan lengkap <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
     </div>
@@ -653,6 +660,7 @@ const CONFIG = {
   EDGE_FUNCTION: 'digiflazz-topup',
   PRICE_FUNCTION: 'digiflazz-pricelist',
   ADMIN_WA_DEFAULT: '6285377270536', // dipakai jika belum diatur di dashboard
+  DOMINO_WA_DEFAULT: '',              // WA khusus Higgs Domino (kosong = pakai WA admin). Bisa diatur di Dashboard → Pengaturan
   DEMO_PIN: '123456'           // HANYA untuk mode demo (tanpa Supabase)
 };
 /* =====================================================================
@@ -996,6 +1004,9 @@ const Store = DEMO ? LocalStore : SupaStore;
 const App = { gameStatus: {}, payments: [], products: [], settings: { admin_wa: CONFIG.ADMIN_WA_DEFAULT }, cat: 'Semua', q: '' };
 const isActive = code => App.gameStatus[code]?.active !== false;
 const adminWa = () => App.settings.admin_wa || CONFIG.ADMIN_WA_DEFAULT;
+// Nomor WA khusus game manual (Higgs Domino); kalau belum diisi, pakai WA admin biasa
+const dominoWa = () => normWa(App.settings.domino_wa || CONFIG.DOMINO_WA_DEFAULT || '') || adminWa();
+const waFor = gameCode => MANUAL_GAMES.includes(gameCode) ? dominoWa() : adminWa();
 
 async function loadPublic() {
   const [gs, pays, set, prods] = await Promise.allSettled([Store.getGames(), Store.getPayments(), Store.getSettings(), Store.getProducts()]);
@@ -1086,7 +1097,7 @@ $('#gameGrid').addEventListener('click', async e => {
   if (!isActive(g.code)) {
     SWc.fire({ icon: 'warning', title: `${g.name} sedang gangguan`, text: App.gameStatus[g.code]?.note || 'Platform sedang dalam perbaikan. Silakan coba beberapa saat lagi.',
       showCancelButton: true, confirmButtonText: 'Hubungi Admin', cancelButtonText: 'Tutup' })
-      .then(r => r.isConfirmed && contactAdmin(`Halo admin, apakah top up ${g.name} sudah bisa digunakan?`));
+      .then(r => r.isConfirmed && openWA(waFor(g.code), `Halo admin, apakah top up ${g.name} sudah bisa digunakan?`));
     return;
   }
   openOrder(g);
@@ -1151,15 +1162,16 @@ function openOrder(g, flash) {
           </button>`).join('') : '<p class="col-span-full text-sm text-stone-500 rounded-xl border border-dashed border-stone-300 p-4 text-center">Produk untuk game ini belum tersedia. Silakan hubungi admin.</p>'}
         </div>
       </div>
-      <div class="o-step">
+      ${waOrder(Order.game.code) ? '' : `<div class="o-step">
         <p class="font-bold flex items-center gap-2"><span class="w-6 h-6 rounded-lg btn-neon grid place-items-center text-xs text-amber-300">3</span>Pilih Pembayaran</p>
         <div id="oPays" class="grid grid-cols-1 min-[360px]:grid-cols-2 sm:grid-cols-3 gap-2 mt-3">${payOptionsHTML()}</div>
-      </div>
+      </div>`}
       <div class="o-step">
-        <p class="font-bold flex items-center gap-2"><span class="w-6 h-6 rounded-lg btn-neon grid place-items-center text-xs text-amber-300">4</span>Data Pembeli</p>
-        ${!autoPay(Order.game.code) ? `<input id="oName" maxlength="40" autocomplete="name" placeholder="Nama pengirim (sesuai akun e-wallet / bank)" class="mt-3 w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-amber-500" />` : ''}
+        <p class="font-bold flex items-center gap-2"><span class="w-6 h-6 rounded-lg btn-neon grid place-items-center text-xs text-amber-300">${waOrder(Order.game.code) ? 3 : 4}</span>Data Pembeli</p>
+        ${!autoPay(Order.game.code) && !waOrder(Order.game.code) ? `<input id="oName" maxlength="40" autocomplete="name" placeholder="Nama pengirim (sesuai akun e-wallet / bank)" class="mt-3 w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-amber-500" />` : ''}
         <input id="oWa" inputmode="tel" placeholder="Nomor WhatsApp, mis. 08xxxxxxxxxx" class="mt-2 w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-amber-500" />
-        <p class="text-xs text-stone-500 mt-2">${!autoPay(Order.game.code) ? 'Nama pengirim dipakai admin untuk mencocokkan pembayaran. ' : ''}WhatsApp untuk konfirmasi pesanan.</p>
+        <p class="text-xs text-stone-500 mt-2">${waOrder(Order.game.code) ? '' : !autoPay(Order.game.code) ? 'Nama pengirim dipakai admin untuk mencocokkan pembayaran. ' : ''}WhatsApp untuk konfirmasi pesanan.</p>
+        ${waOrder(Order.game.code) ? `<div class="wa-info mt-3 rounded-xl p-3 text-xs flex gap-2.5"><i data-lucide="message-circle" class="w-4 h-4 shrink-0 mt-0.5"></i><span><b>Pembayaran lewat WhatsApp.</b> Setelah tekan <b>Beli Sekarang</b>, tekan <b>Buka WhatsApp</b> dan invoice otomatis terisi di chat admin. Admin akan membalas dengan QRIS pembayaran.</span></div>` : ''}
       </div>
       <div class="o-step rounded-2xl border border-rose-200 bg-rose-50 p-4 text-xs text-rose-800 flex gap-3">
         <i data-lucide="triangle-alert" class="w-5 h-5 text-rose-600 shrink-0"></i>
@@ -1211,7 +1223,8 @@ async function submitOrder() {
   if (!/^[0-9A-Za-z._\-]{3,40}$/.test(uid)) return err(`${idField(g).label} belum valid`);
   if (g.zone && !zone) return err(`${g.zone} wajib diisi`);
   if (!Order.product) return err('Pilih nominal terlebih dahulu');
-  if (!Order.payment) return err('Pilih metode pembayaran');
+  const viaWa = waOrder(g.code);
+  if (!Order.payment && !viaWa) return err('Pilih metode pembayaran');
   if ($('#oName') && nama.length < 2) return err('Isi nama pengirim');
   if (!/^\d{9,15}$/.test(wa.replace(/\D/g, ''))) return err('Nomor WhatsApp belum valid');
 
@@ -1219,7 +1232,7 @@ async function submitOrder() {
   const confirm = await SW.fire({
     title: 'Konfirmasi Pesanan',
     html: `<div class="text-left text-sm space-y-2">
-      ${[['Game', g.name], [idField(g).label, uid + (zone ? ` (${zoneLabel})` : '')], ['Item', Order.product.name], ['Pembayaran', Order.payment.name], ...(nama ? [['Nama Pengirim', nama]] : []), ['WhatsApp', wa]]
+      ${[['Game', g.name], [idField(g).label, uid + (zone ? ` (${zoneLabel})` : '')], ['Item', Order.product.name], ['Pembayaran', viaWa ? WA_PAY : Order.payment.name], ...(nama ? [['Nama Pengirim', nama]] : []), ['WhatsApp', wa]]
         .map(([k, v]) => `<div class="flex justify-between gap-4 border-b border-stone-100 pb-2"><span class="text-stone-500">${k}</span><b class="text-right break-all">${esc(v)}</b></div>`).join('')}
       <div class="flex justify-between pt-1"><span class="text-stone-500">Total</span><b class="text-lg text-amber-700">${rupiah(Order.product.price)}</b></div>
       <div class="mt-3 rounded-xl border border-rose-300 bg-rose-50 p-3 text-xs text-rose-800">⚠️ ${REFUND_NOTE}</div>
@@ -1235,8 +1248,8 @@ async function submitOrder() {
   if (!(await syncGameStatus())) return SWc.fire({ icon: 'error', title: 'Gagal memeriksa status game', text: 'Periksa koneksi internet lalu tekan Beli Sekarang lagi.' });
   if (!isActive(g.code)) { renderGames(false); return SWc.fire({ icon: 'error', title: 'Game sedang gangguan', text: 'Maaf, game ini baru saja dinonaktifkan sementara oleh admin.' }); }
   // cek ulang metode pembayaran (antisipasi baru dinonaktifkan admin)
-  await refreshPayments();
-  if (!Order.payment) return SW.fire({ icon: 'warning', title: 'Metode pembayaran tidak tersedia', text: 'Metode pembayaran yang kamu pilih baru saja dinonaktifkan admin. Silakan pilih metode lain.' });
+  if (!viaWa) await refreshPayments();
+  if (!Order.payment && !viaWa) return SW.fire({ icon: 'warning', title: 'Metode pembayaran tidak tersedia', text: 'Metode pembayaran yang kamu pilih baru saja dinonaktifkan admin. Silakan pilih metode lain.' });
   // flash sale: cek ulang masih aktif & harganya belum diubah admin
   if (Order.product.flash) {
     try { App.settings = { ...App.settings, ...(await Store.getSettings()) }; } catch (e) {}
@@ -1259,7 +1272,7 @@ async function submitOrder() {
   const order = {
     invoice: genInvoice(), game_code: g.code, game_name: g.name, user_id: uid, zone_id: zone || null,
     product_name: Order.product.name, sku: Order.product.sku, price: Order.product.price,
-    payment_method: Order.payment.name, whatsapp: normWa(wa), ...(nama ? { buyer_name: nama } : {})
+    payment_method: viaWa ? WA_PAY : Order.payment.name, whatsapp: normWa(wa), ...(nama ? { buyer_name: nama } : {})
   };
   SW.fire({ title: 'Membuat pesanan…', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
   try { await Store.createOrder(order); }
@@ -1267,6 +1280,7 @@ async function submitOrder() {
 
   rememberInvoice(order.invoice);
   closeOrder();
+  if (viaWa) return sendWaOrder(order, zoneLabel);
   const pay = Order.payment;
   if (pay.type === 'qris' && autoPay(g.code) && await showFintarPay(order.invoice, { item: `${order.product_name} · ${order.game_name}` })) return;
   const invoiceText = buildInvoiceText(order, pay, zoneLabel);
@@ -1311,7 +1325,7 @@ async function submitOrder() {
       }
     }
   });
-  if (r.isConfirmed) openWA(adminWa(), invoiceText);
+  if (r.isConfirmed) openWA(waFor(g.code), invoiceText);
 }
 
 /* =====================================================================
@@ -1370,6 +1384,40 @@ async function showFintarPay(invoice, info = {}) {
   return true;
 }
 
+/* ---------- PESAN VIA WHATSAPP (game manual, mis. Higgs Domino) ----------
+   Pesanan tetap tercatat di dashboard admin, lalu invoice dikirim ke WA admin.
+   Admin membalas dengan QRIS pembayaran secara manual. */
+const WA_PAY = 'QRIS via WhatsApp';
+const waOrder = gameCode => MANUAL_GAMES.includes(gameCode);
+function buildWaOrderText(o, zoneLabel) {
+  return [
+    `🧾 *PESANAN ${brandName().toUpperCase()}*`,
+    `*${o.invoice}*`,
+    '',
+    `🎮 ${o.game_name} · ${o.product_name}`,
+    `👤 ${idField(gameBy(o.game_code) || {}).label} ${o.user_id}${o.zone_id ? ` (${zoneLabel || o.zone_id})` : ''}`,
+    `💰 *${rupiah(o.price)}*`,
+    `📅 ${fmtDate(o.created_at || new Date())}`,
+    '',
+    'Halo admin, saya mau order. Mohon kirimkan QRIS pembayarannya ya kak 🙏'
+  ].join('\n');
+}
+async function sendWaOrder(o, zoneLabel) {
+  const text = buildWaOrderText(o, zoneLabel);
+  const r = await SW.fire({
+    icon: 'success', title: 'Pesanan Dibuat!', allowOutsideClick: false,
+    html: `<div class="text-sm">
+      <p class="text-stone-500">Nomor Invoice</p>
+      <p class="font-mono text-xl font-bold text-amber-600 mt-1">${esc(o.invoice)}</p>
+      <p class="text-2xl font-bold text-amber-700 mt-3">${rupiah(o.price)}</p>
+      <p class="text-xs text-stone-500 mt-3">Tekan <b>Buka WhatsApp</b>, invoice sudah terisi di chat admin. <b>Tekan kirim</b>, lalu tunggu admin membalas dengan QRIS pembayaran.</p>
+    </div>`,
+    showCancelButton: true, confirmButtonText: 'Buka WhatsApp', cancelButtonText: 'Tutup', confirmButtonColor: '#25D366',
+    didOpen: () => Swal.hideLoading()
+  });
+  if (r.isConfirmed) openWA(waFor(o.game_code), text);
+}
+
 function buildInvoiceText(o, pay, zoneLabel) {
   const bayar = pay.type === 'qris' ? pay.name.replace(/\s*\(.*\)\s*$/, '') || 'QRIS' : `${pay.name} ${pay.account_number}`;
   return [
@@ -1423,10 +1471,11 @@ function renderHistory() {
     const note = expired ? 'Pesanan dibatalkan otomatis karena tidak dibayar tepat waktu. Silakan buat pesanan baru.'
       : o.status === 'pending' && o.paid ? '✅ Pembayaran diterima. Pesanan sedang diproses otomatis.'
       : o.status === 'pending' && autoPay(g.code) ? 'Belum dibayar. Tekan Bayar Sekarang untuk menampilkan QRIS.'
+      : o.status === 'pending' && waOrder(g.code) ? 'Menunggu pembayaran. Admin akan mengirim QRIS lewat WhatsApp.'
       : o.status === 'pending' ? 'Kirim bukti bayar ke admin. Pesanan diproses setelah pembayaran diverifikasi.'
       : o.status === 'success' ? `${esc(o.product_name)} sudah dikirim ke ID ${esc(o.masked_id)}.`
       : 'Pesanan gagal. Hubungi admin bila kamu sudah membayar.';
-    const acts = expired ? again + ask : o.status === 'pending' && o.paid ? ask : o.status === 'pending' ? pay + ask : o.status === 'success' ? again + ask : ask + again;
+    const acts = expired ? again + ask : o.status === 'pending' && o.paid ? ask : o.status === 'pending' && waOrder(g.code) ? ask : o.status === 'pending' ? pay + ask : o.status === 'success' ? again + ask : ask + again;
     return `<div class="rounded-2xl border border-stone-200 bg-white p-4">
       <div class="flex items-start gap-3">
         ${gameTile(g, 'w-11 h-11')}
@@ -1459,7 +1508,7 @@ async function payAgain(o) {
       $('#copyAcc')?.addEventListener('click', () => navigator.clipboard?.writeText(pay.account_number).then(() => Toast.fire({ icon: 'success', title: 'Disalin' })));
       if (qr && window.QRCode) new QRCode($('#qrisBox'), { text: qr, width: 220, height: 220, correctLevel: QRCode.CorrectLevel.M });
     } });
-  if (r.isConfirmed) openWA(adminWa(), text);
+  if (r.isConfirmed) openWA(waFor(gameByName(o.game_name)?.code), text);
 }
 $('#hFilter').addEventListener('click', e => { const b = e.target.closest('[data-hf]'); if (b) { H.filter = b.dataset.hf; H.all = false; renderHistory(); } });
 $('#hList').addEventListener('click', async e => {
@@ -1476,7 +1525,7 @@ $('#hList').addEventListener('click', async e => {
   const b = e.target.closest('[data-hpay],[data-hask],[data-hbuy]'); if (!b) return;
   const inv = b.dataset.hpay || b.dataset.hask || b.dataset.hbuy, o = H.rows.find(x => x.invoice === inv); if (!o) return;
   if (b.dataset.hpay) return payAgain(o);
-  if (b.dataset.hask) return contactAdmin(`Halo admin, saya ingin menanyakan pesanan ${o.invoice} (${o.product_name} ${o.game_name}).`);
+  if (b.dataset.hask) return openWA(waFor(gameByName(o.game_name)?.code), `Halo admin, saya ingin menanyakan pesanan ${o.invoice} (${o.product_name} ${o.game_name}).`);
   const g = gameByName(o.game_name); if (!g) return;
   await syncGameStatus(); renderGames(false);
   if (!isActive(g.code)) return SWc.fire({ icon: 'warning', title: `${g.name} sedang gangguan`, text: App.gameStatus[g.code]?.note || 'Silakan coba beberapa saat lagi.' });
@@ -1677,7 +1726,7 @@ function legalHTML(kind) {
     <p>Dengan melakukan pembelian di ${n}, kamu dianggap telah membaca dan menyetujui ketentuan berikut.</p>
     <h4>1. Layanan</h4><p>${n} menyediakan layanan top up item/mata uang game (diamond, UC, dan sejenisnya). ${n} bukan bagian dari dan tidak berafiliasi dengan developer game mana pun.</p>
     <h4>2. Pemesanan</h4><ol><li>Pembeli wajib mengisi User ID, Zone ID/Server, dan nomor WhatsApp dengan benar.</li><li>Pesanan tercatat dengan nomor invoice dan dapat dipantau di menu Riwayat.</li><li>Harga yang berlaku adalah harga saat pesanan dibuat. Harga dapat berubah sewaktu-waktu mengikuti harga dari penyedia.</li></ol>
-    <h4>3. Pembayaran</h4><ol><li>Pembayaran dilakukan sesuai nominal dan metode yang dipilih pada invoice.</li><li>Pembayaran QRIS terverifikasi otomatis dan pesanan langsung diproses 24 jam, tanpa perlu mengirim bukti transfer. Status pesanan dapat dipantau di menu Riwayat.</li><li>Untuk game yang diproses manual (mis. Higgs Domino), kirim bukti pembayaran beserta nomor invoice ke WhatsApp admin. Pesanan manual diproses pada jam operasional CS (${esc(f.days || 'Setiap hari')}${toMin(f.open) !== null && toMin(f.close) !== null && f.open !== f.close ? `, ${esc(f.open)}–${esc(f.close)} WIB` : ', 24 jam'}).</li></ol>
+    <h4>3. Pembayaran</h4><ol><li>Pembayaran dilakukan sesuai nominal dan metode yang dipilih pada invoice.</li><li>Pembayaran QRIS terverifikasi otomatis dan pesanan langsung diproses 24 jam, tanpa perlu mengirim bukti transfer. Status pesanan dapat dipantau di menu Riwayat.</li><li>Untuk game yang diproses manual (mis. Higgs Domino), pesanan dikirim ke WhatsApp admin dan admin membalas dengan QRIS pembayaran. Pesanan manual diproses pada jam operasional CS (${esc(f.days || 'Setiap hari')}${toMin(f.open) !== null && toMin(f.close) !== null && f.open !== f.close ? `, ${esc(f.open)}–${esc(f.close)} WIB` : ', 24 jam'}).</li></ol>
     <h4>4. Kesalahan Data</h4><p>${esc(REFUND_NOTE)}</p>
     <h4>5. Pesanan Gagal &amp; Pengembalian Dana</h4><ol><li>Jika pesanan gagal diproses dari sisi ${n} dan item <b>tidak</b> masuk ke akun, dana dikembalikan setelah dikonfirmasi oleh admin.</li><li>Pengembalian dana dilakukan ke rekening/e-wallet atas nama pembeli melalui koordinasi dengan admin.</li><li>Pesanan yang sudah berhasil diproses tidak dapat dibatalkan.</li></ol>
     <h4>6. Penyalahgunaan</h4><p>${n} berhak menolak atau membatalkan pesanan yang terindikasi penipuan, penggunaan dana ilegal, atau pelanggaran aturan game.</p>
@@ -2177,6 +2226,14 @@ function renderSettingsTab() {
           <button id="setWaSave" class="btn-neon rounded-xl px-4 text-sm font-bold text-white">Simpan</button>
         </div>
       </div>
+      <div class="glass rounded-2xl p-5">
+        <p class="font-bold flex items-center gap-2"><i data-lucide="message-circle" class="w-4 h-4 text-emerald-700"></i>WhatsApp Khusus Higgs Domino</p>
+        <p class="text-xs text-stone-500 mt-1">Tujuan invoice, "Bayar Sekarang" dan "Hubungi Admin" untuk pesanan Higgs Domino. Kosongkan untuk memakai nomor admin di atas.</p>
+        <div class="flex gap-2 mt-3">
+          <input id="setDominoWa" value="${esc(App.settings.domino_wa || '')}" placeholder="628xxxxxxxxxx" class="flex-1 bg-stone-50 border border-stone-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-amber-500" />
+          <button id="setDominoWaSave" class="btn-neon rounded-xl px-4 text-sm font-bold text-white">Simpan</button>
+        </div>
+      </div>
       <div class="glass rounded-2xl p-5 lg:col-span-2">
         <p class="font-bold flex items-center gap-2"><i data-lucide="qr-code" class="w-4 h-4 text-amber-600"></i>String QRIS Statis</p>
         <p class="text-xs text-stone-500 mt-1">Tempel isi QRIS toko (diawali <code>000201</code>). Dipakai membuat QR dinamis dengan nominal otomatis. Metode pembayaran bertipe <b>qris</b> harus aktif.</p>
@@ -2247,6 +2304,11 @@ $('#dashContent').addEventListener('click', async e => {
   if (e.target.closest('#setWaSave')) {
     const v = normWa($('#setWa').value); if (v.length < 10) return Toast.fire({ icon: 'warning', title: 'Nomor tidak valid' });
     try { await Store.setSetting(Admin.pin, 'admin_wa', v); App.settings.admin_wa = v; $('#setWa').value = v; Toast.fire({ icon: 'success', title: 'Nomor admin disimpan' }); } catch (err) { Toast.fire({ icon: 'error', title: err.message }); }
+  }
+  if (e.target.closest('#setDominoWaSave')) {
+    const raw = $('#setDominoWa').value.trim(), v = raw ? normWa(raw) : '';
+    if (raw && v.length < 10) return Toast.fire({ icon: 'warning', title: 'Nomor tidak valid' });
+    try { await Store.setSetting(Admin.pin, 'domino_wa', v); App.settings.domino_wa = v; $('#setDominoWa').value = v; Toast.fire({ icon: 'success', title: v ? 'Nomor WA Domino disimpan' : 'WA Domino memakai nomor admin' }); } catch (err) { Toast.fire({ icon: 'error', title: err.message }); }
   }
   if (e.target.closest('#brSave')) {
     const m = $('#brMain').value.trim(), a = $('#brAccent').value.trim(), l = $('#brLogo').value.trim();
