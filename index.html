@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<meta name="theme-color" content="#ffffff" />
+<meta name="theme-color" content="#081F5C" />
 <link rel="icon" href="/favicon.ico" sizes="any" />
 <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" /> 
@@ -57,14 +57,14 @@
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   body {
     background:
-      radial-gradient(900px 420px at 0% -10%, rgba(240,111,14,.10), transparent 60%),
-      radial-gradient(700px 400px at 100% 0%, rgba(7,119,113,.08), transparent 60%),
-      #faf9f6;
+      radial-gradient(900px 420px at 0% -10%, rgba(59,130,246,.16), transparent 60%),
+      radial-gradient(700px 400px at 100% 0%, rgba(14,165,233,.14), transparent 60%),
+      #eaf2ff;   /* latar biru muda */
     -webkit-tap-highlight-color: transparent;
   }
   .grid-bg {
-    background-image: linear-gradient(rgba(120,100,60,.05) 1px, transparent 1px),
-                      linear-gradient(90deg, rgba(120,100,60,.05) 1px, transparent 1px);
+    background-image: linear-gradient(rgba(37,99,235,.06) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(37,99,235,.06) 1px, transparent 1px);
     background-size: 42px 42px;
     mask-image: radial-gradient(ellipse at top, black 20%, transparent 70%);
   }
@@ -93,12 +93,12 @@
 /* blob gold di belakang bar supaya efek kacanya terlihat */
 #games::before {
   content: ''; position: absolute; left: 6%; top: 110px; width: 280px; height: 110px;
-  background: radial-gradient(circle, rgba(240,111,14,.45), transparent 70%);
+  background: radial-gradient(circle, rgba(59,130,246,.40), transparent 70%);
   filter: blur(34px); z-index: -1; pointer-events: none;
 }
 #games::after {
   content: ''; position: absolute; right: 8%; top: 130px; width: 220px; height: 90px;
-  background: radial-gradient(circle, rgba(7,119,113,.35), transparent 70%);
+  background: radial-gradient(circle, rgba(14,165,233,.35), transparent 70%);
   filter: blur(34px); z-index: -1; pointer-events: none;
 }
 #catBar {
@@ -173,9 +173,9 @@
 body::before {
   content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background:
-    radial-gradient(420px 260px at 8% 22%, rgba(240,111,14,.28), transparent 70%),
-    radial-gradient(380px 240px at 92% 38%, rgba(10,55,47,.24), transparent 70%),
-    radial-gradient(460px 280px at 30% 90%, rgba(255,179,66,.30), transparent 70%);
+    radial-gradient(420px 260px at 8% 22%, rgba(59,130,246,.26), transparent 70%),
+    radial-gradient(380px 240px at 92% 38%, rgba(14,165,233,.24), transparent 70%),
+    radial-gradient(460px 280px at 30% 90%, rgba(99,102,241,.20), transparent 70%);
 }
 
 /* semua elemen .glass (navbar, fitur, search, cek pesanan, dll) */
@@ -317,6 +317,74 @@ body::before, .grid-bg { transform: translateZ(0); will-change: transform; }
 .legal-box { text-align:left; max-height:60vh; overflow-y:auto; font-size:13.5px; line-height:1.65; color:#44403c; padding-right:4px; }
 .legal-box h4 { font-weight:800; color:#1c1917; margin:14px 0 4px; font-size:14px; }
 .legal-box ol, .legal-box ul { padding-left:18px; } .legal-box ol { list-style:decimal; } .legal-box ul { list-style:disc; } .legal-box li { margin:3px 0; }
+
+/* ===== MUSIM NATAL & TAHUN BARU: salju turun (diatur di JS: SNOW) ===== */
+#snowfall { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 35; }
+
+/* =====================================================================
+   TEMA WARNA — latar #081F5C · kartu #1A1A2E · detail kecil #F2F0DE
+   Ubah 3 warna di :root untuk mengganti tema seluruh website.
+   ===================================================================== */
+:root { --bg: #081F5C; --card: #1A1A2E; --card2: #232342; --cream: #F2F0DE; --cream2: rgba(242,240,222,.72); --cream3: rgba(242,240,222,.52); --line: rgba(242,240,222,.12); --gold: #e9c873; }
+html body { background: radial-gradient(900px 420px at 0% -10%, rgba(60,110,230,.35), transparent 60%), radial-gradient(700px 400px at 100% 0%, rgba(80,70,200,.30), transparent 60%), var(--bg) !important; color: var(--cream2); }
+body::before { background: radial-gradient(420px 260px at 8% 22%, rgba(59,130,246,.22), transparent 70%), radial-gradient(380px 240px at 92% 38%, rgba(99,102,241,.20), transparent 70%), radial-gradient(460px 280px at 30% 90%, rgba(14,165,233,.14), transparent 70%) !important; }
+.grid-bg { background-image: linear-gradient(rgba(242,240,222,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(242,240,222,.035) 1px, transparent 1px) !important; }
+#games::before, #games::after { opacity: .35; }
+body h1, body h2, body h3, body .font-display, body .text-stone-900, body .text-stone-800 { color: var(--cream); }
+body .text-stone-700, body .text-stone-600 { color: var(--cream2); }
+body .text-stone-500, body .text-stone-400 { color: var(--cream3); }
+body .text-gold, body .text-cyan2, body .text-amber-700, body .text-amber-600, body .text-amber-800, body .text-amber-500 { color: var(--gold); }
+/* kartu & panel */
+body .glass, body #nav.glass, body #gameGrid .game-card, body .bg-panel, body .bg-panel2, body .bg-white, body .flash-card, body .pop-card, body .flash-wrap, body .om-panel { background: var(--card) !important; border-color: var(--line) !important; box-shadow: 0 10px 30px -18px rgba(0,0,0,.6) !important; }
+body #nav.glass { background: rgba(26,26,46,.92) !important; }
+body #bottomNav { background: rgba(26,26,46,.97) !important; border-top-color: var(--line) !important; }
+body .bg-stone-50, body .bg-stone-50\/80, body .bg-stone-50\/60, body .bg-stone-100, body .bg-ink, body .bg-white\/90, body .bg-white\/95 { background-color: var(--card2) !important; }
+body #adminModal.bg-ink { background: var(--bg) !important; }
+body .border-stone-100, body .border-stone-200, body .border-stone-300, body .border-amber-200, body .border-amber-200\/60, body .border-amber-200\/70, body .border-amber-400, body .border-line { border-color: var(--line) !important; }
+body .bg-amber-50 { background-color: rgba(242,240,222,.08) !important; }
+body .bg-amber-50 > i, body .side-ic { color: var(--cream) !important; }
+/* menu, kategori, filter */
+body .nav-pill, body .cat-chip { background: var(--card) !important; color: var(--cream2) !important; border-color: var(--line) !important; box-shadow: none !important; }
+body .nav-pill:hover, body .cat-chip:hover { color: var(--cream) !important; border-color: rgba(242,240,222,.35) !important; }
+body .nav-pill.active, body .cat-chip.active { background: var(--cream) !important; color: var(--card) !important; border-color: var(--cream) !important; }
+body #catBar { background: rgba(26,26,46,.55) !important; border-color: var(--line) !important; box-shadow: none !important; }
+/* tombol utama: krem dengan tulisan gelap */
+body .btn-neon { background: var(--cream) !important; color: var(--card) !important; box-shadow: 0 8px 20px -10px rgba(0,0,0,.6) !important; }
+body .btn-neon:hover { background: #ffffff !important; }
+body .btn-neon .text-amber-300, body .btn-neon i, body .btn-neon svg { color: var(--card) !important; }
+body .btn-neon.text-white, body .btn-neon .text-white { color: var(--card) !important; }
+/* kolom isian */
+body input, body select, body textarea { color: var(--cream) !important; }
+body input::placeholder, body textarea::placeholder { color: var(--cream3) !important; }
+body #oProducts .pick, body #oPays .pick { background: var(--card2) !important; }
+body .pick.active { background: rgba(242,240,222,.10) !important; border-color: var(--cream) !important; box-shadow: 0 0 0 1px var(--cream) inset !important; }
+/* tabel transaksi */
+#txList .tx-row:nth-child(even) { background: rgba(242,240,222,.03) !important; }
+body .tx-new { animation: none; background: rgba(242,240,222,.10); }
+/* kotak catatan penting */
+body #ketentuan > div { background: var(--card) !important; border-color: rgba(244,63,94,.35) !important; }
+body #ketentuan .bg-rose-100 { background: rgba(244,63,94,.15) !important; }
+body #ketentuan .text-rose-700 { color: #fda4af !important; }
+/* footer */
+body footer { background: var(--card) !important; border-top-color: var(--line) !important; }
+body .soc-btn { background: var(--card2); border-color: var(--line); color: var(--cream); }
+body .foot-link:hover { color: var(--cream); }
+/* popup (SweetAlert) */
+body .swal2-popup { background: var(--card) !important; color: var(--cream2) !important; border-color: var(--line) !important; }
+body .swal2-title { color: var(--cream) !important; }
+body .swal2-input, body .swal2-select, body .swal2-textarea, body .sw-field { background: var(--card2) !important; color: var(--cream) !important; border-color: var(--line) !important; }
+body .sw-label { color: var(--cream3); }
+body .swal2-styled.swal2-confirm { color: var(--card) !important; }
+body .swal2-styled.swal2-cancel { color: var(--cream) !important; }
+body.text-stone-700 { color: var(--cream2) !important; }
+body .om-panel .o-step > p.font-bold, body #oProducts .pick p.font-bold, body #oPays .pick .font-bold { color: var(--cream) !important; }
+/* banner tetap terang dengan tulisan gelap (gambar banner berwarna terang) */
+body .hero-slide h2 { color: #1c1917 !important; }
+body .hero-slide p.text-stone-600 { color: #44403c !important; }
+/* kepala form order */
+body .om-panel .bg-gradient-to-r { background: var(--card2) !important; }
+body .om-panel .text-stone-600 { color: var(--cream3) !important; }
+body [data-close-order] { color: var(--cream) !important; }
 </style>
 </head>
 
@@ -689,7 +757,8 @@ const STATUS = {
   pending: { label:'Pending',  cls:'bg-amber-50 text-amber-700 border-amber-200',     icon:'clock' },
   success: { label:'Berhasil', cls:'bg-emerald-50 text-emerald-700 border-emerald-200', icon:'circle-check' },
   process: { label:'Diproses', cls:'bg-sky-50 text-sky-700 border-sky-200',          icon:'loader' },
-  failed:  { label:'Gagal',    cls:'bg-rose-50 text-rose-600 border-rose-200',         icon:'circle-x' }
+  failed:  { label:'Gagal',    cls:'bg-rose-50 text-rose-600 border-rose-200',         icon:'circle-x' },
+  expired: { label:'Kedaluwarsa', cls:'bg-stone-100 text-stone-600 border-stone-200', icon:'timer-off' }   // gagal & tidak pernah dibayar (khusus tampilan pembeli)
 };
 /* Nama & logo toko — bisa diubah dari Dashboard Admin → Pengaturan */
 const BRAND_DEFAULT = { main: 'KOEL', accent: 'TOPUP', logo: '' };
@@ -778,9 +847,9 @@ const gameTile = (g, size = 'w-12 h-12') => gameImg(g)
    </span>`;
 
 // scrollbarPadding & heightAuto dimatikan: mencegah layar HP 'melebar' sesaat saat popup dibuka/ditutup
-const SW = Swal.mixin({ scrollbarPadding:false, heightAuto:false, background:'#ffffff', color:'#292524', confirmButtonColor:'#1c1917', cancelButtonColor:'#a8a29e', reverseButtons:true, iconColor:'#c9a227' });
+const SW = Swal.mixin({ scrollbarPadding:false, heightAuto:false, background:'#1A1A2E', color:'#F2F0DE', confirmButtonColor:'#F2F0DE', cancelButtonColor:'#3a3a5c', reverseButtons:true, iconColor:'#e9c873' });
 const SWc = SW.mixin({ customClass: { popup: 'sw-compact' } });
-const Toast = Swal.mixin({ scrollbarPadding:false, heightAuto:false, toast:true, position:'top-end', showConfirmButton:false, timer:2600, timerProgressBar:true, background:'#ffffff', color:'#292524' });
+const Toast = Swal.mixin({ scrollbarPadding:false, heightAuto:false, toast:true, position:'top-end', showConfirmButton:false, timer:2600, timerProgressBar:true, background:'#1A1A2E', color:'#F2F0DE' });
 
 /* =====================================================================
    DATA LAYER — Demo (localStorage) & Supabase
@@ -1332,7 +1401,7 @@ async function loadHistory(force = false) {
     const res = await Promise.all(l.map(inv => Store.checkOrder(inv).catch(() => null)));
     const rows = res.filter(Boolean);
     // pesanan pending: cek apakah sudah dibayar lewat QRIS otomatis
-    await Promise.all(rows.filter(o => o.status === 'pending').map(async o => { const c = await Store.checkPayment(o.invoice); o.paid = !!(c && c.paid); }));
+    await Promise.all(rows.filter(o => o.status === 'pending' || o.status === 'failed').map(async o => { const c = await Store.checkPayment(o.invoice); o.paid = !!(c && c.paid); }));
     const sig = JSON.stringify(rows.map(o => [o.invoice, o.status, o.paid]));
     if (force || sig !== H.sig || !H.rows.length) { H.sig = sig; H.rows = rows; renderHistory(); }
   } finally { H.busy = false; }
@@ -1350,17 +1419,19 @@ function renderHistory() {
     const pay = btn('data-hpay', 'Bayar Sekarang', 'qr-code', 'btn-neon text-white border-transparent');
     const ask = btn('data-hask', 'Hubungi Admin', 'message-circle', 'bg-emerald-50 border-emerald-200 text-emerald-700');
     const again = gameBy(g.code) ? btn('data-hbuy', 'Beli Lagi', 'repeat', 'bg-white border-stone-200 text-stone-700') : '';
-    const note = o.status === 'pending' && o.paid ? '✅ Pembayaran diterima. Pesanan sedang diproses otomatis.'
+    const expired = o.status === 'failed' && !o.paid && autoPay(g.code);   // QRIS otomatis tidak dibayar → kedaluwarsa
+    const note = expired ? 'Pesanan dibatalkan otomatis karena tidak dibayar tepat waktu. Silakan buat pesanan baru.'
+      : o.status === 'pending' && o.paid ? '✅ Pembayaran diterima. Pesanan sedang diproses otomatis.'
       : o.status === 'pending' && autoPay(g.code) ? 'Belum dibayar. Tekan Bayar Sekarang untuk menampilkan QRIS.'
       : o.status === 'pending' ? 'Kirim bukti bayar ke admin. Pesanan diproses setelah pembayaran diverifikasi.'
       : o.status === 'success' ? `${esc(o.product_name)} sudah dikirim ke ID ${esc(o.masked_id)}.`
       : 'Pesanan gagal. Hubungi admin bila kamu sudah membayar.';
-    const acts = o.status === 'pending' && o.paid ? ask : o.status === 'pending' ? pay + ask : o.status === 'success' ? again + ask : ask + again;
+    const acts = expired ? again + ask : o.status === 'pending' && o.paid ? ask : o.status === 'pending' ? pay + ask : o.status === 'success' ? again + ask : ask + again;
     return `<div class="rounded-2xl border border-stone-200 bg-white p-4">
       <div class="flex items-start gap-3">
         ${gameTile(g, 'w-11 h-11')}
         <div class="flex-1 min-w-0">
-          <div class="flex items-start justify-between gap-2"><p class="font-bold text-sm sm:text-base text-stone-900 leading-tight">${esc(o.product_name)}<span class="block text-xs font-semibold text-stone-500 mt-0.5">${esc(o.game_name)} · ID ${esc(o.masked_id)}</span></p>${(o.status === 'pending' && o.paid ? statusBadge('process') : statusBadge(o.status))}</div>
+          <div class="flex items-start justify-between gap-2"><p class="font-bold text-sm sm:text-base text-stone-900 leading-tight">${esc(o.product_name)}<span class="block text-xs font-semibold text-stone-500 mt-0.5">${esc(o.game_name)} · ID ${esc(o.masked_id)}</span></p>${(expired ? statusBadge('expired') : o.status === 'pending' && o.paid ? statusBadge('process') : statusBadge(o.status))}</div>
           <p class="text-[11px] sm:text-xs text-stone-500 mt-1.5 flex flex-wrap items-center gap-x-1.5 gap-y-1"><span class="font-mono text-amber-700">${esc(o.invoice)}</span><button data-hcopy="${esc(o.invoice)}" class="inline-flex items-center gap-1 rounded-md border border-amber-200 bg-amber-50 px-2 py-0.5 text-[11px] font-bold text-amber-700"><i data-lucide="copy" class="w-3 h-3"></i><span>Salin</span></button><span>· ${fmtDate(o.created_at)} · ${esc(o.payment_method)}</span></p>
         </div>
       </div>
@@ -2516,6 +2587,37 @@ function initVanta() {
   } catch (e) { console.error('Vanta gagal dimuat', e); }
 }
 
+
+/* =====================================================================
+   EFEK SALJU NATAL & TAHUN BARU
+   on: 'auto' = aktif otomatis 1 Desember – 10 Januari | true = selalu | false = mati
+   ===================================================================== */
+const SNOW = { on: 'auto' };
+const snowSeason = () => { if (SNOW.on !== 'auto') return !!SNOW.on; const d = new Date(), m = d.getMonth() + 1, day = d.getDate(); return m === 12 || (m === 1 && day <= 10); };
+function startSnowfall() {
+  if (!snowSeason() || matchMedia('(prefers-reduced-motion: reduce)').matches || $('#snowfall')) return;
+  const cv = document.createElement('canvas'); cv.id = 'snowfall'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv);
+  const ctx = cv.getContext('2d'), dpr = Math.min(1.5, devicePixelRatio || 1);
+  let W = 0, H = 0, flakes = [], run = true, last = 0;
+  const count = () => innerWidth < 640 ? 32 : 70;     // HP lebih sedikit supaya ringan
+  const make = top => ({ x: Math.random() * W, y: top ? -10 : Math.random() * H, r: .8 + Math.random() * 2.4, v: .25 + Math.random() * .6, a: Math.random() * 6.28, s: .004 + Math.random() * .01, o: .55 + Math.random() * .4 });
+  const size = () => { W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); while (flakes.length < count()) flakes.push(make(false)); flakes.length = count(); };
+  size(); addEventListener('resize', size);
+  const loop = t => {
+    if (!run) return;
+    const dt = Math.min(3, (t - last) / 16.7 || 1); last = t;
+    ctx.clearRect(0, 0, W, H);
+    for (const f of flakes) {
+      f.a += f.s * dt; f.y += f.v * dt; f.x += Math.sin(f.a) * .35 * dt;
+      if (f.y > H + 6 || f.x < -6 || f.x > W + 6) Object.assign(f, make(true));
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fillStyle = `rgba(255,255,255,${f.o})`; ctx.shadowColor = 'rgba(242,240,222,.6)'; ctx.shadowBlur = 4; ctx.fill();
+    }
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+  document.addEventListener('visibilitychange', () => { run = !document.hidden; if (run) { last = 0; requestAnimationFrame(loop); } });
+}
+
 async function init() {
   // nama & logo toko terakhir (disimpan browser) dipakai dulu supaya tidak berkedip saat refresh
   try { const c = JSON.parse(localStorage.getItem('kt_brand') || 'null'); if (c) { Object.assign(App.settings, { brand_main: c.main, brand_accent: c.accent, brand_logo: c.logo }); applyBrand(); } } catch (e) {}
@@ -2559,6 +2661,7 @@ secIds.forEach(id => { const s = document.getElementById(id); s && io.observe(s)
   setInterval(async () => { try { App.gameStatus = await Store.getGames(); renderGames(false); } catch (e) {} try { App.settings = { ...App.settings, ...(await Store.getSettings()) }; renderFlash(); renderFooterInfo(); } catch (e) {} refreshPayments(); }, 60000);
   if (location.hash === '#admin') openAdmin();
   if (LEGAL_HASH[location.hash]) openLegal(LEGAL_HASH[location.hash]);
+  startSnowfall();
 }
 init();
 </script>
