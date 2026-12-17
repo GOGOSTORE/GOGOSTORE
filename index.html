@@ -8,7 +8,7 @@
 <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" /> 
 <title>KOELTOPUP — Top Up Game Murah, Cepat & Aman</title>
-<meta name="description" content="KOELTOPUP: top up diamond Mobile Legends, Free Fire, PUBG Mobile, Genshin Impact dan puluhan game lainnya. Proses cepat, harga bersahabat." />
+<meta name="description" content="KOELTOPUP: top up diamond Mobile Legends, Free Fire, PUBG Mobile, Honor of Kings, Growtopia dan game favorit lainnya. Proses cepat, harga bersahabat." />
 
 <!-- Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -595,7 +595,7 @@ const CONFIG = {
    light : true = gambar terang: teks tetap gelap, tanpa lapisan hitam (efek Vanta tetap terlihat)
    ===================================================================== */
 const BANNERS = [
-  { img: 'banner1.webp', light: true, badge: 'Proses 1–5 Menit', title: 'Top Up Kilat,<br/><span class="text-grad">Harga Bersahabat</span>', subtitle: '26+ game favorit siap kamu isi sekarang juga.', icon: 'gem', bg: 'radial-gradient(circle at 85% 25%,rgba(227,193,111,.45),transparent 45%),linear-gradient(120deg,#ffffff,#fdf8ec 55%,#f6e7c4)', link: '#games' },
+  { img: 'banner1.webp', light: true, badge: 'Proses 1–5 Menit', title: 'Top Up Kilat,<br/><span class="text-grad">Harga Bersahabat</span>', subtitle: 'Game favorit siap kamu isi sekarang juga.', icon: 'gem', bg: 'radial-gradient(circle at 85% 25%,rgba(227,193,111,.45),transparent 45%),linear-gradient(120deg,#ffffff,#fdf8ec 55%,#f6e7c4)', link: '#games' },
   { img: 'banner2.webp', light: true, badge: 'Paling Laris', title: 'Diamond MLBB &amp;<br/><span class="text-gold">Free Fire</span> Termurah', subtitle: 'Push rank tanpa nunggu lama.', icon: 'swords', bg: 'radial-gradient(circle at 85% 40%,rgba(212,175,55,.40),transparent 45%),linear-gradient(120deg,#fffdf7,#fbf1dc 60%,#f1dca9)', link: '#games' },
   { img: 'banner3.webp', light: true, badge: 'Aman &amp; Terpercaya', title: 'Bayar QRIS,<br/><span class="text-cyan2">Proses Otomatis</span>', subtitle: 'Tanpa kirim bukti transfer. Pantau pesanan di menu Riwayat.', icon: 'receipt-text', bg: 'radial-gradient(circle at 85% 30%,rgba(227,193,111,.40),transparent 45%),linear-gradient(120deg,#ffffff,#f9f6ef 55%,#efe4cc)', link: '#riwayat' }
 ];
@@ -621,33 +621,20 @@ const DEMO = !CONFIG.SUPABASE_URL || !CONFIG.SUPABASE_ANON_KEY;
    kode produk di akun Digiflazz kamu. Harga di bawah hanya contoh.
    ===================================================================== */
 const GAMES = [
-  { code:'freefire',        name:'Free Fire',          short:'FF',      cur:'Diamond',         cat:'Battle Royale', icon:'flame',          c:['#f97316','#dc2626'] },
   { code:'mobilelegend',    name:'Mobile Legends',     short:'MLBB',    cur:'Diamond',         cat:'MOBA',          icon:'swords',         c:['#3b82f6','#7c3aed'], zone:'Zone ID', zonePh:'1234' },
   { code:'pubgmobile',      name:'PUBG Mobile',        short:'PUBGM',   cur:'UC',              cat:'Battle Royale', icon:'crosshair',      c:['#eab308','#a16207'] },
+  { code:'freefire',        name:'Free Fire',          short:'FF',      cur:'Diamond',         cat:'Battle Royale', icon:'flame',          c:['#f97316','#dc2626'] },
+  { code:'freefiremax',     name:'Free Fire MAX',      short:'FF MAX',  cur:'Diamond',         cat:'Battle Royale', icon:'flame-kindling', c:['#ef4444','#7c2d12'] },
   { code:'callofdutymobile',name:'Call of Duty Mobile',short:'CODM',    cur:'CP',              cat:'FPS',           icon:'target',         c:['#64748b','#0f172a'] },
   { code:'sausageman',      name:'Sausage Man',        short:'SM',      cur:'Candy',           cat:'Battle Royale', icon:'party-popper',   c:['#f472b6','#f59e0b'] },
-  { code:'freefiremax',     name:'Free Fire MAX',      short:'FF MAX',  cur:'Diamond',         cat:'Battle Royale', icon:'flame-kindling', c:['#ef4444','#7c2d12'] },
   { code:'honorofkings',    name:'Honor of Kings',     short:'HOK',     cur:'Token',           cat:'MOBA',          icon:'crown',          c:['#f59e0b','#7c3aed'] },
-  { code:'growtopia',       name:'Growtopia',          short:'GT',      cur:'World Lock',      cat:'Casual',        icon:'sprout',         c:['#22c55e','#1d4ed8'] },
-  { code:'racingmaster',    name:'Racing Master',      short:'RM',      cur:'Coin',            cat:'Sports',        icon:'car',            c:['#22c55e','#0e7490'] },
-  { code:'crossfire',       name:'CrossFire',          short:'CF',      cur:'ZP',              cat:'FPS',           icon:'locate-fixed',   c:['#b91c1c','#1f2937'] },
-  { code:'footballmaster2', name:'Football Master 2',  short:'FM2',     cur:'Coin',            cat:'Sports',        icon:'trophy',         c:['#16a34a','#065f46'] },
-  { code:'amongus',         name:'Among Us',           short:'AMONG US',cur:'Stars',           cat:'Casual',        icon:'rocket',         c:['#ef4444','#1e3a8a'] },
   { code:'bloodstrike',     name:'Blood Strike',       short:'BS',      cur:'Gold',            cat:'FPS',           icon:'droplet',        c:['#dc2626','#450a0a'] },
-  { code:'heartopia',       name:'Heartopia',          short:'HTP',     cur:'Diamond',         cat:'Casual',        icon:'heart',          c:['#fb7185','#c026d3'] },
-  { code:'stumbleguys',     name:'Stumble Guys',       short:'SG',      cur:'Gems',            cat:'Casual',        icon:'footprints',     c:['#facc15','#2563eb'] },
   { code:'smashlegend',     name:'Smash Legends',      short:'SL',      cur:'Gem',             cat:'Casual',        icon:'hammer',         c:['#8b5cf6','#ec4899'] },
-  { code:'lastwarsurvival', name:'Last War: Survival', short:'LW',      cur:'Diamond',         cat:'Strategy',      icon:'castle',         c:['#84cc16','#365314'] },
-  { code:'kingshot',        name:'Kingshot',           short:'KS',      cur:'Gem',             cat:'Strategy',      icon:'shield-half',    c:['#0ea5e9','#78350f'] },
-  { code:'dragoncity',      name:'Dragon City',        short:'DC',      cur:'Gems',            cat:'Casual',        icon:'egg',            c:['#f97316','#9333ea'] },
-  { code:'fcmobile',        name:'EA SPORTS FC Mobile',short:'FCM',     cur:'FC Points',       cat:'Sports',        icon:'goal',           c:['#10b981','#111827'] },
+  { code:'growtopia',       name:'Growtopia',          short:'GT',      cur:'World Lock',      cat:'Casual',        icon:'sprout',         c:['#22c55e','#1d4ed8'] },
   { code:'deltaforce',      name:'Delta Force',        short:'DF',      cur:'Delta Coin',      cat:'FPS',           icon:'triangle',       c:['#4d7c0f','#1c1917'] },
-  { code:'zepeto',          name:'ZEPETO',             short:'ZEPETO',  cur:'ZEMS',            cat:'Casual',        icon:'smile',          c:['#a78bfa','#22d3ee'] },
-  { code:'genshinimpact',   name:'Genshin Impact',     short:'GI',      cur:'Genesis Crystal', cat:'RPG',           icon:'sparkles',       c:['#38bdf8','#a16207'], zone:'Server', zoneOpts:[['os_asia','Asia'],['os_usa','America'],['os_euro','Europe'],['os_cht','TW / HK / MO']] },
-  { code:'arenabreakout',   name:'Arena Breakout',     short:'AB',      cur:'Bonds',           cat:'FPS',           icon:'backpack',       c:['#a3a3a3','#3f3f46'] },
-  { code:'oncehuman',       name:'Once Human',         short:'OH',      cur:'Crystal',         cat:'RPG',           icon:'biohazard',      c:['#14b8a6','#3f6212'] },
-  { code:'wherewindsmeet',  name:'Where Winds Meet',   short:'WWM',     cur:'Coin',            cat:'RPG',           icon:'wind',           c:['#e2e8f0','#475569'] },
+  { code:'fcmobile',        name:'EA SPORTS FC Mobile',short:'FCM',     cur:'FC Points',       cat:'Sports',        icon:'goal',           c:['#10b981','#111827'] },
   { code:'higgsdomino',     name:'Higgs Domino',       short:'HIGGS',   cur:'Chip',            cat:'Casual',        icon:'gamepad-2',      c:['#dc2626','#f59e0b'] },
+  { code:'stumbleguys',     name:'Stumble Guys',       short:'SG',      cur:'Gems',            cat:'Casual',        icon:'footprints',     c:['#facc15','#2563eb'] },
 ];
 /* =====================================================================
    DATA AKUN PER GAME — label, contoh isi & petunjuk kolom ID di form order.
@@ -662,7 +649,7 @@ const ID_FIELD = {
   genshinimpact:{ label: 'UID',     ph: 'UID, mis. 812345678',       hint: 'UID ada di pojok kanan bawah layar game.' },
 };
 const idField = g => ({ label: 'User ID', ph: 'User ID', hint: 'Cek ID di profil akun game kamu.', ...(ID_FIELD[g?.code] || {}) });
-const CATS = ['Semua','MOBA','Battle Royale','FPS','RPG','Strategy','Sports','Casual'];
+const CATS = ['Semua','MOBA','Battle Royale','FPS','Sports','Casual'];
 
 // [jumlah, harga]
 const TIERS = {
