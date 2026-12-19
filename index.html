@@ -274,7 +274,8 @@ body::before {
 .tx-new { animation: txIn 2.2s ease-out; }
 #txList .tx-row:nth-child(even) { background: rgba(250,250,249,.6); }
 /* ===== FORM ORDER: tinggi mengikuti layar yang benar-benar terlihat (di atas bilah browser HP) ===== */
-.om-panel { max-height: calc(var(--vh, 1vh) * 100 - 16px); }
+.om-panel { max-height: calc(var(--vh, 1vh) * 100 - 16px); will-change: transform; backface-visibility: hidden; }
+#orderModal .om-overlay { will-change: opacity; }
 @supports (height: 100dvh) { .om-panel { max-height: calc(100dvh - 16px); } }
 @media (max-width: 639px) { .om-panel { max-height: calc(100dvh - 56px - env(safe-area-inset-top)); } }
 @media (min-width: 640px) { .om-panel { max-height: min(88dvh, 820px); } }
@@ -1092,8 +1093,18 @@ async function syncGameStatus() {
 $('#gameGrid').addEventListener('click', async e => {
   const b = e.target.closest('[data-game]'); if (!b) return;
   const g = gameBy(b.dataset.game);
-  if (!(await syncGameStatus()) && !App.gameLoaded) return SWc.fire({ icon: 'error', title: 'Gagal memuat status game', text: 'Periksa koneksi internet lalu coba lagi.' });
-  renderGames(false);
+  // status game sudah dimuat saat halaman dibuka → form langsung terbuka tanpa menunggu internet.
+  // Status dicek ulang di belakang layar, dan sekali lagi saat tombol Beli ditekan.
+  if (!App.gameLoaded && !(await syncGameStatus())) return SWc.fire({ icon: 'error', title: 'Gagal memuat status game', text: 'Periksa koneksi internet lalu coba lagi.' });
+  if (isActive(g.code)) {
+    openOrder(g);
+    const before = JSON.stringify(App.gameStatus);
+    syncGameStatus().then(ok => { if (!ok || JSON.stringify(App.gameStatus) === before) return;
+      setTimeout(() => renderGames(false), 600);   // tunggu animasi form selesai
+      if (!isActive(g.code) && Order.game === g && !$('#orderModal').classList.contains('hidden')) { closeOrder(); SWc.fire({ icon: 'warning', title: `${g.name} sedang gangguan`, text: App.gameStatus[g.code]?.note || 'Silakan coba beberapa saat lagi.' }); }
+    });
+    return;
+  }
   if (!isActive(g.code)) {
     SWc.fire({ icon: 'warning', title: `${g.name} sedang gangguan`, text: App.gameStatus[g.code]?.note || 'Platform sedang dalam perbaikan. Silakan coba beberapa saat lagi.',
       showCancelButton: true, confirmButtonText: 'Hubungi Admin', cancelButtonText: 'Tutup' })
@@ -1121,7 +1132,9 @@ function payOptionsHTML() {
 }
 // Ambil ulang metode pembayaran dari server (yang dinonaktifkan admin langsung hilang)
 async function refreshPayments() {
+  const prev = JSON.stringify(App.payments);
   try { App.payments = (await Store.getPayments()) || []; } catch (e) { return; }
+  if (JSON.stringify(App.payments) === prev) return;   // tidak berubah: jangan gambar ulang
   if (Order.payment && !App.payments.some(p => String(p.id) === String(Order.payment.id))) Order.payment = null;
   renderFooterPay();
   if ($('#oPays')) { $('#oPays').innerHTML = payOptionsHTML(); icons(); }
@@ -1186,16 +1199,17 @@ function openOrder(g, flash) {
   const m = $('#orderModal'); m.classList.remove('hidden'); document.body.style.overflow = 'hidden';
   const mobile = innerWidth < 640;
   gsap.fromTo('.om-overlay', { opacity: 0 }, { opacity: 1, duration: .3 });
-  gsap.fromTo('.om-panel', mobile ? { yPercent: 100 } : { opacity: 0, scale: .94, yPercent: -46 }, mobile ? { yPercent: 0, duration: .45, ease: 'power3.out' } : { opacity: 1, scale: 1, yPercent: -50, duration: .4, ease: 'back.out(1.4)' });
-  gsap.from('.o-step', { y: 16, opacity: 0, duration: .4, stagger: .06, delay: .15, ease: 'power2.out' });
-  refreshPayments();
+  gsap.fromTo('.om-panel', mobile ? { yPercent: 100, force3D: true } : { opacity: 0, scale: .94, yPercent: -46 }, mobile ? { yPercent: 0, duration: .38, ease: 'power3.out', force3D: true } : { opacity: 1, scale: 1, yPercent: -50, duration: .4, ease: 'back.out(1.4)' });
+  if (!TOUCH) gsap.from('.o-step', { y: 16, opacity: 0, duration: .4, stagger: .06, delay: .15, ease: 'power2.out' });
+  bgFx(false);
+  setTimeout(refreshPayments, 550);   // jangan ganggu animasi buka form
   if (flash) setTimeout(() => $('[data-prod="0"]')?.click(), 50);
 }
 function closeOrder() {
   const mobile = innerWidth < 640;
   gsap.to('.om-overlay', { opacity: 0, duration: .25 });
   gsap.to('.om-panel', { ...(mobile ? { yPercent: 100 } : { opacity: 0, scale: .95 }), duration: .25, onComplete: () => {
-    $('#orderModal').classList.add('hidden'); document.body.style.overflow = '';
+    $('#orderModal').classList.add('hidden'); document.body.style.overflow = ''; bgFx(true);
     gsap.set('.om-panel', { clearProps: 'all' });
   } });
 }
@@ -2643,12 +2657,16 @@ function initVanta() {
     // hentikan animasi 3D saat banner tidak terlihat / tab disembunyikan → scroll di HP lebih ringan
     let shown = true;
     const pause = () => { if (vantaFx && vantaFx.req) { cancelAnimationFrame(vantaFx.req); vantaFx.req = null; } };
+    window.__vantaPause = pause; window.__vantaPlay = () => { if (shown && !document.hidden) play(); };
     const play = () => { if (vantaFx && !vantaFx.req && vantaFx.animationLoop) vantaFx.req = requestAnimationFrame(vantaFx.animationLoop); };
     new IntersectionObserver(es => { shown = es[0].isIntersecting; shown && !document.hidden ? play() : pause(); }).observe(host);
     document.addEventListener('visibilitychange', () => document.hidden || !shown ? pause() : play());
   } catch (e) { console.error('Vanta gagal dimuat', e); }
 }
 
+
+// matikan efek latar yang berat saat form order terbuka, nyalakan lagi saat ditutup
+function bgFx(on) { try { on ? window.__vantaPlay?.() : window.__vantaPause?.(); window.__snowRun?.(on); } catch (e) {} }
 
 /* =====================================================================
    EFEK SALJU NATAL & TAHUN BARU
@@ -2661,6 +2679,7 @@ function startSnowfall() {
   const cv = document.createElement('canvas'); cv.id = 'snowfall'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv);
   const ctx = cv.getContext('2d'), dpr = Math.min(1.5, devicePixelRatio || 1);
   let W = 0, H = 0, flakes = [], run = true, last = 0;
+  window.__snowRun = on => { run = on && !document.hidden; cv.style.display = on ? '' : 'none'; if (run) { last = 0; requestAnimationFrame(loop); } };
   const count = () => innerWidth < 640 ? 32 : 70;     // HP lebih sedikit supaya ringan
   const make = top => ({ x: Math.random() * W, y: top ? -10 : Math.random() * H, r: .8 + Math.random() * 2.4, v: .25 + Math.random() * .6, a: Math.random() * 6.28, s: .004 + Math.random() * .01, o: .55 + Math.random() * .4 });
   const size = () => { W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); while (flakes.length < count()) flakes.push(make(false)); flakes.length = count(); };
@@ -2672,7 +2691,7 @@ function startSnowfall() {
     for (const f of flakes) {
       f.a += f.s * dt; f.y += f.v * dt; f.x += Math.sin(f.a) * .35 * dt;
       if (f.y > H + 6 || f.x < -6 || f.x > W + 6) Object.assign(f, make(true));
-      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fillStyle = `rgba(255,255,255,${f.o})`; ctx.shadowColor = 'rgba(242,240,222,.6)'; ctx.shadowBlur = 4; ctx.fill();
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fillStyle = `rgba(255,255,255,${f.o})`; if (!TOUCH) { ctx.shadowColor = 'rgba(242,240,222,.6)'; ctx.shadowBlur = 4; } ctx.fill();   // bayangan berat di HP → dimatikan
     }
     requestAnimationFrame(loop);
   };
