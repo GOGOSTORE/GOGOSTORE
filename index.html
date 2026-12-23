@@ -683,6 +683,22 @@ const BANNERS = [
    Bisa pakai link online atau file lokal, contoh: 'img/mlbb.png'
    ===================================================================== */
 const GAME_IMAGES = {
+  /* game tambahan, pulsa & e-wallet */
+  dragonraja: 'https://i.ibb.co.com/zV59Lcym/image.png',
+  farlight84: 'https://i.ibb.co.com/0jyLCKsy/image.png',
+  afkjourney: 'https://i.ibb.co.com/DP4jM8wn/image.png',
+  wildrift: 'https://i.ibb.co.com/YTBVjds0/image.png',
+  pulsa_telkomsel: 'https://i.ibb.co.com/k2fV5VNk/image.png',
+  pulsa_xl: 'https://i.ibb.co.com/NdJYjmW0/image.png',
+  pulsa_axis: 'https://i.ibb.co.com/JFj1svSt/image.png',
+  pulsa_tri: 'https://i.ibb.co.com/mFGGxJp3/image.png',
+  pulsa_indosat: 'https://i.ibb.co.com/CxBk0Cx/image.png',
+  pulsa_byu: 'https://i.ibb.co.com/67YF7LwH/image.png',
+  pulsa_smartfren: 'https://i.ibb.co.com/mVjN9z8H/image.png',
+  ewallet_dana: 'https://i.ibb.co.com/8LpSzhGQ/image.png',
+  ewallet_ovo: 'https://i.ibb.co.com/rfHtjfBz/image.png',
+  ewallet_shopeepay: 'https://i.ibb.co.com/RpB7CtXT/image.png',
+  ewallet_linkaja: 'https://i.ibb.co.com/sdhJB49J/image.png',
   freefire: 'https://i.ibb.co.com/FkqCCKJB/bb3af648-e5e0-4f17-adaf-ee27d2026d62.jpg', mobilelegend: 'https://i.ibb.co.com/1GgTrPsf/817cab76-3ced-4ca7-ab85-010b526855a9.jpg', pubgmobile: 'https://i.ibb.co.com/5xcNtmt8/image.png', callofdutymobile: 'https://i.ibb.co.com/pjQqCqrZ/4f3e1c4e-2ef0-459a-9c64-73a48e899e85.jpg', sausageman: 'https://i.ibb.co.com/twmYqSSQ/5f4cae40-953f-427d-8bfc-71a73e02c22b.jpg',
   freefiremax: 'https://i.ibb.co.com/zWF4VdZz/1fd77afc-a03b-4434-91e0-44a7b7490ad4.jpg', honorofkings: 'https://i.ibb.co.com/2YFm2TCz/5b091692-6fe2-4678-b613-df08a68689d2.jpg', growtopia: '', racingmaster: 'https://i.ibb.co.com/YBpHhVQX/bbcbcbb5-cfb1-48fe-a3e4-cf404267ef39.jpg', crossfire: 'https://i.ibb.co.com/gb8xWwyL/fecc1f50-f525-4d5a-aaa5-7d5634e0501a.jpg',
   footballmaster2: 'https://i.ibb.co.com/N2mNGMM5/0e8b89de-c790-4750-8d86-48ace55a6f08.jpg', amongus: 'https://i.ibb.co.com/4gdMH5vD/bbec2898-272a-4f29-b876-8e8b8ed5f1c9.jpg', bloodstrike: 'https://i.ibb.co.com/99ypLGtN/1d131db3-10e7-4c0e-a1c6-7ecb60ee5d62.jpg', heartopia: 'https://i.ibb.co.com/8nKM06G4/e09b8f98-8780-4226-9007-0f2a40d3f537.jpg', stumbleguys: 'https://i.ibb.co.com/p6BDJ2P2/cc9ad68b-550b-4192-b903-81af550eb2aa.jpg',
@@ -705,7 +721,7 @@ const GAMES = [
   { code:'honorofkings',    name:'Honor of Kings',     short:'HOK',     cur:'Token',           cat:'MOBA',          icon:'crown',          c:['#f59e0b','#7c3aed'] },
   { code:'bloodstrike',     name:'Blood Strike',       short:'BS',      cur:'Gold',            cat:'FPS',           icon:'droplet',        c:['#dc2626','#450a0a'] },
   { code:'fcmobile',        name:'EA SPORTS FC Mobile',short:'FCM',     cur:'FC Points',       cat:'Sports',        icon:'goal',           c:['#10b981','#111827'] },
-  { code:'higgsdomino',     name:'Higgs Domino',       short:'HIGGS',   cur:'Chip',            cat:'Casual',        icon:'gamepad-2',      c:['#dc2626','#f59e0b'] },
+  { code:'higgsdomino',     name:'Higgs Domino',       short:'HIGGS',   cur:'Chip',            cat:'Casual',        icon:'gamepad-2',      c:['#dc2626','#f59e0b'], cari:true },
   { code:'growtopia',       name:'Growtopia',          short:'GT',      cur:'World Lock',      cat:'Casual',        icon:'sprout',         c:['#22c55e','#1d4ed8'] },
   /* ----- GAME TAMBAHAN (auto:true) ----- kartu tampil setelah ada produk aktif hasil Sinkron Harga.
      tahan:true = disembunyikan dulu karena format ID + server di Digiflazz belum dipastikan. */
@@ -1116,7 +1132,7 @@ function renderCats() {
 function renderGames(animate = true) {
   if ($('#catBar').dataset.sig !== cats().join('|')) { if (!cats().includes(App.cat)) App.cat = 'Semua'; renderCats(); }
   const q = App.q.toLowerCase();
-  const list = GAMES.filter(g => isShown(g) && (q || App.cat === 'Semua' || g.cat === App.cat) && (!q || (g.name + ' ' + g.short).toLowerCase().includes(q)));
+  const list = GAMES.filter(g => isShown(g) && (!g.cari || q.length >= 3) && (q || App.cat === 'Semua' || g.cat === App.cat) && (!q || (g.name + ' ' + g.short).toLowerCase().includes(q)));
   $('#gameEmpty').classList.toggle('hidden', list.length > 0);
   $('#gameGrid').innerHTML = list.map(g => {
     const on = isActive(g.code);
