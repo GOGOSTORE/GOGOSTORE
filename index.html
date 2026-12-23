@@ -707,6 +707,21 @@ const GAMES = [
   { code:'fcmobile',        name:'EA SPORTS FC Mobile',short:'FCM',     cur:'FC Points',       cat:'Sports',        icon:'goal',           c:['#10b981','#111827'] },
   { code:'higgsdomino',     name:'Higgs Domino',       short:'HIGGS',   cur:'Chip',            cat:'Casual',        icon:'gamepad-2',      c:['#dc2626','#f59e0b'] },
   { code:'growtopia',       name:'Growtopia',          short:'GT',      cur:'World Lock',      cat:'Casual',        icon:'sprout',         c:['#22c55e','#1d4ed8'] },
+  /* ----- GAME TAMBAHAN (auto:true) ----- kartu tampil setelah ada produk aktif hasil Sinkron Harga.
+     tahan:true = disembunyikan dulu karena format ID + server di Digiflazz belum dipastikan. */
+  { code:'footballmaster2', name:'Football Master 2', short:'FM2',    cur:'Top Up',          cat:'Sports',        icon:'goal',        c:['#22c55e','#14532d'], auto:true },
+  { code:'deltaforce',      name:'Delta Force',       short:'DF',     cur:'Delta Coins',     cat:'FPS',           icon:'crosshair',   c:['#10b981','#0f172a'], auto:true },
+  { code:'crossfire',       name:'CrossFire',         short:'CF',     cur:'Top Up',          cat:'FPS',           icon:'target',      c:['#f97316','#1c1917'], auto:true },
+  { code:'dragoncity',      name:'Dragon City',       short:'DC',     cur:'Gems',            cat:'Casual',        icon:'flame',       c:['#84cc16','#166534'], auto:true },
+  { code:'dragonraja',      name:'Dragon Raja SEA',   short:'DR SEA', cur:'Coupons',         cat:'RPG',           icon:'sword',       c:['#ef4444','#312e81'], auto:true },
+  { code:'farlight84',      name:'Farlight 84',       short:'FL84',   cur:'Diamond',         cat:'Battle Royale', icon:'rocket',      c:['#f59e0b','#7c2d12'], auto:true },
+  { code:'afkjourney',      name:'AFK Journey',       short:'AFKJ',   cur:'Dragon Crystals', cat:'RPG',           icon:'wand-sparkles', c:['#a78bfa','#4c1d95'], auto:true },
+  { code:'smashlegend',     name:'Smash Legends',     short:'SL',     cur:'Gems',            cat:'Casual',        icon:'hammer',      c:['#ec4899','#7c3aed'], auto:true },
+  { code:'wildrift',        name:'LoL: Wild Rift',    short:'WR',     cur:'Wild Cores',      cat:'MOBA',          icon:'swords',      c:['#0ea5e9','#1e1b4b'], auto:true },
+  { code:'racingmaster',    name:'Racing Master',     short:'RM',     cur:'Top Up',          cat:'Racing',        icon:'car',         c:['#ef4444','#1e293b'], auto:true, tahan:true },
+  { code:'heartopia',       name:'Heartopia',         short:'HEART',  cur:'Heart Diamond',   cat:'Casual',        icon:'heart',       c:['#f472b6','#9d174d'], auto:true, tahan:true },
+  { code:'knivesout',       name:'Knives Out',        short:'KO',     cur:'Top Up',          cat:'Battle Royale', icon:'crosshair',   c:['#64748b','#0f172a'], auto:true, tahan:true },
+  { code:'oncehuman',       name:'Once Human',        short:'OH',     cur:'Crystgin',        cat:'RPG',           icon:'orbit',       c:['#14b8a6','#134e4a'], auto:true, tahan:true },
   /* ----- PULSA & E-WALLET (ppob:true) -----
      Kartu baru tampil ke pembeli setelah ada produk aktif dengan kode ini di tabel products (hasil Sinkron Harga).
      op = operator, dipakai mencocokkan awalan nomor HP. */
@@ -740,8 +755,8 @@ const opMismatch = (g, hp) => {
   if (!g.op || hp.length < 4 || OP_PREFIX[g.op].includes(hp.slice(0, 4))) return null;
   return GAMES.find(x => x.op && OP_PREFIX[x.op].includes(hp.slice(0, 4))) || null;
 };
-// pulsa & e-wallet disembunyikan selama belum punya produk aktif
-const isShown = g => !g.ppob || App.products.some(p => p.game_code === g.code);
+// pulsa, e-wallet & game tambahan disembunyikan selama belum punya produk aktif
+const isShown = g => !g.tahan && (!(g.ppob || g.auto) || App.products.some(p => p.game_code === g.code));
 /* =====================================================================
    DATA AKUN PER GAME — label, contoh isi & petunjuk kolom ID di form order.
    Game yang tidak ada di sini memakai label "User ID".
@@ -752,6 +767,9 @@ const ID_FIELD = {
   mobilelegend:{ label: 'User ID',  ph: 'User ID, mis. 123456789',   hint: 'Ketuk foto profil di game: User ID dan Zone ID ada di bawah nama, mis. 123456789 (1234).' },
   freefire:    { label: 'Player ID',ph: 'Player ID, mis. 123456789', hint: 'Ketuk foto profil di game: Player ID ada di bawah nama.' },
   freefiremax: { label: 'Player ID',ph: 'Player ID, mis. 123456789', hint: 'Ketuk foto profil di game: Player ID ada di bawah nama.' },
+  wildrift:    { label: 'Riot ID',  ph: 'Riot ID, mis. NamaKamu#1234', hint: 'Buka profil di game dan salin Riot ID lengkap dengan tanda # dan kode di belakangnya.' },
+  farlight84:  { label: 'User ID',  ph: 'User ID, mis. 12345678',    hint: 'Ketuk avatar di kiri atas. Isi angkanya saja, tanpa nama dan tanda #.' },
+  dragonraja:  { label: 'User ID',  ph: 'User ID Dragon Raja SEA',   hint: 'Ketuk avatar di kiri atas, User ID akan tampil. Khusus server SEA.' },
   genshinimpact:{ label: 'UID',     ph: 'UID, mis. 812345678',       hint: 'UID ada di pojok kanan bawah layar game.' },
 };
 const idField = g => g?.ppob ? {
@@ -783,7 +801,7 @@ const productsOf = g => {
     ({ amount, price, label, name: `${label || amount} ${g.cur}`, sku: `${g.code}${amount}`, live: false }));
 
   if (MANUAL_GAMES.includes(g.code)) return manual();
-  if (g.ppob && !App.products.length) return [];   // pulsa & e-wallet tidak pernah memakai harga contoh
+  if ((g.ppob || g.auto) && !App.products.length) return [];   // pulsa, e-wallet & game tambahan tidak pernah memakai harga contoh
 
   if (App.products.length) return App.products.filter(p => p.game_code === g.code)
     .map(p => ({ name: p.name, price: p.sell_price, sku: p.sku, live: true }));
@@ -1280,12 +1298,13 @@ $('#orderModal').addEventListener('click', e => {
 
 async function submitOrder() {
   const g = Order.game;
-  const uid = g.ppob ? normHp($('#oUid').value) : $('#oUid').value.trim();
+  const isi = $('#oUid').value.trim();
+  const uid = g.ppob ? normHp(isi) : g.code === 'farlight84' ? isi.split('#').pop().trim() : isi;   // Farlight: nama#123 → 123
   const zone = $('#oZone') ? $('#oZone').value.trim() : '';
   const wa = $('#oWa').value.trim();
   const nama = ($('#oName') ? $('#oName').value : '').replace(/[<>"'`\\]/g, '').replace(/\s+/g, ' ').trim().slice(0, 40);
   const err = msg => Toast.fire({ icon: 'warning', title: msg });
-  if (!/^[0-9A-Za-z._\-]{3,40}$/.test(uid)) return err(`${idField(g).label} belum valid`);
+  if (!(g.code === 'wildrift' ? /^[^#<>"'`\\]{2,20}#[0-9A-Za-z]{2,6}$/ : /^[0-9A-Za-z._\-]{3,40}$/).test(uid)) return err(`${idField(g).label} belum valid`);
   if (g.ppob && !/^08\d{8,11}$/.test(uid)) return err('Nomor HP belum valid');
   const salahOp = g.ppob && opMismatch(g, uid);
   if (salahOp) return err(`Nomor ini milik ${salahOp.name.replace('Pulsa ', '')}, bukan ${g.name.replace('Pulsa ', '')}`);
