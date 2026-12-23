@@ -8,7 +8,7 @@
 <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" /> 
 <title>KOELTOPUP — Top Up Game Murah, Cepat & Aman</title>
-<meta name="description" content="KOELTOPUP: top up diamond Mobile Legends, Free Fire, PUBG Mobile, Honor of Kings, Growtopia dan game favorit lainnya. Proses cepat, harga bersahabat." />
+<meta name="description" content="KOELTOPUP: top up diamond Mobile Legends, Free Fire, PUBG Mobile, Honor of Kings, pulsa, e-wallet, dan game favorit lainnya. Proses cepat, harga bersahabat." />
 
 <!-- Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -545,7 +545,7 @@ body #qrisBox img, body #fqBox img, body #qrisBox canvas, body #fqBox canvas { d
         <h2 class="font-display text-lg sm:text-2xl font-bold leading-tight">Catatan Penting Sebelum Membeli</h2>
       </div>
       <ul class="mt-5 space-y-3 text-sm text-stone-600">
-        <li class="flex gap-3"><i data-lucide="circle-alert" class="w-4 h-4 text-rose-600 mt-0.5 shrink-0"></i><span>Pastikan <b>User ID / GrowID, Zone ID, atau nomor HP</b> sudah <b>benar</b> sebelum menekan tombol beli.</span></li>
+        <li class="flex gap-3"><i data-lucide="circle-alert" class="w-4 h-4 text-rose-600 mt-0.5 shrink-0"></i><span>Pastikan <b>User ID, Zone ID, atau nomor HP</b> sudah <b>benar</b> sebelum menekan tombol beli.</span></li>
         <li class="flex gap-3"><i data-lucide="ban" class="w-4 h-4 text-rose-600 mt-0.5 shrink-0"></i><span>Salah input ID atau nomor HP dan item <b>sudah terkirim</b>? <b class="text-rose-600">DANA TIDAK DAPAT DIKEMBALIKAN</b>.</span></li>
         <li class="flex gap-3"><i data-lucide="receipt" class="w-4 h-4 text-amber-700 mt-0.5 shrink-0"></i><span>Bayar pakai <b>QRIS</b>, pesanan <b>diproses otomatis</b> tanpa kirim bukti transfer. Simpan nomor invoice dan pantau statusnya di menu <b>Riwayat</b>. Khusus Higgs Domino: pesan lewat WhatsApp, admin akan mengirim QRIS pembayaran.</span></li>
       </ul>
@@ -724,7 +724,7 @@ const GAMES = [
   { code:'bloodstrike',     name:'Blood Strike',       short:'BS',      cur:'Gold',            cat:'FPS',           icon:'droplet',        c:['#dc2626','#450a0a'] },
   { code:'fcmobile',        name:'EA SPORTS FC Mobile',short:'FCM',     cur:'FC Points',       cat:'Sports',        icon:'goal',           c:['#10b981','#111827'] },
   { code:'higgsdomino',     name:'Higgs Domino',       short:'HIGGS',   cur:'Chip',            cat:'Casual',        icon:'gamepad-2',      c:['#dc2626','#f59e0b'], cari:true },
-  { code:'growtopia',       name:'Growtopia',          short:'GT',      cur:'World Lock',      cat:'Casual',        icon:'sprout',         c:['#22c55e','#1d4ed8'] },
+  { code:'growtopia',       name:'Growtopia',          short:'GT',      cur:'World Lock',      cat:'Casual',        icon:'sprout',         c:['#22c55e','#1d4ed8'], tahan:true },   // disembunyikan; hapus tahan:true untuk menampilkan lagi
   /* ----- GAME TAMBAHAN (auto:true) ----- kartu tampil setelah ada produk aktif hasil Sinkron Harga.
      tahan:true = disembunyikan dulu karena format ID + server di Digiflazz belum dipastikan. */
   { code:'footballmaster2', name:'Football Master 2', short:'FM2',    cur:'Top Up',          cat:'Sports',        icon:'goal',        c:['#22c55e','#14532d'], auto:true },
