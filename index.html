@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<meta name="theme-color" content="#081F5C" />
+<meta name="theme-color" content="#0D1F32" />
 <link rel="icon" href="/favicon.ico" sizes="any" />
 <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" /> 
@@ -41,9 +41,6 @@
 <!-- GSAP -->
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<!-- Vanta.js -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.waves.min.js"></script>
 <!-- Lucide -->
 <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 <!-- SweetAlert2 -->
@@ -375,7 +372,7 @@ body .swal2-popup { background: var(--card) !important; color: var(--cream2) !im
 body .swal2-title { color: var(--cream) !important; }
 body .swal2-input, body .swal2-select, body .swal2-textarea, body .sw-field { background: var(--card2) !important; color: var(--cream) !important; border-color: var(--line) !important; }
 body .sw-label { color: var(--cream3); }
-body .swal2-styled.swal2-confirm { color: var(--card) !important; }
+body .swal2-styled.swal2-confirm { color: #10202F !important; }
 body .swal2-styled.swal2-cancel { color: var(--cream) !important; }
 body.text-stone-700 { color: var(--cream2) !important; }
 body .om-panel .o-step > p.font-bold, body #oProducts .pick p.font-bold, body #oPays .pick .font-bold { color: var(--cream) !important; }
@@ -393,6 +390,80 @@ body [data-close-order] { color: var(--cream) !important; }
 /* QR wajib berlatar putih + pinggiran putih (quiet zone) agar bisa di-scan */
 body #qrisBox, body #fqBox { background: #fff !important; padding: 16px !important; border: 0 !important; border-radius: 14px !important; box-shadow: none !important; }
 body #qrisBox img, body #fqBox img, body #qrisBox canvas, body #fqBox canvas { display: block; margin: 0 auto; }
+
+/* =====================================================================
+   TEMA MUSIM DINGIN (Des 2026) — warna datar, tanpa cahaya/gradasi.
+   Kuning HANYA untuk tombol beli & harga. Ganti warna cukup di :root ini.
+   ===================================================================== */
+:root { --bg:#12273D; --card:#1C3854; --card2:#274666; --cream:#FFFFFF; --cream2:#E1EBF4; --cream3:#C0D0DF; --line:#355876; --gold:#FFC83D; --es:#A9D8F2; --gelap:#10202F;
+  --hero1:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 600' preserveAspectRatio='xMaxYMax slice'%3E%3Crect width='1600' height='600' fill='%231E639B'/%3E%3Ccircle cx='1390' cy='130' r='58' fill='%23F6E7BE'/%3E%3Cpath d='M620 600L930 330l120 95 170-190 190 210 90-80 100 110v125z' fill='%232F7AB3'/%3E%3Cpath d='M1220 235l58 64-34 22-26-18-30 20-20-30z' fill='%23EAF3F9'/%3E%3Cpath d='M820 420l20 46h-9l19 36h-9l19 38h-80l19 -38h-9l19 -36h-9z' fill='%2312324F'/%3E%3Cpath d='M890 383l27 63h-12l26 50h-12l26 53h-110l26 -53h-12l26 -50h-12z' fill='%2312324F'/%3E%3Cpath d='M1520 350l32 72h-14l30 57h-14l30 61h-126l30 -61h-14l30 -57h-14z' fill='%2312324F'/%3E%3Cpath d='M1440 415l22 49h-9l20 39h-9l20 42h-87l20 -42h-9l20 -39h-9z' fill='%2312324F'/%3E%3Cpath d='M0 560C300 520 560 575 860 535s460-10 740-20v85H0z' fill='%23EAF3F9'/%3E%3Cg%3E%3Crect x='1120' y='430' width='210' height='115' fill='%238A4B2F'/%3E%3Cpath d='M1095 440l130-95 130 95z' fill='%23EAF3F9'/%3E%3Cpath d='M1118 440l107-78 107 78z' fill='%236E3A24'/%3E%3Cpath d='M1095 440l130-95 130 95-14 8-116-84-116 84z' fill='%23fff'/%3E%3Crect x='1150' y='465' width='48' height='40' fill='%23FFC83D'/%3E%3Cpath d='M1174 465v40M1150 485h48' stroke='%236E3A24' stroke-width='5'/%3E%3Crect x='1245' y='462' width='50' height='83' fill='%235A2E1C'/%3E%3Ccircle cx='1285' cy='506' r='4' fill='%23FFC83D'/%3E%3Crect x='1275' y='345' width='28' height='50' fill='%236E3A24'/%3E%3Crect x='1271' y='338' width='36' height='12' fill='%23fff'/%3E%3C/g%3E%3Cpath d='M700 600c260-50 620-30 900-45v45z' fill='%23CFE1EE'/%3E%3C/svg%3E") right bottom/cover no-repeat;
+  --hero2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 600' preserveAspectRatio='xMaxYMax slice'%3E%3Crect width='1600' height='600' fill='%23234A7D'/%3E%3Ccircle cx='1390' cy='130' r='58' fill='%23F6E7BE'/%3E%3Cpath d='M620 600L930 330l120 95 170-190 190 210 90-80 100 110v125z' fill='%2337639B'/%3E%3Cpath d='M1220 235l58 64-34 22-26-18-30 20-20-30z' fill='%23EAF3F9'/%3E%3Cpath d='M820 420l20 46h-9l19 36h-9l19 38h-80l19 -38h-9l19 -36h-9z' fill='%2312324F'/%3E%3Cpath d='M890 383l27 63h-12l26 50h-12l26 53h-110l26 -53h-12l26 -50h-12z' fill='%2312324F'/%3E%3Cpath d='M1520 350l32 72h-14l30 57h-14l30 61h-126l30 -61h-14l30 -57h-14z' fill='%2312324F'/%3E%3Cpath d='M1440 415l22 49h-9l20 39h-9l20 42h-87l20 -42h-9l20 -39h-9z' fill='%2312324F'/%3E%3Cpath d='M0 560C300 520 560 575 860 535s460-10 740-20v85H0z' fill='%23EAF3F9'/%3E%3Cg%3E%3Cpath d='M1130 400l55-65h150l55 65-130 150z' fill='%235DB5E6'/%3E%3Cpath d='M1130 400h260l-130 150z' fill='%233D97CC'/%3E%3Cpath d='M1205 400h110l-55 150z' fill='%238FD0F2'/%3E%3Cpath d='M1185 335l20 65h-75zM1335 335l-20 65h75z' fill='%23A9DDF7'/%3E%3Cpath d='M1185 335h150l-20 65h-110z' fill='%23D3EFFC'/%3E%3Cpath d='M1420 520l22-26h56l22 26-50 56z' fill='%23FFC83D'/%3E%3Cpath d='M1420 520h100l-50 56z' fill='%23E5A81C'/%3E%3Cpath d='M1060 525l18-22h46l18 22-41 46z' fill='%23FFC83D'/%3E%3Cpath d='M1060 525h82l-41 46z' fill='%23E5A81C'/%3E%3C/g%3E%3Cpath d='M700 600c260-50 620-30 900-45v45z' fill='%23CFE1EE'/%3E%3C/svg%3E") right bottom/cover no-repeat;
+  --hero3:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 600' preserveAspectRatio='xMaxYMax slice'%3E%3Crect width='1600' height='600' fill='%231B6B7E'/%3E%3Ccircle cx='1390' cy='130' r='58' fill='%23F6E7BE'/%3E%3Cpath d='M620 600L930 330l120 95 170-190 190 210 90-80 100 110v125z' fill='%232C8596'/%3E%3Cpath d='M1220 235l58 64-34 22-26-18-30 20-20-30z' fill='%23EAF3F9'/%3E%3Cpath d='M820 420l20 46h-9l19 36h-9l19 38h-80l19 -38h-9l19 -36h-9z' fill='%2312324F'/%3E%3Cpath d='M890 383l27 63h-12l26 50h-12l26 53h-110l26 -53h-12l26 -50h-12z' fill='%2312324F'/%3E%3Cpath d='M1520 350l32 72h-14l30 57h-14l30 61h-126l30 -61h-14l30 -57h-14z' fill='%2312324F'/%3E%3Cpath d='M1440 415l22 49h-9l20 39h-9l20 42h-87l20 -42h-9l20 -39h-9z' fill='%2312324F'/%3E%3Cpath d='M0 560C300 520 560 575 860 535s460-10 740-20v85H0z' fill='%23EAF3F9'/%3E%3Cg transform='rotate(6 1268 420)'%3E%3Crect x='1168' y='250' width='200' height='330' rx='22' fill='%230D2338'/%3E%3Crect x='1180' y='264' width='176' height='316' rx='12' fill='%23fff'/%3E%3Crect x='1205' y='284' width='74' height='16' rx='3' fill='%231E639B'/%3E%3Cg fill='%230D2338'%3E%3Crect x='1205' y='372' width='14' height='14'/%3E%3Crect x='1205' y='386' width='14' height='14'/%3E%3Crect x='1205' y='400' width='14' height='14'/%3E%3Crect x='1219' y='372' width='14' height='14'/%3E%3Crect x='1219' y='386' width='14' height='14'/%3E%3Crect x='1219' y='400' width='14' height='14'/%3E%3Crect x='1247' y='358' width='14' height='14'/%3E%3Crect x='1247' y='372' width='14' height='14'/%3E%3Crect x='1247' y='386' width='14' height='14'/%3E%3Crect x='1247' y='442' width='14' height='14'/%3E%3Crect x='1261' y='400' width='14' height='14'/%3E%3Crect x='1261' y='428' width='14' height='14'/%3E%3Crect x='1261' y='442' width='14' height='14'/%3E%3Crect x='1275' y='330' width='14' height='14'/%3E%3Crect x='1275' y='358' width='14' height='14'/%3E%3Crect x='1275' y='372' width='14' height='14'/%3E%3Crect x='1275' y='400' width='14' height='14'/%3E%3Crect x='1275' y='428' width='14' height='14'/%3E%3Crect x='1275' y='442' width='14' height='14'/%3E%3Crect x='1289' y='372' width='14' height='14'/%3E%3Crect x='1289' y='400' width='14' height='14'/%3E%3Crect x='1289' y='414' width='14' height='14'/%3E%3Crect x='1289' y='442' width='14' height='14'/%3E%3Crect x='1303' y='372' width='14' height='14'/%3E%3Crect x='1303' y='386' width='14' height='14'/%3E%3Crect x='1303' y='428' width='14' height='14'/%3E%3Crect x='1303' y='442' width='14' height='14'/%3E%3Crect x='1317' y='442' width='14' height='14'/%3E%3Cpath d='M1205 330h42v42h-42zM1213 338v26h26v-26z' fill-rule='evenodd'/%3E%3Crect x='1220' y='345' width='12' height='12'/%3E%3Cpath d='M1289 330h42v42h-42zM1297 338v26h26v-26z' fill-rule='evenodd'/%3E%3Crect x='1304' y='345' width='12' height='12'/%3E%3Cpath d='M1205 414h42v42h-42zM1213 422v26h26v-26z' fill-rule='evenodd'/%3E%3Crect x='1220' y='429' width='12' height='12'/%3E%3C/g%3E%3Crect x='1205' y='476' width='126' height='30' rx='6' fill='%23FFC83D'/%3E%3C/g%3E%3Cpath d='M700 600c260-50 620-30 900-45v45z' fill='%23CFE1EE'/%3E%3C/svg%3E") right bottom/cover no-repeat; }
+html body { background:var(--bg)!important; color:var(--cream2); }
+body::before, .grid-bg, #games::before, #games::after, .gold-line { display:none!important; }
+body h1, body h2, body h3 { font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; letter-spacing:-.01em; }
+/* kartu & garis */
+body .glass, body #gameGrid .game-card, body .bg-panel, body .bg-panel2, body .bg-white, body .flash-card, body .pop-card, body .flash-wrap, body .om-panel { box-shadow:none!important; backdrop-filter:none!important; -webkit-backdrop-filter:none!important; }
+body #nav.glass, body #bottomNav { background:#0D1F32!important; }
+body #nav .bg-stone-50\/80 { background:#162F49!important; }
+body .rounded-3xl, body .sm\:rounded-3xl { border-radius:16px; } body #gameGrid .game-card { border-radius:12px; }
+/* menu & kategori: yang aktif putih, bukan warna neon */
+body .nav-pill, body .cat-chip { border-radius:8px; color:var(--cream2)!important; background:transparent!important; border-color:transparent!important; }
+body #catBar { background:transparent!important; border:0!important; padding:0; border-radius:0; backdrop-filter:none!important; -webkit-backdrop-filter:none!important; }
+body .cat-chip { background:var(--card)!important; }
+body .nav-pill.active, body .cat-chip.active { background:#fff!important; color:var(--gelap)!important; }
+/* tombol utama */
+body .btn-neon { background:var(--gold)!important; color:var(--gelap)!important; box-shadow:none!important; }
+body .btn-neon:hover { background:#FFD567!important; }
+body .btn-neon *, body .btn-neon.text-white { color:var(--gelap)!important; }
+body .o-step .btn-neon.w-6 { background:#fff!important; }
+body .text-grad { background:none; color:var(--gold); }
+body [data-contact].bg-emerald-50, body [data-hask] { background:#1F8A4C!important; border-color:#1F8A4C!important; color:#fff!important; }
+/* ikon & lencana */
+body .bg-amber-50 { background-color:var(--card2)!important; } body .bg-amber-50 > svg, body #features svg { color:var(--es)!important; }
+body .bg-gold { background:var(--gold)!important; color:var(--gelap)!important; }
+body #gameGrid .game-card span.font-display { display:none; }
+body #gameGrid .game-card .line-clamp-1 { -webkit-line-clamp:2; }
+body #games label > svg { z-index:2; color:var(--cream3)!important; }
+body #games p.tracking-\[\.3em\] { display:none; }
+/* keunggulan: satu baris, bukan 4 kartu */
+body #features .feat { background:transparent!important; border:0!important; border-radius:0; padding-left:0; }
+body #features .feat span.rounded-xl { background:transparent!important; width:auto; } body #features .feat svg { width:26px; height:26px; }
+/* teks kecil dibuat lebih besar & terang */
+body .text-xs, body .text-\[11px\], body .text-\[10px\], body .sm\:text-xs { font-size:13px!important; line-height:1.5!important; }
+body #bottomNav .grid { font-size:12px!important; }
+body #oProducts span.absolute { font-size:10px; }
+body .text-stone-400, body .text-stone-500 { color:var(--cream3)!important; } body .text-stone-600, body .text-stone-700 { color:var(--cream2)!important; }
+body input::placeholder, body textarea::placeholder { color:#A9BDCF!important; }
+body #oUid, body #oZone, body #oWa, body #oName { font-size:16px; border-color:#4A6F90!important; }
+#tickerTrack .text-gold, #tickerTrack .text-cyan2, #txList .text-gold { color:var(--es)!important; }
+/* CATATAN: kertas terang, tulisan gelap */
+body .o-step.bg-rose-50, body #ketentuan > div, body .swal2-html-container .bg-rose-50 { background:#FFF4D6!important; border:0!important; border-left:6px solid #E2492F!important; border-radius:10px!important; color:#2B2110!important; }
+body .o-step.bg-rose-50, body .swal2-html-container .bg-rose-50 { font-size:14.5px!important; line-height:1.6!important; }
+body .o-step.bg-rose-50 *, body #ketentuan > div h2, body #ketentuan > div li, body #ketentuan > div li b { color:#2B2110!important; }
+body .o-step.bg-rose-50 svg, body .o-step.bg-rose-50 p > b, body #ketentuan > div svg, body #ketentuan > div .text-rose-600 { color:#B8301A!important; }
+body #ketentuan > div li { font-size:15.5px; line-height:1.65; } body #ketentuan > div li svg { width:20px; height:20px; margin-top:3px; }
+body #ketentuan .bg-rose-100 { background:transparent!important; width:auto; } body #ketentuan .soft-blink { animation:none; } body #ketentuan .bg-rose-100 svg { width:28px; height:28px; }
+body #ketentuan > div a.text-rose-700 { color:#8A2413!important; text-decoration:underline; font-size:15px; }
+body #oOp { background:#FFF4D6!important; color:#2B2110!important; font-size:14.5px!important; }
+body .swal2-checkbox { color:#fff!important; font-size:14.5px!important; }
+/* pilihan */
+body #oProducts .pick.active, body #oPays .pick.active { background:#fff!important; border-color:#fff!important; box-shadow:none!important; }
+body #oProducts .pick.active, body #oProducts .pick.active *, body #oPays .pick.active, body #oPays .pick.active * { color:var(--gelap)!important; } body #oProducts .pick.active p.text-gold { color:#8A4F00!important; } body .pick.active span.absolute { color:var(--gelap)!important; }
+body #oPays .truncate { white-space:normal; } body .swal2-html-container .flex > span.text-stone-500 { flex-shrink:0; }
+@media (min-width:640px) { .hero-slide { padding-left:76px; } }
+body #oPays .pick.active .bg-amber-50 { background:#DCEAF4!important; }
+body #adminModal .text-emerald-700, body #bottomNav .text-emerald-600 { color:#7FE0A3!important; } body #adminModal .text-rose-600 { color:#FFA79B!important; } body #adminModal .bg-emerald-50 { background:#1D4B45!important; border-color:#2F7566!important; } body #adminModal .bg-rose-50 { background:#54333F!important; border-color:#7A4652!important; } body #adminModal .bg-amber-50 { border-color:var(--line)!important; }
+/* status */
+body .tx-pill { border:0; border-radius:6px; font-size:12px; } body .tx-success { background:#CDEFD9; color:#0F5A30; } body .tx-pending { background:#FFE7A6; color:#5E3F00; } body .tx-process { background:#CBE7F8; color:#0D476B; }
+#txList .tx-row:nth-child(even) { background:#203E5C!important; }
+/* banner */
+body .hero-slide h2 { color:#fff!important; } body .hero-slide h2 span { color:var(--gold)!important; background:none; } body .hero-slide p.text-stone-600 { color:#fff!important; }
+body .hero-slide span.rounded-full { background:#fff!important; color:var(--gelap)!important; border:0; border-radius:6px; } body .hero-slide span.rounded-full svg { display:none; }
+.hero-nav { background:#fff; color:var(--gelap); box-shadow:none; } .swiper-pagination-bullet { background:#10202F; opacity:.35; } .swiper-pagination-bullet-active { background:#10202F; opacity:1; }
+.heroSwiper { border:0!important; box-shadow:none!important; }
+/* salju lewat di BELAKANG kartu, jadi tidak menutupi tulisan */
+#snowfall { z-index:0; } main, footer { position:relative; z-index:1; }
 </style>
 </head>
 
@@ -438,7 +509,7 @@ body #qrisBox img, body #fqBox img, body #qrisBox canvas, body #fqBox canvas { d
   <div class="border-t border-stone-100 bg-stone-50/80">
     <div class="max-w-6xl mx-auto flex items-center gap-3 px-4 h-9 sm:h-10">
       <span class="flex items-center gap-1.5 shrink-0 text-[11px] font-extrabold tracking-widest text-amber-700 bg-amber-50 border border-amber-200 rounded-md px-2 py-0.5">
-        <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>LIVE
+        INFO
       </span>
       <div class="ticker-mask overflow-hidden flex-1">
         <div id="tickerTrack" class="flex w-max gap-8 sm:gap-10 text-xs sm:text-sm whitespace-nowrap"></div>
@@ -672,9 +743,9 @@ const CONFIG = {
    light : true = gambar terang: teks tetap gelap, tanpa lapisan hitam (efek Vanta tetap terlihat)
    ===================================================================== */
 const BANNERS = [
-  { img: 'banner1.webp', light: true, badge: 'Proses 1–5 Menit', title: 'Top Up Kilat,<br/><span class="text-grad">Harga Bersahabat</span>', subtitle: 'Game favorit siap kamu isi sekarang juga.', icon: 'gem', bg: 'radial-gradient(circle at 85% 25%,rgba(227,193,111,.45),transparent 45%),linear-gradient(120deg,#ffffff,#fdf8ec 55%,#f6e7c4)', link: '#games' },
-  { img: 'banner2.webp', light: true, badge: 'Paling Laris', title: 'Diamond MLBB &amp;<br/><span class="text-gold">Free Fire</span> Termurah', subtitle: 'Push rank tanpa nunggu lama.', icon: 'swords', bg: 'radial-gradient(circle at 85% 40%,rgba(212,175,55,.40),transparent 45%),linear-gradient(120deg,#fffdf7,#fbf1dc 60%,#f1dca9)', link: '#games' },
-  { img: 'banner3.webp', light: true, badge: 'Aman &amp; Terpercaya', title: 'Bayar QRIS,<br/><span class="text-cyan2">Proses Otomatis</span>', subtitle: 'Tanpa kirim bukti transfer. Pantau pesanan di menu Riwayat.', icon: 'receipt-text', bg: 'radial-gradient(circle at 85% 30%,rgba(227,193,111,.40),transparent 45%),linear-gradient(120deg,#ffffff,#f9f6ef 55%,#efe4cc)', link: '#riwayat' }
+  { img: '', badge: 'Proses 1–5 Menit', title: 'Top Up Kilat,<br/><span class="text-grad">Harga Bersahabat</span>', subtitle: 'Game favorit siap kamu isi sekarang juga.', bg: 'var(--hero1)', link: '#games' },
+  { img: '', badge: 'Paling Laris', title: 'Diamond MLBB &amp;<br/><span class="text-gold">Free Fire</span> Termurah', subtitle: 'Push rank tanpa nunggu lama.', bg: 'var(--hero2)', link: '#games' },
+  { img: '', badge: 'Aman &amp; Terpercaya', title: 'Bayar QRIS,<br/><span class="text-cyan2">Proses Otomatis</span>', subtitle: 'Tanpa kirim bukti transfer. Pantau pesanan di menu Riwayat.', bg: 'var(--hero3)', link: '#riwayat' }
 ];
 
 /* =====================================================================
@@ -707,6 +778,19 @@ const GAME_IMAGES = {
   smashlegend: 'https://i.ibb.co.com/Kpzcbpd8/3ca8756e-fa87-41a0-b727-d22bebee8a66.jpg', lastwarsurvival: 'https://i.ibb.co.com/1fLZvcTj/9661d5cc-d577-4b51-a916-509222bd5a30.jpg', kingshot: 'https://i.ibb.co.com/wF6pQ27g/7f589396-3a73-4924-9cd3-189c2c58aae7.jpg', dragoncity: 'https://i.ibb.co.com/mr96DVk8/0464821c-725e-4deb-ab15-f1b9e774276a.jpg', fcmobile: 'https://i.ibb.co.com/DgkNYcjN/ed22f2e9-40c8-4a9d-b77c-369800f240fc.jpg',
   deltaforce: 'https://i.ibb.co.com/dwQzjTRF/3b7487e5-d452-4ef0-9b5c-a875da7be346.jpg', zepeto: 'https://i.ibb.co.com/9H8vVZNX/3fa173c4-72c6-4f91-b4eb-ac7e203dc4b6.jpg', genshinimpact: 'https://i.ibb.co.com/SDbN0NRN/f50f6743-fe74-46ce-9e5f-74396fcf7cfe.jpg', arenabreakout: 'https://i.ibb.co.com/prBL1mYR/f222a487-0305-4a7c-bbc1-ba78ac681fd5.jpg', oncehuman: 'https://i.ibb.co.com/4Z3fNC3y/175dd5cb-bd47-40de-8568-05f2808083cb.jpg', wherewindsmeet: 'https://i.ibb.co.com/2TMfkcS/e0e9b46f-c644-4b93-a6d7-785efca4fa2f.jpg', higgsdomino: 'https://i.ibb.co.com/LXKgktqN/image.png'
 };
+
+/* =====================================================================
+   TULISAN BERJALAN di bawah menu — diubah dari Dashboard Admin → Pengaturan (settings.ticker_text, satu baris = satu kalimat).
+   Kalimat di bawah ini hanya bawaan, dipakai kalau kolom di admin dikosongkan.
+   {toko} otomatis diganti nama toko. Ikon: nama dari lucide.dev/icons
+   ===================================================================== */
+const SAMBUTAN = [
+  ['hand', 'Selamat datang di {toko}!'],
+  ['gamepad-2', 'Top up game, pulsa, dan e-wallet di satu tempat'],
+  ['qr-code', 'Bayar pakai QRIS, pesanan diproses otomatis'],
+  ['shield-check', 'Cukup ID atau nomor HP, tanpa password'],
+  ['message-circle', 'Butuh bantuan? Tekan tombol Hubungi Admin'],
+];
 
 const DEMO = !CONFIG.SUPABASE_URL || !CONFIG.SUPABASE_ANON_KEY;
 
@@ -933,9 +1017,9 @@ const gameTile = (g, size = 'w-12 h-12') => gameImg(g)
    </span>`;
 
 // scrollbarPadding & heightAuto dimatikan: mencegah layar HP 'melebar' sesaat saat popup dibuka/ditutup
-const SW = Swal.mixin({ scrollbarPadding:false, heightAuto:false, background:'#1A1A2E', color:'#F2F0DE', confirmButtonColor:'#F2F0DE', cancelButtonColor:'#3a3a5c', reverseButtons:true, iconColor:'#e9c873' });
+const SW = Swal.mixin({ scrollbarPadding:false, heightAuto:false, background:'#1C3854', color:'#FFFFFF', confirmButtonColor:'#FFC83D', cancelButtonColor:'#3A5C7C', reverseButtons:true, iconColor:'#FFC83D' });
 const SWc = SW.mixin({ customClass: { popup: 'sw-compact' } });
-const Toast = Swal.mixin({ scrollbarPadding:false, heightAuto:false, toast:true, position:'top-end', showConfirmButton:false, timer:2600, timerProgressBar:true, background:'#1A1A2E', color:'#F2F0DE' });
+const Toast = Swal.mixin({ scrollbarPadding:false, heightAuto:false, toast:true, position:'top-end', showConfirmButton:false, timer:2600, timerProgressBar:true, background:'#1C3854', color:'#FFFFFF' });
 
 /* =====================================================================
    DATA LAYER — Demo (localStorage) & Supabase
@@ -1100,23 +1184,20 @@ async function loadPublic() {
    TICKER
    ===================================================================== */
 let tickerTween;
-async function refreshTicker() {
-  let rows = [];
-  try { rows = await Store.getTicker(); } catch (e) { console.error(e); }
-  const track = $('#tickerTrack');
-  const items = rows.length ? rows.map(r => {
-    const g = gameBy(r.game_code);
-    return `<span class="inline-flex items-center gap-2 text-stone-600">
-      <i data-lucide="badge-check" class="w-4 h-4 text-amber-500"></i>
-      ID <b class="font-mono text-stone-900">${esc(r.masked_id)}</b> telah topup
-      <b class="text-gold">${esc(r.product_name)}</b>
-      <span class="font-bold text-cyan2">${esc(g ? g.short : r.game_code)}</span>
-    </span>`;
-  }) : [`<span class="inline-flex items-center gap-2 text-stone-500"><i data-lucide="sparkles" class="w-4 h-4 text-amber-600"></i>Selamat datang di ${esc(brandName())} — top up cepat, murah &amp; aman!</span>`];
-  let html = items.join('');
-  while (items.length && html.length < 1200) html += items.join(''); // agar cukup panjang
-  track.innerHTML = html + html;
-  icons();
+// kalimat dari admin kalau diisi, kalau kosong pakai bawaan (ikon berurutan mengikuti SAMBUTAN)
+const sambutan = () => {
+  const baris = String(App.settings.ticker_text || '').split('\n').map(x => x.trim()).filter(Boolean);
+  return baris.length ? baris.map((t, i) => [SAMBUTAN[i % SAMBUTAN.length][0], t]) : SAMBUTAN;
+};
+function refreshTicker() {
+  const track = $('#tickerTrack'), daftar = sambutan(), sig = JSON.stringify([brandName(), daftar]);
+  if (track.dataset.sig === sig) return;   // tidak berubah: jangan ulang animasinya
+  track.dataset.sig = sig;
+  const satu = daftar.map(([ikon, teks]) => `<span class="inline-flex items-center gap-2 text-stone-900 font-semibold"><i data-lucide="${esc(ikon)}" class="w-4 h-4 text-amber-500"></i>${esc(teks.replace('{toko}', brandName()))}</span>`).join('');
+  track.innerHTML = satu; icons();
+  const ulang = Math.max(1, Math.ceil(innerWidth / Math.max(1, track.scrollWidth)));
+  const isi = Array(ulang).fill(satu).join('');
+  track.innerHTML = isi + isi; icons();
   tickerTween && tickerTween.kill();
   gsap.set(track, { xPercent: 0 });
   tickerTween = gsap.to(track, { xPercent: -50, ease: 'none', repeat: -1, duration: Math.max(20, track.scrollWidth / 90) });
@@ -1268,7 +1349,7 @@ function openOrder(g, flash) {
       </div>
       <div class="o-step rounded-2xl border border-rose-200 bg-rose-50 p-4 text-xs text-rose-800 flex gap-3">
         <i data-lucide="triangle-alert" class="w-5 h-5 text-rose-600 shrink-0"></i>
-        <p><b>PERHATIAN:</b> ${REFUND_NOTE}</p>
+        <p><b>PERHATIAN:</b> ${REFUND_NOTE.replace('DANA TIDAK DAPAT DIKEMBALIKAN', '<b>DANA TIDAK DAPAT DIKEMBALIKAN</b>')}</p>
       </div>
     </div>
     <div class="border-t border-amber-200/70 p-3 sm:p-4 flex items-center gap-3 bg-panel2 safe-b">
@@ -1343,7 +1424,7 @@ async function submitOrder() {
       ${[[g.ppob ? 'Produk' : 'Game', g.name], [idField(g).label, uid + (zone ? ` (${zoneLabel})` : '')], ['Item', Order.product.name], ['Pembayaran', viaWa ? WA_PAY : Order.payment.name], ...(nama ? [['Nama Pengirim', nama]] : []), ['WhatsApp', wa]]
         .map(([k, v]) => `<div class="flex justify-between gap-4 border-b border-stone-100 pb-2"><span class="text-stone-500">${k}</span><b class="text-right break-all">${esc(v)}</b></div>`).join('')}
       <div class="flex justify-between pt-1"><span class="text-stone-500">Total</span><b class="text-lg text-amber-700">${rupiah(Order.product.price)}</b></div>
-      <div class="mt-3 rounded-xl border border-rose-300 bg-rose-50 p-3 text-xs text-rose-800">⚠️ ${REFUND_NOTE}</div>
+      <div class="mt-3 rounded-xl border border-rose-300 bg-rose-50 p-3 text-xs text-rose-800">⚠️ ${REFUND_NOTE.replace('DANA TIDAK DAPAT DIKEMBALIKAN', '<b>DANA TIDAK DAPAT DIKEMBALIKAN</b>')}</div>
     </div>`,
     input: 'checkbox', inputValue: 0,
     inputPlaceholder: 'Saya sudah memastikan ID / nomor HP benar dan menyetujui ketentuan di atas',
@@ -1845,7 +1926,7 @@ function legalHTML(kind) {
     <h4>1. Data yang Kami Kumpulkan</h4><ul><li>User ID, Zone ID/Server game, atau nomor HP tujuan, dan item yang dibeli.</li><li>Nomor WhatsApp untuk konfirmasi pesanan.</li><li>Metode pembayaran yang dipilih, serta bukti pembayaran yang kamu kirim lewat WhatsApp (khusus pesanan manual).</li></ul><p>Kami <b>tidak pernah</b> meminta password akun game, email game, atau kode OTP.</p>
     <h4>2. Penggunaan Data</h4><ul><li>Memproses dan mengirim pesanan ke akun game kamu.</li><li>Menghubungi kamu terkait status pesanan.</li><li>Menangani keluhan dan pengembalian dana.</li></ul>
     <h4>3. Pihak Ketiga</h4><p>User ID, Zone ID, dan nomor HP tujuan diteruskan ke penyedia layanan top up hanya untuk memproses pesanan. Data pesanan disimpan di layanan database pihak ketiga yang kami gunakan. Kami tidak menjual data kamu.</p>
-    <h4>4. Data yang Ditampilkan Publik</h4><p>Bagian "Transaksi Terbaru" dan ticker menampilkan sebagian User ID atau nomor HP tujuan, sebagian nomor WhatsApp, dan item yang dibeli dalam bentuk <b>disamarkan</b> (contoh: 45664xxxx).</p>
+    <h4>4. Data yang Ditampilkan Publik</h4><p>Bagian "Transaksi Terbaru" menampilkan sebagian User ID atau nomor HP tujuan, sebagian nomor WhatsApp, dan item yang dibeli dalam bentuk <b>disamarkan</b> (contoh: 45664xxxx).</p>
     <h4>5. Penyimpanan di Perangkat</h4><p>Nomor invoice disimpan di browser kamu (localStorage) agar Riwayat Pembelian bisa ditampilkan. Data ini bisa dihapus dengan membersihkan data browser.</p>
     <h4>6. Hak Kamu</h4><p>Kamu dapat meminta data pesananmu dilihat atau dihapus dengan menghubungi admin, kecuali data yang masih diperlukan untuk penyelesaian transaksi.</p>
     <h4>7. Kontak</h4><p>WhatsApp <b>+${wa}</b>.</p></div>`;
@@ -2046,7 +2127,7 @@ async function setStatus(o, status) {
     const r = await SW.fire({ title: 'Tandai Gagal', input: 'text', inputLabel: 'Alasan (opsional, terlihat oleh admin)', inputPlaceholder: 'Mis: Pembayaran tidak ditemukan', showCancelButton: true, confirmButtonText: 'Tandai Gagal', confirmButtonColor: '#e11d48' });
     if (!r.isConfirmed) return; note = r.value || null;
   } else if (status === 'success') {
-    const r = await SW.fire({ icon: 'question', title: 'Konfirmasi Berhasil?', html: `Pesanan <b>${esc(o.invoice)}</b> akan ditandai <b class="text-emerald-700">BERHASIL</b> dan tampil di ticker:<br><br><i class="text-sm text-stone-600">"ID ${esc(maskId(o.user_id))} telah topup ${esc(o.product_name)} ${esc(gameBy(o.game_code)?.short || '')}"</i>`, showCancelButton: true, confirmButtonText: 'Ya, Berhasil', confirmButtonColor: '#10b981' });
+    const r = await SW.fire({ icon: 'question', title: 'Konfirmasi Berhasil?', html: `Pesanan <b>${esc(o.invoice)}</b> akan ditandai <b class="text-emerald-700">BERHASIL</b> dan tampil di Transaksi Terbaru:<br><br><i class="text-sm text-stone-600">"ID ${esc(maskId(o.user_id))} telah topup ${esc(o.product_name)} ${esc(gameBy(o.game_code)?.short || '')}"</i>`, showCancelButton: true, confirmButtonText: 'Ya, Berhasil', confirmButtonColor: '#10b981' });
     if (!r.isConfirmed) return;
   }
   try {
@@ -2070,7 +2151,7 @@ async function processDfz(o) {
 async function deleteOrder(o) {
   const r = await SW.fire({
     icon: 'warning', title: 'Hapus pesanan?',
-    html: `<div class="text-sm">Pesanan <b class="font-mono">${esc(o.invoice)}</b><br>${esc(o.product_name)} · ${esc(o.game_name)} · ${rupiah(o.price)}<br>akan dihapus <b>permanen</b> dan tidak bisa dikembalikan.${o.status === 'success' ? '<br><br><span class="text-xs text-rose-600">Pesanan ini berstatus BERHASIL: menghapusnya juga mengurangi omzet dan menghilangkannya dari ticker.</span>' : ''}</div>`,
+    html: `<div class="text-sm">Pesanan <b class="font-mono">${esc(o.invoice)}</b><br>${esc(o.product_name)} · ${esc(o.game_name)} · ${rupiah(o.price)}<br>akan dihapus <b>permanen</b> dan tidak bisa dikembalikan.${o.status === 'success' ? '<br><br><span class="text-xs text-rose-600">Pesanan ini berstatus BERHASIL: menghapusnya juga mengurangi omzet dan menghilangkannya dari Transaksi Terbaru.</span>' : ''}</div>`,
     showCancelButton: true, confirmButtonText: 'Ya, Hapus', confirmButtonColor: '#e11d48'
   });
   if (!r.isConfirmed) return;
@@ -2364,6 +2445,12 @@ function renderSettingsTab() {
         </div>
       </div>
       <div class="glass rounded-2xl p-5 lg:col-span-2">
+        <p class="font-bold flex items-center gap-2"><i data-lucide="megaphone" class="w-4 h-4 text-amber-600"></i>Tulisan Berjalan</p>
+        <p class="text-xs text-stone-500 mt-1">Tampil di bawah menu. Satu baris = satu kalimat, maksimal 10 kalimat. Tulis <b>{toko}</b> untuk nama toko. Kosongkan lalu simpan untuk kembali ke kalimat bawaan.</p>
+        <textarea id="tkText" rows="6" maxlength="1200" class="mt-3 w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-amber-500">${esc(App.settings.ticker_text || SAMBUTAN.map(x => x[1]).join('\n'))}</textarea>
+        <button id="tkSave" class="btn-neon mt-3 rounded-xl px-5 py-2.5 text-sm font-bold text-white">Simpan</button>
+      </div>
+      <div class="glass rounded-2xl p-5 lg:col-span-2">
         <p class="font-bold flex items-center gap-2"><i data-lucide="share-2" class="w-4 h-4 text-amber-600"></i>Sosial Media &amp; Jam Operasional CS</p>
         <p class="text-xs text-stone-500 mt-1">Tampil di footer website. Kosongkan Instagram/TikTok untuk menyembunyikan ikonnya. Ikon WhatsApp memakai nomor admin di atas. Jam dihitung dalam WIB.</p>
         ${(() => { const f = footInfo(); const F = 'w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-amber-500'; return `
@@ -2448,6 +2535,15 @@ $('#dashContent').addEventListener('click', async e => {
       if (String((await Store.getSettings()).fintar_qris ?? '') !== v) throw new Error('Belum tersimpan di server. Jalankan file fintar.sql di Supabase.');
       App.settings.fintar_qris = v;
       Toast.fire({ icon: 'success', title: v === '1' ? 'QRIS otomatis AKTIF' : 'QRIS otomatis dimatikan' });
+    } catch (err) { SW.fire({ icon: 'error', title: 'Gagal', text: err.message }); }
+  }
+  if (e.target.closest('#tkSave')) {
+    const v = $('#tkText').value.split('\n').map(x => x.trim()).filter(Boolean).slice(0, 10).join('\n');
+    try {
+      await Store.setSetting(Admin.pin, 'ticker_text', v);
+      if (((await Store.getSettings()).ticker_text ?? '') !== v) throw new Error('Belum tersimpan di server. Jalankan file tulisan-berjalan.sql di Supabase → SQL Editor.');
+      App.settings.ticker_text = v; refreshTicker(); renderTab();
+      Toast.fire({ icon: 'success', title: v ? 'Tulisan berjalan disimpan' : 'Kembali ke kalimat bawaan' });
     } catch (err) { SW.fire({ icon: 'error', title: 'Gagal', text: err.message }); }
   }
   if (e.target.closest('#fiSave')) {
@@ -2800,7 +2896,7 @@ async function init() {
   if (DEMO) $('#demoBar').classList.remove('hidden');
   renderCats(); renderGames(false); icons();
 
-  renderBanners(); icons(); initVanta();
+  renderBanners(); icons();
   const swiper = new Swiper('.heroSwiper', {
     loop: BANNERS.length > 1, speed: 700, autoplay: { delay: 4500, disableOnInteraction: false },
     pagination: { el: '.swiper-pagination', clickable: true },
