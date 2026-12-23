@@ -484,17 +484,17 @@ body #qrisBox img, body #fqBox img, body #qrisBox canvas, body #fqBox canvas { d
   <section id="games" class="max-w-6xl mx-auto px-4 xs-tight mt-10 sm:mt-14 scroll-mt-28">
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
       <div>
-        <p class="text-xs font-bold tracking-[.3em] text-amber-600">PILIH GAME</p>
-        <h2 class="font-display text-2xl sm:text-3xl font-bold mt-1">Mau top up game apa hari ini?</h2>
+        <p class="text-xs font-bold tracking-[.3em] text-amber-600">PILIH PRODUK</p>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold mt-1">Mau top up apa hari ini?</h2>
       </div>
       <label class="relative w-full md:w-80">
         <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-500"></i>
-        <input id="searchGame" type="search" placeholder="Cari game…" class="w-full glass rounded-xl pl-10 pr-4 py-2.5 text-sm outline-none focus:border-amber-500" />
+        <input id="searchGame" type="search" placeholder="Cari game, pulsa, e-wallet…" class="w-full glass rounded-xl pl-10 pr-4 py-2.5 text-sm outline-none focus:border-amber-500" />
       </label>
     </div>
     <div id="catBar" class="flex gap-2 overflow-x-auto no-scrollbar mt-5"></div>
     <div id="gameGrid" class="grid grid-cols-2 min-[360px]:grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-2.5 sm:gap-4 mt-5"></div>
-    <p id="gameEmpty" class="hidden text-center text-stone-500 py-10">Game tidak ditemukan.</p>
+    <p id="gameEmpty" class="hidden text-center text-stone-500 py-10">Produk tidak ditemukan.</p>
   </section>
 
   <!-- RIWAYAT PEMBELIAN -->
@@ -545,8 +545,8 @@ body #qrisBox img, body #fqBox img, body #qrisBox canvas, body #fqBox canvas { d
         <h2 class="font-display text-lg sm:text-2xl font-bold leading-tight">Catatan Penting Sebelum Membeli</h2>
       </div>
       <ul class="mt-5 space-y-3 text-sm text-stone-600">
-        <li class="flex gap-3"><i data-lucide="circle-alert" class="w-4 h-4 text-rose-600 mt-0.5 shrink-0"></i><span>Pastikan <b>User ID / GrowID dan Zone ID</b> sudah <b>benar</b> sebelum menekan tombol beli.</span></li>
-        <li class="flex gap-3"><i data-lucide="ban" class="w-4 h-4 text-rose-600 mt-0.5 shrink-0"></i><span>Salah input ID dan item <b>sudah terkirim</b> ke ID tersebut? <b class="text-rose-600">DANA TIDAK DAPAT DIKEMBALIKAN</b>.</span></li>
+        <li class="flex gap-3"><i data-lucide="circle-alert" class="w-4 h-4 text-rose-600 mt-0.5 shrink-0"></i><span>Pastikan <b>User ID / GrowID, Zone ID, atau nomor HP</b> sudah <b>benar</b> sebelum menekan tombol beli.</span></li>
+        <li class="flex gap-3"><i data-lucide="ban" class="w-4 h-4 text-rose-600 mt-0.5 shrink-0"></i><span>Salah input ID atau nomor HP dan item <b>sudah terkirim</b>? <b class="text-rose-600">DANA TIDAK DAPAT DIKEMBALIKAN</b>.</span></li>
         <li class="flex gap-3"><i data-lucide="receipt" class="w-4 h-4 text-amber-700 mt-0.5 shrink-0"></i><span>Bayar pakai <b>QRIS</b>, pesanan <b>diproses otomatis</b> tanpa kirim bukti transfer. Simpan nomor invoice dan pantau statusnya di menu <b>Riwayat</b>. Khusus Higgs Domino: pesan lewat WhatsApp, admin akan mengirim QRIS pembayaran.</span></li>
       </ul>
       <a href="#syarat-ketentuan" class="inline-flex items-center gap-1.5 mt-5 text-sm font-bold text-rose-700 hover:text-rose-800">Baca Syarat &amp; Ketentuan lengkap <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
@@ -707,7 +707,41 @@ const GAMES = [
   { code:'fcmobile',        name:'EA SPORTS FC Mobile',short:'FCM',     cur:'FC Points',       cat:'Sports',        icon:'goal',           c:['#10b981','#111827'] },
   { code:'higgsdomino',     name:'Higgs Domino',       short:'HIGGS',   cur:'Chip',            cat:'Casual',        icon:'gamepad-2',      c:['#dc2626','#f59e0b'] },
   { code:'growtopia',       name:'Growtopia',          short:'GT',      cur:'World Lock',      cat:'Casual',        icon:'sprout',         c:['#22c55e','#1d4ed8'] },
+  /* ----- PULSA & E-WALLET (ppob:true) -----
+     Kartu baru tampil ke pembeli setelah ada produk aktif dengan kode ini di tabel products (hasil Sinkron Harga).
+     op = operator, dipakai mencocokkan awalan nomor HP. */
+  { code:'pulsa_telkomsel', name:'Pulsa Telkomsel', short:'TSEL',      cur:'Pulsa', cat:'Pulsa', icon:'smartphone', c:['#ef4444','#7f1d1d'], ppob:true, op:'telkomsel' },
+  { code:'pulsa_byu',       name:'Pulsa by.U',      short:'BY.U',      cur:'Pulsa', cat:'Pulsa', icon:'smartphone', c:['#38bdf8','#1e40af'], ppob:true, op:'byu' },
+  { code:'pulsa_indosat',   name:'Pulsa Indosat',   short:'ISAT',      cur:'Pulsa', cat:'Pulsa', icon:'smartphone', c:['#facc15','#b45309'], ppob:true, op:'indosat' },
+  { code:'pulsa_xl',        name:'Pulsa XL',        short:'XL',        cur:'Pulsa', cat:'Pulsa', icon:'smartphone', c:['#3b82f6','#1e3a8a'], ppob:true, op:'xl' },
+  { code:'pulsa_axis',      name:'Pulsa Axis',      short:'AXIS',      cur:'Pulsa', cat:'Pulsa', icon:'smartphone', c:['#a855f7','#581c87'], ppob:true, op:'axis' },
+  { code:'pulsa_tri',       name:'Pulsa Tri',       short:'TRI',       cur:'Pulsa', cat:'Pulsa', icon:'smartphone', c:['#ec4899','#312e81'], ppob:true, op:'tri' },
+  { code:'pulsa_smartfren', name:'Pulsa Smartfren', short:'SMARTFREN', cur:'Pulsa', cat:'Pulsa', icon:'smartphone', c:['#f43f5e','#4c0519'], ppob:true, op:'smartfren' },
+  { code:'ewallet_dana',      name:'Saldo DANA',      short:'DANA',      cur:'Saldo', cat:'E-Wallet', icon:'wallet', c:['#38bdf8','#1d4ed8'], ppob:true },
+  { code:'ewallet_ovo',       name:'Saldo OVO',       short:'OVO',       cur:'Saldo', cat:'E-Wallet', icon:'wallet', c:['#8b5cf6','#4c1d95'], ppob:true },
+  { code:'ewallet_gopay',     name:'Saldo GoPay',     short:'GOPAY',     cur:'Saldo', cat:'E-Wallet', icon:'wallet', c:['#22d3ee','#155e75'], ppob:true },
+  { code:'ewallet_shopeepay', name:'Saldo ShopeePay', short:'SHOPEEPAY', cur:'Saldo', cat:'E-Wallet', icon:'wallet', c:['#fb923c','#c2410c'], ppob:true },
+  { code:'ewallet_linkaja',   name:'Saldo LinkAja',   short:'LINKAJA',   cur:'Saldo', cat:'E-Wallet', icon:'wallet', c:['#f87171','#991b1b'], ppob:true },
 ];
+/* Awalan nomor HP per operator (0851 dipakai Telkomsel dan by.U) */
+const OP_PREFIX = {
+  telkomsel: ['0811','0812','0813','0821','0822','0823','0851','0852','0853'],
+  byu:       ['0851'],
+  indosat:   ['0814','0815','0816','0855','0856','0857','0858'],
+  xl:        ['0817','0818','0819','0859','0877','0878','0879'],
+  axis:      ['0831','0832','0833','0838'],
+  tri:       ['0895','0896','0897','0898','0899'],
+  smartfren: ['0881','0882','0883','0884','0885','0886','0887','0888','0889'],
+};
+// 0812-3456-7890 / +62812… / 812… → 081234567890
+const normHp = v => { let n = String(v || '').replace(/\D/g, ''); if (n.startsWith('62')) n = '0' + n.slice(2); else if (n.startsWith('8')) n = '0' + n; return n; };
+// kartu operator lain yang cocok dengan nomor ini; null = nomor sudah cocok atau awalannya tidak dikenal
+const opMismatch = (g, hp) => {
+  if (!g.op || hp.length < 4 || OP_PREFIX[g.op].includes(hp.slice(0, 4))) return null;
+  return GAMES.find(x => x.op && OP_PREFIX[x.op].includes(hp.slice(0, 4))) || null;
+};
+// pulsa & e-wallet disembunyikan selama belum punya produk aktif
+const isShown = g => !g.ppob || App.products.some(p => p.game_code === g.code);
 /* =====================================================================
    DATA AKUN PER GAME — label, contoh isi & petunjuk kolom ID di form order.
    Game yang tidak ada di sini memakai label "User ID".
@@ -720,9 +754,12 @@ const ID_FIELD = {
   freefiremax: { label: 'Player ID',ph: 'Player ID, mis. 123456789', hint: 'Ketuk foto profil di game: Player ID ada di bawah nama.' },
   genshinimpact:{ label: 'UID',     ph: 'UID, mis. 812345678',       hint: 'UID ada di pojok kanan bawah layar game.' },
 };
-const idField = g => ({ label: 'User ID', ph: 'User ID', hint: 'Cek ID di profil akun game kamu.', ...(ID_FIELD[g?.code] || {}) });
+const idField = g => g?.ppob ? {
+  label: 'Nomor HP', ph: 'Nomor HP, mis. 081234567890',
+  hint: g.op ? `Isi nomor ${g.name.replace('Pulsa ', '')} yang akan diisi pulsa.` : `Isi nomor HP yang terdaftar di akun ${g.name.replace('Saldo ', '')}. Pastikan nomornya benar.`
+} : ({ label: 'User ID', ph: 'User ID', hint: 'Cek ID di profil akun game kamu.', ...(ID_FIELD[g?.code] || {}) });
 // kategori otomatis mengikuti game yang ada di daftar (kategori tanpa game tidak ditampilkan)
-const CATS = ['Semua', ...new Set(GAMES.map(g => g.cat))];
+const cats = () => ['Semua', ...new Set(GAMES.filter(isShown).map(g => g.cat))];
 
 // [jumlah, harga]
 const TIERS = {
@@ -746,6 +783,7 @@ const productsOf = g => {
     ({ amount, price, label, name: `${label || amount} ${g.cur}`, sku: `${g.code}${amount}`, live: false }));
 
   if (MANUAL_GAMES.includes(g.code)) return manual();
+  if (g.ppob && !App.products.length) return [];   // pulsa & e-wallet tidak pernah memakai harga contoh
 
   if (App.products.length) return App.products.filter(p => p.game_code === g.code)
     .map(p => ({ name: p.name, price: p.sell_price, sku: p.sku, live: true }));
@@ -791,7 +829,7 @@ function applyBrand() {
   $('#logo2')?.setAttribute('aria-label', name); icons();
 }
 
-const REFUND_NOTE = 'Kesalahan input ID / data lainnya menjadi tanggung jawab pembeli. Jika item sudah berhasil diproses dan ID terdeteksi, DANA TIDAK DAPAT DIKEMBALIKAN. Berlaku untuk semua game.';
+const REFUND_NOTE = 'Kesalahan input ID / nomor HP / data lainnya menjadi tanggung jawab pembeli. Jika item sudah berhasil diproses dan ID / nomor terdeteksi, DANA TIDAK DAPAT DIKEMBALIKAN. Berlaku untuk semua produk.';
 
 /* =====================================================================
    UTIL
@@ -1051,13 +1089,15 @@ $('#tickerTrack').addEventListener('mouseleave', () => tickerTween && tickerTwee
    GAME GRID
    ===================================================================== */
 function renderCats() {
-  $('#catBar').innerHTML = CATS.map(c =>
+  $('#catBar').dataset.sig = cats().join('|');
+  $('#catBar').innerHTML = cats().map(c =>
     `<button data-cat="${c}" class="cat-chip shrink-0 px-4 py-2 rounded-xl text-sm font-semibold ${App.cat === c ? 'active' : ''}">${c}</button>`
   ).join('');
 }
 function renderGames(animate = true) {
+  if ($('#catBar').dataset.sig !== cats().join('|')) { if (!cats().includes(App.cat)) App.cat = 'Semua'; renderCats(); }
   const q = App.q.toLowerCase();
-  const list = GAMES.filter(g => (App.cat === 'Semua' || g.cat === App.cat) && (!q || (g.name + ' ' + g.short).toLowerCase().includes(q)));
+  const list = GAMES.filter(g => isShown(g) && (q || App.cat === 'Semua' || g.cat === App.cat) && (!q || (g.name + ' ' + g.short).toLowerCase().includes(q)));
   $('#gameEmpty').classList.toggle('hidden', list.length > 0);
   $('#gameGrid').innerHTML = list.map(g => {
     const on = isActive(g.code);
@@ -1158,10 +1198,11 @@ function openOrder(g, flash) {
       <div class="o-step">
         <p class="font-bold flex items-center gap-2"><span class="w-6 h-6 rounded-lg btn-neon grid place-items-center text-xs text-amber-300">1</span>Masukkan Data Akun</p>
         <div class="grid ${g.zone ? (g.zoneOpts ? 'grid-cols-1 min-[400px]:grid-cols-2' : 'grid-cols-[1fr_96px] sm:grid-cols-2') : 'grid-cols-1'} gap-2 mt-3">
-          <input id="oUid" placeholder="${esc(idField(g).ph)}" autocomplete="off" autocapitalize="off" spellcheck="false" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-amber-500" />
+          <input id="oUid" ${g.ppob ? 'inputmode="tel" maxlength="20"' : ''} placeholder="${esc(idField(g).ph)}" autocomplete="off" autocapitalize="off" spellcheck="false" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-amber-500" />
           ${zoneField}
         </div>
         <p class="text-xs text-stone-500 mt-2 flex items-center gap-1.5"><i data-lucide="info" class="w-3.5 h-3.5 shrink-0"></i>${esc(idField(g).hint)}</p>
+        ${g.op ? '<div id="oOp" class="hidden mt-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs"></div>' : ''}
       </div>
       <div class="o-step">
         <p class="font-bold flex items-center gap-2"><span class="w-6 h-6 rounded-lg btn-neon grid place-items-center text-xs text-amber-300">2</span>Pilih Nominal</p>
@@ -1169,10 +1210,10 @@ function openOrder(g, flash) {
           ${Order.products.length ? Order.products.map((p, i) => `<button data-prod="${i}" class="pick relative text-left rounded-xl border border-stone-200 bg-stone-50 p-3 hover:border-amber-400 flex flex-col">
             ${p.flash ? '<span class="absolute -top-2 right-2 text-[9px] font-extrabold bg-rose-600 text-white rounded px-1.5 py-0.5">⚡ FLASH SALE</span>' : i === 4 ? '<span class="absolute -top-2 right-2 text-[9px] font-extrabold bg-gold text-white rounded px-1.5 py-0.5">POPULER</span>' : ''}
             ${p.live
-              ? `<p class="font-bold text-[13px] sm:text-sm leading-snug flex items-start gap-1.5"><i data-lucide="gem" class="w-3.5 h-3.5 text-cyan2 mt-0.5 shrink-0"></i><span>${esc(p.name)}</span></p>`
+              ? `<p class="font-bold text-[13px] sm:text-sm leading-snug flex items-start gap-1.5"><i data-lucide="${g.ppob ? g.icon : 'gem'}" class="w-3.5 h-3.5 text-cyan2 mt-0.5 shrink-0"></i><span>${esc(p.name)}</span></p>`
               : `<p class="font-bold text-sm flex items-center gap-1.5"><i data-lucide="gem" class="w-3.5 h-3.5 text-cyan2"></i>${p.label ? esc(p.label) : p.amount.toLocaleString('id-ID')}</p><p class="text-[11px] text-stone-500">${g.cur}</p>`}
             <p class="text-sm font-extrabold text-gold mt-auto pt-1">${rupiah(p.price)}${p.flash && p.normal > p.price ? ` <s class="text-[11px] font-semibold text-stone-400">${rupiah(p.normal)}</s>` : ''}</p>
-          </button>`).join('') : '<p class="col-span-full text-sm text-stone-500 rounded-xl border border-dashed border-stone-300 p-4 text-center">Produk untuk game ini belum tersedia. Silakan hubungi admin.</p>'}
+          </button>`).join('') : '<p class="col-span-full text-sm text-stone-500 rounded-xl border border-dashed border-stone-300 p-4 text-center">Produk ini belum tersedia. Silakan hubungi admin.</p>'}
         </div>
       </div>
       ${waOrder(Order.game.code) ? '' : `<div class="o-step">
@@ -1213,7 +1254,17 @@ function closeOrder() {
     gsap.set('.om-panel', { clearProps: 'all' });
   } });
 }
+// pulsa: beri tahu kalau nomor yang diketik milik operator lain, dengan tombol pindah
+$('#orderModal').addEventListener('input', e => {
+  if (e.target.id !== 'oUid' || !$('#oOp')) return;
+  const x = opMismatch(Order.game, normHp(e.target.value)), box = $('#oOp');
+  box.classList.toggle('hidden', !x);
+  box.innerHTML = !x ? '' : `Nomor ini milik <b>${esc(x.name.replace('Pulsa ', ''))}</b>. ${isShown(x) && isActive(x.code)
+    ? `<button data-switch-op="${x.code}" class="btn-neon mt-2 block rounded-lg px-3 py-2 font-bold">Ganti ke ${esc(x.name)}</button>` : `${esc(x.name)} sedang tidak tersedia.`}`;
+});
 $('#orderModal').addEventListener('click', e => {
+  const sw = e.target.closest('[data-switch-op]');
+  if (sw) { const hp = $('#oUid').value, wa = $('#oWa').value; openOrder(gameBy(sw.dataset.switchOp)); $('#oUid').value = hp; $('#oWa').value = wa; return; }
   if (e.target.closest('[data-close-order]')) return closeOrder();
   const pb = e.target.closest('[data-prod]');
   if (pb) {
@@ -1229,12 +1280,15 @@ $('#orderModal').addEventListener('click', e => {
 
 async function submitOrder() {
   const g = Order.game;
-  const uid = $('#oUid').value.trim();
+  const uid = g.ppob ? normHp($('#oUid').value) : $('#oUid').value.trim();
   const zone = $('#oZone') ? $('#oZone').value.trim() : '';
   const wa = $('#oWa').value.trim();
   const nama = ($('#oName') ? $('#oName').value : '').replace(/[<>"'`\\]/g, '').replace(/\s+/g, ' ').trim().slice(0, 40);
   const err = msg => Toast.fire({ icon: 'warning', title: msg });
   if (!/^[0-9A-Za-z._\-]{3,40}$/.test(uid)) return err(`${idField(g).label} belum valid`);
+  if (g.ppob && !/^08\d{8,11}$/.test(uid)) return err('Nomor HP belum valid');
+  const salahOp = g.ppob && opMismatch(g, uid);
+  if (salahOp) return err(`Nomor ini milik ${salahOp.name.replace('Pulsa ', '')}, bukan ${g.name.replace('Pulsa ', '')}`);
   if (g.zone && !zone) return err(`${g.zone} wajib diisi`);
   if (!Order.product) return err('Pilih nominal terlebih dahulu');
   const viaWa = waOrder(g.code);
@@ -1246,13 +1300,13 @@ async function submitOrder() {
   const confirm = await SW.fire({
     title: 'Konfirmasi Pesanan',
     html: `<div class="text-left text-sm space-y-2">
-      ${[['Game', g.name], [idField(g).label, uid + (zone ? ` (${zoneLabel})` : '')], ['Item', Order.product.name], ['Pembayaran', viaWa ? WA_PAY : Order.payment.name], ...(nama ? [['Nama Pengirim', nama]] : []), ['WhatsApp', wa]]
+      ${[[g.ppob ? 'Produk' : 'Game', g.name], [idField(g).label, uid + (zone ? ` (${zoneLabel})` : '')], ['Item', Order.product.name], ['Pembayaran', viaWa ? WA_PAY : Order.payment.name], ...(nama ? [['Nama Pengirim', nama]] : []), ['WhatsApp', wa]]
         .map(([k, v]) => `<div class="flex justify-between gap-4 border-b border-stone-100 pb-2"><span class="text-stone-500">${k}</span><b class="text-right break-all">${esc(v)}</b></div>`).join('')}
       <div class="flex justify-between pt-1"><span class="text-stone-500">Total</span><b class="text-lg text-amber-700">${rupiah(Order.product.price)}</b></div>
       <div class="mt-3 rounded-xl border border-rose-300 bg-rose-50 p-3 text-xs text-rose-800">⚠️ ${REFUND_NOTE}</div>
     </div>`,
     input: 'checkbox', inputValue: 0,
-    inputPlaceholder: 'Saya sudah memastikan ID benar dan menyetujui ketentuan di atas',
+    inputPlaceholder: 'Saya sudah memastikan ID / nomor HP benar dan menyetujui ketentuan di atas',
     inputValidator: v => !v && 'Centang persetujuan terlebih dahulu',
     showCancelButton: true, confirmButtonText: 'Ya, Buat Pesanan', cancelButtonText: 'Periksa Lagi'
   });
@@ -1487,14 +1541,14 @@ function renderHistory() {
       : o.status === 'pending' && autoPay(g.code) ? 'Belum dibayar. Tekan Bayar Sekarang untuk menampilkan QRIS.'
       : o.status === 'pending' && waOrder(g.code) ? 'Menunggu pembayaran. Admin akan mengirim QRIS lewat WhatsApp.'
       : o.status === 'pending' ? 'Kirim bukti bayar ke admin. Pesanan diproses setelah pembayaran diverifikasi.'
-      : o.status === 'success' ? `${esc(o.product_name)} sudah dikirim ke ID ${esc(o.masked_id)}.`
+      : o.status === 'success' ? `${esc(o.product_name)} sudah dikirim ke ${g.ppob ? 'nomor' : 'ID'} ${esc(o.masked_id)}.`
       : 'Pesanan gagal. Hubungi admin bila kamu sudah membayar.';
     const acts = expired ? again + ask : o.status === 'pending' && o.paid ? ask : o.status === 'pending' && waOrder(g.code) ? ask : o.status === 'pending' ? pay + ask : o.status === 'success' ? again + ask : ask + again;
     return `<div class="rounded-2xl border border-stone-200 bg-white p-4">
       <div class="flex items-start gap-3">
         ${gameTile(g, 'w-11 h-11')}
         <div class="flex-1 min-w-0">
-          <div class="flex items-start justify-between gap-2"><p class="font-bold text-sm sm:text-base text-stone-900 leading-tight">${esc(o.product_name)}<span class="block text-xs font-semibold text-stone-500 mt-0.5">${esc(o.game_name)} · ID ${esc(o.masked_id)}</span></p>${(expired ? statusBadge('expired') : o.status === 'pending' && o.paid ? statusBadge('process') : statusBadge(o.status))}</div>
+          <div class="flex items-start justify-between gap-2"><p class="font-bold text-sm sm:text-base text-stone-900 leading-tight">${esc(o.product_name)}<span class="block text-xs font-semibold text-stone-500 mt-0.5">${esc(o.game_name)} · ${g.ppob ? 'No.' : 'ID'} ${esc(o.masked_id)}</span></p>${(expired ? statusBadge('expired') : o.status === 'pending' && o.paid ? statusBadge('process') : statusBadge(o.status))}</div>
           <p class="text-[11px] sm:text-xs text-stone-500 mt-1.5 flex flex-wrap items-center gap-x-1.5 gap-y-1"><span class="font-mono text-amber-700">${esc(o.invoice)}</span><button data-hcopy="${esc(o.invoice)}" class="inline-flex items-center gap-1 rounded-md border border-amber-200 bg-amber-50 px-2 py-0.5 text-[11px] font-bold text-amber-700"><i data-lucide="copy" class="w-3 h-3"></i><span>Salin</span></button><span>· ${fmtDate(o.created_at)} · ${esc(o.payment_method)}</span></p>
         </div>
       </div>
@@ -1738,8 +1792,8 @@ function legalHTML(kind) {
   const n = esc(brandName()), wa = esc(normWa(adminWa())), f = footInfo();
   if (kind === 'terms') return `<div class="legal-box">
     <p>Dengan melakukan pembelian di ${n}, kamu dianggap telah membaca dan menyetujui ketentuan berikut.</p>
-    <h4>1. Layanan</h4><p>${n} menyediakan layanan top up item/mata uang game (diamond, UC, dan sejenisnya). ${n} bukan bagian dari dan tidak berafiliasi dengan developer game mana pun.</p>
-    <h4>2. Pemesanan</h4><ol><li>Pembeli wajib mengisi User ID, Zone ID/Server, dan nomor WhatsApp dengan benar.</li><li>Pesanan tercatat dengan nomor invoice dan dapat dipantau di menu Riwayat.</li><li>Harga yang berlaku adalah harga saat pesanan dibuat. Harga dapat berubah sewaktu-waktu mengikuti harga dari penyedia.</li></ol>
+    <h4>1. Layanan</h4><p>${n} menyediakan layanan top up item/mata uang game (diamond, UC, dan sejenisnya), pulsa, serta saldo e-wallet. ${n} bukan bagian dari dan tidak berafiliasi dengan developer game, operator seluler, atau penyedia e-wallet mana pun.</p>
+    <h4>2. Pemesanan</h4><ol><li>Pembeli wajib mengisi User ID, Zone ID/Server, atau nomor HP tujuan, serta nomor WhatsApp dengan benar.</li><li>Pesanan tercatat dengan nomor invoice dan dapat dipantau di menu Riwayat.</li><li>Harga yang berlaku adalah harga saat pesanan dibuat. Harga dapat berubah sewaktu-waktu mengikuti harga dari penyedia.</li></ol>
     <h4>3. Pembayaran</h4><ol><li>Pembayaran dilakukan sesuai nominal dan metode yang dipilih pada invoice.</li><li>Pembayaran QRIS terverifikasi otomatis dan pesanan langsung diproses 24 jam, tanpa perlu mengirim bukti transfer. Status pesanan dapat dipantau di menu Riwayat.</li><li>Untuk game yang diproses manual (mis. Higgs Domino), pesanan dikirim ke WhatsApp admin dan admin membalas dengan QRIS pembayaran. Pesanan manual diproses pada jam operasional CS (${esc(f.days || 'Setiap hari')}${toMin(f.open) !== null && toMin(f.close) !== null && f.open !== f.close ? `, ${esc(f.open)}–${esc(f.close)} WIB` : ', 24 jam'}).</li></ol>
     <h4>4. Kesalahan Data</h4><p>${esc(REFUND_NOTE)}</p>
     <h4>5. Pesanan Gagal &amp; Pengembalian Dana</h4><ol><li>Jika pesanan gagal diproses dari sisi ${n} dan item <b>tidak</b> masuk ke akun, dana dikembalikan setelah dikonfirmasi oleh admin.</li><li>Pengembalian dana dilakukan ke rekening/e-wallet atas nama pembeli melalui koordinasi dengan admin.</li><li>Pesanan yang sudah berhasil diproses tidak dapat dibatalkan.</li></ol>
@@ -1748,10 +1802,10 @@ function legalHTML(kind) {
     <h4>8. Kontak</h4><p>Pertanyaan dan keluhan: WhatsApp <b>+${wa}</b>.</p></div>`;
   return `<div class="legal-box">
     <p>${n} menghargai privasi kamu. Kebijakan ini menjelaskan data apa yang kami kumpulkan dan bagaimana kami menggunakannya.</p>
-    <h4>1. Data yang Kami Kumpulkan</h4><ul><li>User ID, Zone ID/Server game, dan item yang dibeli.</li><li>Nomor WhatsApp untuk konfirmasi pesanan.</li><li>Metode pembayaran yang dipilih, serta bukti pembayaran yang kamu kirim lewat WhatsApp (khusus pesanan manual).</li></ul><p>Kami <b>tidak pernah</b> meminta password akun game, email game, atau kode OTP.</p>
+    <h4>1. Data yang Kami Kumpulkan</h4><ul><li>User ID, Zone ID/Server game, atau nomor HP tujuan, dan item yang dibeli.</li><li>Nomor WhatsApp untuk konfirmasi pesanan.</li><li>Metode pembayaran yang dipilih, serta bukti pembayaran yang kamu kirim lewat WhatsApp (khusus pesanan manual).</li></ul><p>Kami <b>tidak pernah</b> meminta password akun game, email game, atau kode OTP.</p>
     <h4>2. Penggunaan Data</h4><ul><li>Memproses dan mengirim pesanan ke akun game kamu.</li><li>Menghubungi kamu terkait status pesanan.</li><li>Menangani keluhan dan pengembalian dana.</li></ul>
-    <h4>3. Pihak Ketiga</h4><p>User ID dan Zone ID diteruskan ke penyedia layanan top up hanya untuk memproses pesanan. Data pesanan disimpan di layanan database pihak ketiga yang kami gunakan. Kami tidak menjual data kamu.</p>
-    <h4>4. Data yang Ditampilkan Publik</h4><p>Bagian "Transaksi Terbaru" dan ticker menampilkan sebagian User ID, sebagian nomor WhatsApp, dan item yang dibeli dalam bentuk <b>disamarkan</b> (contoh: 45664xxxx).</p>
+    <h4>3. Pihak Ketiga</h4><p>User ID, Zone ID, dan nomor HP tujuan diteruskan ke penyedia layanan top up hanya untuk memproses pesanan. Data pesanan disimpan di layanan database pihak ketiga yang kami gunakan. Kami tidak menjual data kamu.</p>
+    <h4>4. Data yang Ditampilkan Publik</h4><p>Bagian "Transaksi Terbaru" dan ticker menampilkan sebagian User ID atau nomor HP tujuan, sebagian nomor WhatsApp, dan item yang dibeli dalam bentuk <b>disamarkan</b> (contoh: 45664xxxx).</p>
     <h4>5. Penyimpanan di Perangkat</h4><p>Nomor invoice disimpan di browser kamu (localStorage) agar Riwayat Pembelian bisa ditampilkan. Data ini bisa dihapus dengan membersihkan data browser.</p>
     <h4>6. Hak Kamu</h4><p>Kamu dapat meminta data pesananmu dilihat atau dihapus dengan menghubungi admin, kecuali data yang masih diperlukan untuk penyelesaian transaksi.</p>
     <h4>7. Kontak</h4><p>WhatsApp <b>+${wa}</b>.</p></div>`;
@@ -1991,7 +2045,7 @@ async function deleteOrder(o) {
 function chatBuyer(o) {
   const st = STATUS[o.status]?.label.toUpperCase();
   const txt = o.status === 'success'
-    ? `Halo kak 👋\nPesanan *${o.invoice}* (${o.product_name} ${o.game_name}) untuk ID ${o.user_id} telah *BERHASIL* diproses ✅\nTerima kasih sudah top up di ${brandName()}!`
+    ? `Halo kak 👋\nPesanan *${o.invoice}* (${o.product_name} ${o.game_name}) untuk ${gameBy(o.game_code)?.ppob ? 'nomor' : 'ID'} ${o.user_id} telah *BERHASIL* diproses ✅\nTerima kasih sudah top up di ${brandName()}!`
     : o.status === 'failed'
     ? `Halo kak 👋\nMohon maaf, pesanan *${o.invoice}* (${o.product_name} ${o.game_name}) berstatus *GAGAL*.${o.note ? `\nKeterangan: ${o.note}` : ''}\nSilakan balas pesan ini untuk info lebih lanjut.`
     : `Halo kak 👋\nPesanan *${o.invoice}* (${o.product_name} ${o.game_name}) saat ini berstatus *${st}*. Mohon kirimkan bukti pembayaran agar segera kami proses 🙏`;
@@ -2011,7 +2065,7 @@ function renderProductsTab() {
     <div class="grid lg:grid-cols-2 gap-3">
       <div class="glass rounded-2xl p-4 sm:p-5">
         <p class="font-bold flex items-center gap-2"><i data-lucide="percent" class="w-4 h-4 text-amber-600"></i>Pengaturan Keuntungan</p>
-        <p class="text-xs text-stone-500 mt-1">Harga jual = modal Digiflazz + persen + nominal, lalu dibulatkan ke atas.</p>
+        <p class="text-xs text-stone-500 mt-1">Harga jual = modal Digiflazz + persen + nominal, lalu dibulatkan ke atas. Berlaku untuk game. Untung pulsa &amp; e-wallet diatur di fungsi digiflazz-pricelist.</p>
         <div class="grid grid-cols-3 gap-2 mt-3">
           <label class="text-[11px] text-stone-500 font-semibold">Untung (%)<input id="mkPct" type="number" min="0" step="0.1" value="${esc(pct)}" class="mt-1 w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-amber-500" /></label>
           <label class="text-[11px] text-stone-500 font-semibold">+ Nominal (Rp)<input id="mkFlat" type="number" min="0" step="100" value="${esc(flat)}" class="mt-1 w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-amber-500" /></label>
@@ -2022,7 +2076,7 @@ function renderProductsTab() {
       </div>
       <div class="glass rounded-2xl p-4 sm:p-5 flex flex-col">
         <p class="font-bold flex items-center gap-2"><i data-lucide="refresh-cw" class="w-4 h-4 text-amber-600"></i>Sinkron Harga Digiflazz</p>
-        <p class="text-xs text-stone-500 mt-1">Ambil semua produk Games dari Digiflazz, hitung harga jual, dan sembunyikan produk yang sedang gangguan.</p>
+        <p class="text-xs text-stone-500 mt-1">Ambil semua produk Games, Pulsa, dan E-Wallet dari Digiflazz, hitung harga jual, dan sembunyikan produk yang sedang gangguan.</p>
         <div class="grid grid-cols-2 gap-2 mt-3 text-sm">
           <div class="rounded-xl bg-stone-50 border border-stone-200 p-3"><p class="text-[11px] text-stone-500">Produk aktif</p><p class="font-display text-xl font-bold">${Admin.products.filter(p => p.active).length}</p></div>
           <div class="rounded-xl bg-stone-50 border border-stone-200 p-3"><p class="text-[11px] text-stone-500">Terakhir sinkron</p><p class="font-semibold text-xs mt-1">${esc(last)}</p></div>
