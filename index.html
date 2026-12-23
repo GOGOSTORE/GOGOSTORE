@@ -379,9 +379,14 @@ body .swal2-styled.swal2-confirm { color: var(--card) !important; }
 body .swal2-styled.swal2-cancel { color: var(--cream) !important; }
 body.text-stone-700 { color: var(--cream2) !important; }
 body .om-panel .o-step > p.font-bold, body #oProducts .pick p.font-bold, body #oPays .pick .font-bold { color: var(--cream) !important; }
-/* banner tetap terang dengan tulisan gelap (gambar banner berwarna terang) */
-body .hero-slide h2 { color: #1c1917 !important; }
-body .hero-slide p.text-stone-600 { color: #44403c !important; }
+/* banner berwarna kuat dengan tulisan putih */
+body .hero-slide { --bimg: var(--bm); }
+@media (min-width: 768px) { body .hero-slide { --bimg: var(--bd); } }
+@media (max-width: 639px) { body .hero-slide .slide-txt { max-width: 56%; } }
+body .hero-slide h2 { color: #fff !important; }
+body .hero-slide h2 span { color: #FFD24A !important; background: none; }
+body .hero-slide p.text-stone-600 { color: #fff !important; }
+@media (min-width: 640px) { body .hero-slide { padding-left: 72px; } }
 /* kepala form order */
 body .om-panel .bg-gradient-to-r { background: var(--card2) !important; }
 body .om-panel .text-stone-600 { color: var(--cream3) !important; }
@@ -666,15 +671,16 @@ const CONFIG = {
 };
 /* =====================================================================
    BANNER — ganti / tambah / hapus slide di sini
+   imgHp : gambar khusus HP (1200x675 px, objek di sisi kanan). Kosong = pakai img.
    img   : link gambar banner (disarankan 1600x600 px). Kosongkan '' = pakai warna gradasi.
    title / subtitle / badge : teks di atas banner. Kosongkan jika gambar sudah ada tulisannya.
    link  : (opsional) tujuan saat banner diklik, contoh '#games'
    light : true = gambar terang: teks tetap gelap, tanpa lapisan hitam (efek Vanta tetap terlihat)
    ===================================================================== */
 const BANNERS = [
-  { img: 'banner1.webp', light: true, badge: 'Proses 1–5 Menit', title: 'Top Up Kilat,<br/><span class="text-grad">Harga Bersahabat</span>', subtitle: 'Game favorit siap kamu isi sekarang juga.', icon: 'gem', bg: 'radial-gradient(circle at 85% 25%,rgba(227,193,111,.45),transparent 45%),linear-gradient(120deg,#ffffff,#fdf8ec 55%,#f6e7c4)', link: '#games' },
-  { img: 'banner2.webp', light: true, badge: 'Paling Laris', title: 'Diamond MLBB &amp;<br/><span class="text-gold">Free Fire</span> Termurah', subtitle: 'Push rank tanpa nunggu lama.', icon: 'swords', bg: 'radial-gradient(circle at 85% 40%,rgba(212,175,55,.40),transparent 45%),linear-gradient(120deg,#fffdf7,#fbf1dc 60%,#f1dca9)', link: '#games' },
-  { img: 'banner3.webp', light: true, badge: 'Aman &amp; Terpercaya', title: 'Bayar QRIS,<br/><span class="text-cyan2">Proses Otomatis</span>', subtitle: 'Tanpa kirim bukti transfer. Pantau pesanan di menu Riwayat.', icon: 'receipt-text', bg: 'radial-gradient(circle at 85% 30%,rgba(227,193,111,.40),transparent 45%),linear-gradient(120deg,#ffffff,#f9f6ef 55%,#efe4cc)', link: '#riwayat' }
+  { img: 'banner1.webp?v=2', imgHp: 'banner1-hp.webp?v=2', light: true, badge: 'Proses 1–5 Menit', title: 'Top Up Kilat,<br/><span class="text-grad">Harga Bersahabat</span>', subtitle: 'Game favorit siap kamu isi sekarang juga.', icon: 'gem', bg: 'radial-gradient(circle at 85% 25%,rgba(227,193,111,.45),transparent 45%),linear-gradient(120deg,#ffffff,#fdf8ec 55%,#f6e7c4)', link: '#games' },
+  { img: 'banner2.webp?v=2', imgHp: 'banner2-hp.webp?v=2', light: true, badge: 'Paling Laris', title: 'Diamond MLBB &amp;<br/><span class="text-gold">Free Fire</span> Termurah', subtitle: 'Push rank tanpa nunggu lama.', icon: 'swords', bg: 'radial-gradient(circle at 85% 40%,rgba(212,175,55,.40),transparent 45%),linear-gradient(120deg,#fffdf7,#fbf1dc 60%,#f1dca9)', link: '#games' },
+  { img: 'banner3.webp?v=2', imgHp: 'banner3-hp.webp?v=2', light: true, badge: 'Aman &amp; Terpercaya', title: 'Bayar QRIS,<br/><span class="text-cyan2">Proses Otomatis</span>', subtitle: 'Tanpa kirim bukti transfer. Pantau pesanan di menu Riwayat.', icon: 'receipt-text', bg: 'radial-gradient(circle at 85% 30%,rgba(227,193,111,.40),transparent 45%),linear-gradient(120deg,#ffffff,#f9f6ef 55%,#efe4cc)', link: '#riwayat' }
 ];
 
 /* =====================================================================
@@ -2500,9 +2506,9 @@ function renderBanners() {
   const slides = BANNERS.map(b => {
     const hasText = b.title || b.subtitle || b.badge;
     const dark = b.img && !b.light;   // gambar gelap: teks putih + lapisan hitam
-    const inner = `<div class="hero-slide" style="${b.img ? `background-image:url('${esc(b.img)}');background-position:${b.light ? 'right center' : 'center'};${b.bg ? `background-color:#fbf1dc` : ''}` : `background:${b.bg || 'linear-gradient(120deg,#1e1b4b,#4c1d95)'}`}">
+    const inner = `<div class="hero-slide" style="${b.img ? `--bd:url('${esc(b.img)}');--bm:url('${esc(b.imgHp || b.img)}');background-image:var(--bimg);background-position:${b.light ? 'right center' : 'center'};${b.bg ? `background-color:#123A9C` : ''}` : `background:${b.bg || 'linear-gradient(120deg,#1e1b4b,#4c1d95)'}`}">
       ${dark && hasText ? '<div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent"></div>' : ''}
-      ${b.img && b.light && hasText ? '<div class="absolute inset-0 sm:hidden bg-gradient-to-r from-[#fffdf8]/90 via-[#fffdf8]/55 to-transparent"></div>' : ''}
+      ${b.img && b.light && hasText ? '<div class="absolute inset-0 sm:hidden hidden"></div>' : ''}
       ${hasText ? `<div class="slide-txt relative z-[1] max-w-[60%] sm:max-w-[55%] ${dark ? 'text-white [&_h2]:text-white' : ''}">
         ${b.badge ? `<span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-bold bg-white/90 text-amber-800 border border-amber-200 rounded-full px-2 sm:px-3 py-0.5 sm:py-1 mb-1.5 sm:mb-3 whitespace-nowrap"><i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-600"></i> ${b.badge}</span>` : ''}
         ${b.title ? `<h2 class="font-display font-bold">${b.title}</h2>` : ''}
@@ -2825,7 +2831,7 @@ async function init() {
   if (DEMO) $('#demoBar').classList.remove('hidden');
   renderCats(); renderGames(false); icons();
 
-  renderBanners(); icons(); initVanta();
+  renderBanners(); icons();   // efek gelombang 3D (initVanta) dimatikan supaya gambar banner tetap tajam
   const swiper = new Swiper('.heroSwiper', {
     loop: BANNERS.length > 1, speed: 700, autoplay: { delay: 4500, disableOnInteraction: false },
     pagination: { el: '.swiper-pagination', clickable: true },
